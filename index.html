@@ -260,30 +260,79 @@ td input:hover,td input:focus{border-color:var(--line);background:var(--card)}
 .dist .bar{height:20px;border-radius:6px}
 .dist .bar i{background:var(--red);border-radius:6px}
 td.k{font-weight:700;color:var(--ok)}
-td.kk{font-weight:700;color:var(--ok);background:var(--okbg)}
 .least{display:flex;flex-wrap:wrap;gap:6px}
 .least span{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:14px}
 .least b{color:var(--red)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 @media(max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}
 .two>.card{margin:0}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.dec div{border-radius:16px;padding:16px 18px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh)}
+.dec b{display:block;font:800 34px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.dec span{font-size:14px;font-weight:600}
+.dec small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.dec .r b,.dec .r span{color:var(--ok)}.dec .v b,.dec .v span{color:var(--warn)}.dec .x b,.dec .x span{color:var(--red)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.tag.r{background:var(--okbg);color:var(--ok)}.tag.v{background:var(--warnbg);color:var(--warn)}.tag.x{background:var(--redbg);color:var(--red)}.tag.n{background:var(--soft);color:var(--mute)}
+#items td,#items th{white-space:nowrap}
+#items td.wrap{white-space:normal;min-width:150px;font-size:13px;color:var(--mute)}
+.settings{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:0 0 18px}
+.settings>div{min-width:180px}
+.legend2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+.legend2 table{font-size:13.5px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.legend2 th,.legend2 td{padding:6px 9px}
+details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-position:outside}
+.rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 </style>
 <section class="view" id="v-analysis" hidden>
   <div class="phead">
-    <div><h1>Item analysis</h1><p>See how the class did overall and which items need reteaching or revising.</p></div>
+    <div><h1>Item analysis</h1><p>DepEd-style analysis of every item: facility and discrimination indices, mastery level, and a decision to retain, revise or reject.</p></div>
   </div>
-  <div class="stats" id="astats"></div>
+  <div class="settings card">
+    <div><label for="gp">Upper and lower groups</label><select id="gp"><option value="0.27">27% each (standard)</option><option value="0.25">25% each</option><option value="0.33">33% each</option><option value="0.5">50% each (small class)</option></select></div>
+    <div><label for="pm">Facility index computed from</label><select id="pm"><option value="class">Whole class</option><option value="ul">Upper and lower groups (U-L method)</option></select></div>
+    <p class="note" id="gnote" style="margin:0 0 10px;flex:1 1 220px"></p>
+  </div>
+  <div class="stats" id="astats" style="margin-top:0"></div>
+  <div class="dec" id="dec"></div>
   <div class="two">
     <div class="card"><div class="ch"><h2>Score distribution</h2><p>Papers per range</p></div><div class="dist" id="dist"></div></div>
-    <div class="card"><div class="ch"><h2>Items below 75% correct</h2><p>Lowest first</p></div><div class="least" id="least"></div>
-      <p class="note">Difficulty: Easy is 76% or more correct, Difficult is 25% or less. Discrimination compares the top and bottom 27% of scorers: 0.40 and up is very good, below 0.20 needs revising. It shows once there are 10 or more papers.</p></div>
+    <div class="card"><div class="ch"><h2>Least mastered items</h2><p>Below 75% correct, lowest first</p></div><div class="least" id="least"></div>
+      <p class="note">Use these for remediation and for reporting least mastered competencies.</p></div>
   </div>
   <div class="row" style="justify-content:space-between;margin:26px 0 12px">
     <h2 style="font-size:22px">Per item</h2>
-    <div class="row"><button class="btn mini" id="csv2">Download CSV</button><button class="btn mini" id="copy2">Copy for Excel</button></div>
+    <div class="row"><button class="btn mini p" id="rpt">Item analysis report (PDF)</button><button class="btn mini" id="csv2">Download CSV</button><button class="btn mini" id="copy2">Copy for Excel</button></div>
   </div>
   <div class="tbl scroll"><table id="items"></table></div>
   <p class="note" id="anote"></p>
+
+  <details class="card" style="margin-top:18px">
+    <summary>Report details (for the PDF)</summary>
+    <div class="rf" style="margin-top:14px">
+      <div><label for="r_school">School</label><input type="text" id="r_school" placeholder="e.g. Cogon National High School"></div>
+      <div><label for="r_q">Quarter / term</label><input type="text" id="r_q" placeholder="e.g. Third Quarter"></div>
+      <div><label for="r_sy">School year</label><input type="text" id="r_sy" placeholder="e.g. 2026–2027"></div>
+      <div><label for="r_t">Prepared by (teacher)</label><input type="text" id="r_t"></div>
+      <div><label for="r_c">Checked by</label><input type="text" id="r_c" placeholder="Name, position"></div>
+      <div><label for="r_n">Noted by</label><input type="text" id="r_n" placeholder="Name, position"></div>
+    </div>
+  </details>
+
+  <details class="card" style="margin-top:18px">
+    <summary>How to read the analysis</summary>
+    <div class="legend2">
+      <div><h3 style="font-size:15px;margin:0 0 6px">Facility (difficulty) index, p</h3><p class="note" style="margin:0 0 8px">p = number who got the item right ÷ number of examinees.</p>
+        <table><tr><th>p</th><th>Interpretation</th></tr><tr><td>0.81 – 1.00</td><td>Very easy</td></tr><tr><td>0.61 – 0.80</td><td>Easy</td></tr><tr><td>0.41 – 0.60</td><td>Average</td></tr><tr><td>0.21 – 0.40</td><td>Difficult</td></tr><tr><td>0.00 – 0.20</td><td>Very difficult</td></tr></table></div>
+      <div><h3 style="font-size:15px;margin:0 0 6px">Discrimination index, D</h3><p class="note" style="margin:0 0 8px">D = (right in upper group − right in lower group) ÷ students per group.</p>
+        <table><tr><th>D</th><th>Interpretation</th></tr><tr><td>0.40 and above</td><td>Excellent</td></tr><tr><td>0.30 – 0.39</td><td>Reasonably good</td></tr><tr><td>0.20 – 0.29</td><td>Marginal</td></tr><tr><td>0.19 and below</td><td>Poor</td></tr><tr><td>Below 0</td><td>Negative: check the key</td></tr></table></div>
+      <div><h3 style="font-size:15px;margin:0 0 6px">Decision</h3><p class="note" style="margin:0 0 8px">Difficulty level against discrimination level.</p>
+        <table><tr><th></th><th>Exc.</th><th>Good</th><th>Marg.</th><th>Poor</th></tr><tr><td>Very easy</td><td>Retain</td><td>Revise</td><td>Revise</td><td>Reject</td></tr><tr><td>Easy</td><td>Retain</td><td>Retain</td><td>Revise</td><td>Reject</td></tr><tr><td>Average</td><td>Retain</td><td>Retain</td><td>Revise</td><td>Reject</td></tr><tr><td>Difficult</td><td>Retain</td><td>Retain</td><td>Revise</td><td>Reject</td></tr><tr><td>Very difficult</td><td>Retain</td><td>Revise</td><td>Revise</td><td>Reject</td></tr></table></div>
+      <div><h3 style="font-size:15px;margin:0 0 6px">Mastery level (DepEd MPS scale)</h3><p class="note" style="margin:0 0 8px">Used for the class MPS and for each item's percent correct.</p>
+        <table><tr><th>MPS</th><th>Descriptive equivalent</th></tr><tr><td>96 – 100</td><td>Mastered</td></tr><tr><td>86 – 95</td><td>Closely approximating mastery</td></tr><tr><td>66 – 85</td><td>Moving towards mastery</td></tr><tr><td>35 – 65</td><td>Average mastery</td></tr><tr><td>15 – 34</td><td>Low mastery</td></tr><tr><td>5 – 14</td><td>Very low mastery</td></tr><tr><td>0 – 4</td><td>Absolutely no mastery</td></tr></table></div>
+      <div><h3 style="font-size:15px;margin:0 0 6px">Distractors and reliability</h3><p class="note" style="margin:0">A wrong option works as a distractor when at least one student picks it and the lower group picks it more than the upper group. Options nobody picked, or that attract the upper group, are listed so you can rewrite them.<br><br>KR-20 estimates how consistent the whole test is: 0.90 and up excellent, 0.80–0.89 good, 0.70–0.79 acceptable, 0.60–0.69 questionable, below 0.60 poor. It is most meaningful with 20 or more papers.</p></div>
+    </div>
+  </details>
 </section>
 </main>
 
@@ -376,6 +425,7 @@ const PAPER={a4:[210,297],letter:[215.9,279.4],long:[215.9,330.2]};
 const store={get(){try{return JSON.parse(localStorage.getItem('bubblecheck.v1'))}catch(e){return null}},set(v){try{localStorage.setItem('bubblecheck.v1',JSON.stringify(v))}catch(e){}}};
 let cfg=store.get();
 if(!cfg||!cfg.n)cfg={title:'Research 9 — Quarterly Examination',sub:'Grade 9 STE',n:50,ch:4,paper:'letter',copies:1,key:[...SAMPLE].map(c=>LET.indexOf(c)),roster:'',sample:true};
+if(cfg.gp==null)cfg.gp=.27;if(!cfg.pm)cfg.pm='class';if(!cfg.rep)cfg.rep={};
 let sheets=[],dl=null,busy=false,rv=-1,uid=0;
 
 /* ---------- geometry ---------- */
@@ -586,7 +636,7 @@ function renderResults(){
 function summary(ok){const sc=ok.map(s=>scoreOf(s)[0]),t=scoreOf(ok[0])[1],m=sc.reduce((a,b)=>a+b,0)/sc.length,sd=Math.sqrt(sc.reduce((a,b)=>a+(b-m)**2,0)/sc.length);
   return{sc,t,m,sd,mps:t?m/t*100:0,hi:Math.max(...sc),lo:Math.min(...sc)}}
 function statTiles(ok){const S=summary(ok);
-  return[[ok.length,'papers checked'],[S.m.toFixed(1),'mean score / '+S.t],[S.mps.toFixed(1)+'%','mean percentage score (MPS)'],[S.sd.toFixed(2),'standard deviation'],[S.hi,'highest'],[S.lo,'lowest']]
+  return[[ok.length,'papers checked'],[S.m.toFixed(1),'mean score / '+S.t],[S.mps.toFixed(1)+'%','MPS · '+(mastery(S.mps)||['',''])[1]],[S.sd.toFixed(2),'standard deviation'],[S.hi,'highest'],[S.lo,'lowest']]
     .map(([b,s],i)=>`<div class="stat${i==2?' hl':''}"><b>${b}</b><span>${s}</span></div>`).join('')}
 
 async function addFiles(list){
@@ -625,27 +675,81 @@ function clickRv(e){
   for(let row=0;row<2;row++)for(let d=0;d<10;d++)if(near(CLS[row][d],G.cr)){const c=s.cls??0;s.cls=row?Math.floor(c/10)*10+d:d*10+c%10;s.clsFlag=0;s.name=null;drawRv();renderAll();return}
 }
 
-/* ---------- analysis ---------- */
+/* ---------- analysis (DepEd-style) ---------- */
+const MAST=[[96,'Mastered','M'],[86,'Closely approximating mastery','CAM'],[66,'Moving towards mastery','MTM'],[35,'Average mastery','AM'],[15,'Low mastery','LM'],[5,'Very low mastery','VLM'],[0,'Absolutely no mastery','ANM']];
+const mastery=pct=>pct==null?null:MAST.find(m=>Math.round(pct)>=m[0]);
+const r2=v=>Math.round(v*100)/100;
+const diffL=p=>p==null?'—':(p=r2(p))>=.81?'Very easy':p>=.61?'Easy':p>=.41?'Average':p>=.21?'Difficult':'Very difficult';
+const discL=D=>D==null?'—':(D=r2(D))<0?'Negative':D>=.4?'Excellent':D>=.3?'Reasonably good':D>=.2?'Marginal':'Poor';
+const DM={'Very easy':['Retain','Revise','Revise','Reject'],'Easy':['Retain','Retain','Revise','Reject'],'Average':['Retain','Retain','Revise','Reject'],'Difficult':['Retain','Retain','Revise','Reject'],'Very difficult':['Retain','Revise','Revise','Reject']};
+function decideItem(p,D){if(p==null||D==null)return null;const dl=discL(D);if(dl==='Negative'||dl==='Poor')return'Reject';return DM[diffL(p)][['Excellent','Reasonably good','Marginal'].indexOf(dl)]}
+const tagC=d=>d==='Retain'?'r':d==='Revise'?'v':d==='Reject'?'x':'n';
 function itemStats(){
-  const ok=okSheets();if(!ok.length)return null;const n=cfg.n,ch=cfg.ch,ranked=[...ok].sort((a,b)=>scoreOf(b)[0]-scoreOf(a)[0]),g=Math.max(1,Math.round(ok.length*.27));
-  return Array.from({length:n},(_,i)=>{const cnt=new Array(ch).fill(0);let blank=0,dbl=0;ok.forEach(s=>{const a=s.resp[i].a;if(a==null)blank++;else if(a<0)dbl++;else cnt[a]++});
-    const key=cfg.key[i],p=key==null?null:cnt[key]/ok.length,pr=arr=>arr.filter(s=>s.resp[i].a===key).length/arr.length;
-    const D=key==null||ok.length<10?null:pr(ranked.slice(0,g))-pr(ranked.slice(-g));
-    return{i,key,cnt,blank,dbl,p,D}});
+  const ok=okSheets();if(!ok.length)return null;const N=ok.length,ch=cfg.ch,GP=+cfg.gp||.27;
+  const ranked=[...ok].sort((a,b)=>scoreOf(b)[0]-scoreOf(a)[0]),g=Math.max(1,Math.round(N*GP)),hasD=N>=4&&2*g<=N,U=ranked.slice(0,g),Lw=ranked.slice(-g);
+  return Array.from({length:cfg.n},(_,i)=>{
+    const cnt=new Array(ch).fill(0),cu=new Array(ch).fill(0),cl=new Array(ch).fill(0);let blank=0,dbl=0;
+    ok.forEach(s=>{const a=s.resp[i].a;if(a==null)blank++;else if(a<0)dbl++;else cnt[a]++});
+    U.forEach(s=>{const a=s.resp[i].a;if(a>=0&&a!=null)cu[a]++});Lw.forEach(s=>{const a=s.resp[i].a;if(a>=0&&a!=null)cl[a]++});
+    const key=cfg.key[i];if(key==null)return{i,key,cnt,blank,dbl,p:null,pc:null,D:null,RU:null,RL:null,g,dec:null,dis:[]};
+    const RU=cu[key],RL=cl[key],pc=cnt[key]/N,pul=(RU+RL)/(2*g),p=cfg.pm==='ul'&&hasD?pul:pc,D=hasD?(RU-RL)/g:null;
+    const dis=[];for(let j=0;j<ch;j++){if(j===key)continue;if(!cnt[j])dis.push(LET[j]+' not chosen');else if(hasD&&cu[j]>cl[j])dis.push(LET[j]+' attracts upper group')}
+    return{i,key,cnt,blank,dbl,p,pc,D,RU,RL,g,dec:decideItem(p,D),dis};
+  });
 }
-const diffL=p=>p==null?'—':p>=.76?'Easy':p<=.25?'Difficult':'Average';
-const discL=D=>D==null?'—':D>=.4?'Very good':D>=.3?'Good':D>=.2?'Fair, revise':'Poor, revise';
+function kr20(ok){const keyed=cfg.key.map((k,i)=>k==null?-1:i).filter(i=>i>=0),k=keyed.length,N=ok.length;if(k<2||N<2)return null;
+  const tot=ok.map(s=>keyed.filter(i=>s.resp[i].a===cfg.key[i]).length),m=tot.reduce((a,b)=>a+b,0)/N,v=tot.reduce((a,b)=>a+(b-m)**2,0)/N;if(!v)return null;
+  const pq=keyed.reduce((a,i)=>{const p=ok.filter(s=>s.resp[i].a===cfg.key[i]).length/N;return a+p*(1-p)},0);return k/(k-1)*(1-pq/v)}
+const relL=r=>r==null?'—':r>=.9?'Excellent':r>=.8?'Good':r>=.7?'Acceptable':r>=.6?'Questionable':'Poor';
 function renderAnalysis(){
   const ok=okSheets(),st=itemStats();
-  if(!st){$('#astats').innerHTML='';$('#dist').innerHTML='<p class="note">Check some papers first.</p>';$('#least').innerHTML='';$('#items').innerHTML='';$('#anote').textContent='';return}
-  $('#astats').innerHTML=statTiles(ok);
-  const S=summary(ok),bins=new Array(10).fill(0);S.sc.forEach(v=>bins[Math.min(9,Math.floor((S.t?v/S.t:0)*10))]++);const mx=Math.max(...bins,1);
+  if(!st){$('#astats').innerHTML='';$('#dec').innerHTML='';$('#dist').innerHTML='<p class="note">Check some papers first.</p>';$('#least').innerHTML='';$('#items').innerHTML='';$('#anote').textContent='';$('#gnote').textContent='';return}
+  const S=summary(ok),m=mastery(S.mps),R=kr20(ok),g=st[0].g,hasD=st.some(s=>s.D!=null);
+  $('#astats').innerHTML=[[ok.length,'examinees'],[S.m.toFixed(2),'mean score / '+S.t],[S.mps.toFixed(2)+'%','MPS · '+(m?m[1]:'')],[S.sd.toFixed(2),'standard deviation'],[S.hi+' / '+S.lo,'highest / lowest'],[R==null?'—':R.toFixed(2),'KR-20 reliability · '+relL(R)]]
+    .map(([b,s],i)=>`<div class="stat${i==2?' hl':''}"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+  const nd=d=>st.filter(s=>s.dec===d).length;
+  $('#dec').innerHTML=hasD?[['r','Retain',nd('Retain'),'Good items, keep as is'],['v','Revise',nd('Revise'),'Improve the stem or options'],['x','Reject',nd('Reject'),'Replace with a new item']].map(([c,l,n,t])=>`<div class="${c}"><b>${n}</b><span>${l}</span><small>${t}</small></div>`).join(''):'';
+  $('#gnote').textContent=hasD?`Upper and lower groups: ${g} students each, out of ${ok.length}.`:`Discrimination and decisions need at least 4 papers (you have ${ok.length}).`;
+  const bins=new Array(10).fill(0);S.sc.forEach(v=>bins[Math.min(9,Math.floor((S.t?v/S.t:0)*10))]++);const mx=Math.max(...bins,1);
   $('#dist').innerHTML=bins.map((c,b)=>`<div><span>${b*10}–${b==9?100:b*10+9}%</span><span class="bar"><i style="width:${c/mx*100}%"></i></span><span class="num">${c}</span></div>`).reverse().join('');
-  const lo=st.filter(s=>s.p!=null&&s.p<.75).sort((a,b)=>a.p-b.p);
-  $('#least').innerHTML=lo.length?lo.map(s=>`<span>Item ${s.i+1} <b>${Math.round(s.p*100)}%</b></span>`).join(''):'<span>None. Every item is at 75% or higher.</span>';
-  $('#items').innerHTML=`<thead><tr><th class="num">Item</th><th>Key</th><th style="min-width:140px">% correct</th>${[...LET.slice(0,cfg.ch)].map(L=>`<th class="num">${L}</th>`).join('')}<th class="num">Blank</th><th>Difficulty</th><th class="num">Discrim.</th><th>Remark</th></tr></thead><tbody>`+
-    st.map(s=>`<tr><td class="num"><b>${s.i+1}</b></td><td class="k">${s.key==null?'—':LET[s.key]}</td><td><div class="row" style="flex-wrap:nowrap;gap:8px"><span class="bar" style="flex:1"><i class="${s.p!=null&&s.p<.75?'lo':''}" style="width:${(s.p||0)*100}%"></i></span><span class="num" style="width:38px">${s.p==null?'—':Math.round(s.p*100)+'%'}</span></div></td>${s.cnt.map((c,j)=>`<td class="num${j===s.key?' kk':''}">${c}</td>`).join('')}<td class="num">${s.blank+s.dbl}</td><td>${diffL(s.p)}</td><td class="num">${s.D==null?'—':s.D.toFixed(2)}</td><td>${discL(s.D)}</td></tr>`).join('')+'</tbody>';
-  $('#anote').textContent=ok.length<10?`Discrimination needs 10 or more papers (you have ${ok.length}).`:'';
+  const lo=st.filter(s=>s.pc!=null&&s.pc<.75).sort((a,b)=>a.pc-b.pc);
+  $('#least').innerHTML=lo.length?lo.map(s=>`<span>Item ${s.i+1} <b>${Math.round(s.pc*100)}%</b></span>`).join(''):'<span>None. Every item is at 75% or higher.</span>';
+  $('#items').innerHTML=`<thead><tr><th class="num">Item</th><th>Key</th><th class="num">Upper</th><th class="num">Lower</th><th class="num">Facility p</th><th>Difficulty</th><th class="num">Discrim. D</th><th>Discrimination</th><th>Mastery level</th><th>Decision</th><th>Responses</th><th>Distractors</th></tr></thead><tbody>`+
+    st.map(s=>{const mm=mastery(s.pc==null?null:s.pc*100);return`<tr><td class="num"><b>${s.i+1}</b></td><td class="k">${s.key==null?'—':LET[s.key]}</td><td class="num">${s.RU==null||s.D==null?'—':s.RU+'/'+s.g}</td><td class="num">${s.RL==null||s.D==null?'—':s.RL+'/'+s.g}</td><td class="num">${s.p==null?'—':s.p.toFixed(2)}</td><td>${diffL(s.p)}</td><td class="num">${s.D==null?'—':s.D.toFixed(2)}</td><td>${discL(s.D)}</td><td>${mm?Math.round(s.pc*100)+'% · '+mm[2]:'—'}</td><td>${s.dec?`<span class="tag ${tagC(s.dec)}">${s.dec}</span>`:'<span class="tag n">—</span>'}</td><td>${s.cnt.map((c,j)=>j===s.key?`<b style="color:var(--ok)">${LET[j]} ${c}</b>`:`${LET[j]} ${c}`).join(' · ')}${s.blank+s.dbl?' · blank '+(s.blank+s.dbl):''}</td><td class="wrap">${s.key==null?'No key set':s.dis.length?esc(s.dis.join(', ')):'All working'}${s.D!=null&&s.D<0?'. Check the answer key.':''}</td></tr>`}).join('')+'</tbody>';
+  $('#anote').textContent=(ok.length<20?`With ${ok.length} papers the indices are rough. They become dependable at about 20 or more. `:'')+'Mastery level uses the DepEd MPS scale on each item\'s percent correct.';
+}
+function reportPDF(){
+  const st=itemStats(),ok=okSheets();if(!st)return null;const S=summary(ok),m=mastery(S.mps),R=kr20(ok),rp=cfg.rep||{};
+  const{jsPDF}=window.jspdf,[pw,ph]=PAPER[cfg.paper]||PAPER.letter,doc=new jsPDF({unit:'mm',format:[pw,ph]}),M=14,W=pw-2*M;let y=16;
+  const T=(t,x,yy,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||9);doc.setTextColor(o.c||'#1b1e23');doc.text(String(t),x,yy,{align:o.a||'left'})};
+  if(rp.school)T(rp.school,pw/2,y,{b:1,s:12,a:'center'}),y+=6;
+  T('ITEM ANALYSIS REPORT',pw/2,y,{b:1,s:13,a:'center'});y+=6;
+  T([cfg.title,cfg.sub].filter(Boolean).join(' - '),pw/2,y,{s:10,a:'center'});y+=5;
+  const qs=[rp.q,rp.sy?'S.Y. '+rp.sy:''].filter(Boolean).join(' | ');if(qs)T(qs,pw/2,y,{s:9.5,a:'center',c:'#555555'}),y+=5;
+  y+=2;doc.setDrawColor('#bbbbbb');doc.line(M,y,pw-M,y);y+=6;
+  const nd=d=>st.filter(s=>s.dec===d).length,g=st[0].g;
+  const sum=[['Number of examinees',ok.length],['Number of items',S.t],['Mean score',S.m.toFixed(2)],['Standard deviation',S.sd.toFixed(2)],['Highest / lowest score',S.hi+' / '+S.lo],['Mean percentage score (MPS)',S.mps.toFixed(2)+'%'],['Descriptive equivalent',m?m[1]:'-'],['KR-20 reliability',R==null?'-':R.toFixed(2)+' ('+relL(R)+')'],['Upper / lower group',Math.round((+cfg.gp||.27)*100)+'% each ('+g+' students)'],['Items: retain / revise / reject',nd('Retain')+' / '+nd('Revise')+' / '+nd('Reject')]];
+  sum.forEach(([k,v],i)=>{const col=i%2,x=M+col*(W/2);T(k+':',x,y,{c:'#555555'});T(v,x+48,y,{b:1});if(col)y+=5});if(sum.length%2)y+=5;y+=4;
+  const cols=[['Item',11,'c'],['Key',10,'c'],['Upper',13,'c'],['Lower',13,'c'],['p',12,'c'],['Difficulty',24,'l'],['D',12,'c'],['Discrimination',27,'l'],['Mastery',28,'l'],['Decision',0,'l']];
+  const fixed=cols.reduce((a,c)=>a+c[1],0);cols[cols.length-1][1]=W-fixed;
+  const head=()=>{doc.setFillColor('#1b1e23');doc.rect(M,y-4,W,6.5,'F');let x=M;cols.forEach(([h,w,a])=>{T(h,a=='c'?x+w/2:x+1.5,y,{b:1,s:8,c:'#ffffff',a:a=='c'?'center':'left'});x+=w});y+=6.5};
+  head();
+  st.forEach((s,i)=>{if(y>ph-22){doc.addPage([pw,ph]);y=16;head()}
+    if(i%2){doc.setFillColor('#f3f1eb');doc.rect(M,y-4,W,5.6,'F')}
+    const mm=mastery(s.pc==null?null:s.pc*100);
+    const v=[s.i+1,s.key==null?'-':LET[s.key],s.D==null?'-':s.RU+'/'+s.g,s.D==null?'-':s.RL+'/'+s.g,s.p==null?'-':s.p.toFixed(2),s.p==null?'-':diffL(s.p),s.D==null?'-':s.D.toFixed(2),s.D==null?'-':discL(s.D),mm?Math.round(s.pc*100)+'% '+mm[2]:'-',s.dec||'-'];
+    let x=M;cols.forEach(([h,w,a],j)=>{const c=j==9?(s.dec==='Retain'?'#0f7a4b':s.dec==='Revise'?'#a65300':s.dec==='Reject'?'#cf2236':'#1b1e23'):'#1b1e23';T(v[j],a=='c'?x+w/2:x+1.5,y,{s:8.3,b:j==9||j==0,c,a:a=='c'?'center':'left'});x+=w});y+=5.6});
+  y+=4;if(y>ph-60){doc.addPage([pw,ph]);y=18}
+  const lo=st.filter(s=>s.pc!=null&&s.pc<.75).sort((a,b)=>a.pc-b.pc).map(s=>s.i+1);
+  T('Least mastered items (below 75% correct):',M,y,{b:1});y+=5;doc.setFont('helvetica','normal');doc.setFontSize(9);
+  const lines=doc.splitTextToSize(lo.length?lo.join(', '):'None',W);doc.text(lines,M,y);y+=lines.length*4.5+3;
+  T('Legend: p = facility index (0.81-1.00 very easy, 0.61-0.80 easy, 0.41-0.60 average, 0.21-0.40 difficult, 0-0.20 very difficult). D = discrimination index',M,y,{s:7.5,c:'#555555'});y+=3.8;
+  T('(0.40+ excellent, 0.30-0.39 reasonably good, 0.20-0.29 marginal, 0.19 and below poor). Mastery: M, CAM, MTM, AM, LM, VLM, ANM per the DepEd MPS scale.',M,y,{s:7.5,c:'#555555'});y+=12;
+  if(y>ph-30){doc.addPage([pw,ph]);y=24}
+  const sig=[['Prepared by:',rp.t,'Teacher'],['Checked by:',rp.c,''],['Noted by:',rp.n,'']],cw=W/3;
+  sig.forEach(([l,n,r],i)=>{const x=M+i*cw;T(l,x,y,{s:9,c:'#555555'});doc.setDrawColor('#1b1e23');doc.line(x,y+12,x+cw-8,y+12);if(n)T(n,x+(cw-8)/2,y+10.5,{b:1,s:9,a:'center'});if(r)T(r,x+(cw-8)/2,y+16,{s:8,a:'center',c:'#555555'})});
+  const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);T('IKAW CHECK BI  |  Page '+i+' of '+pages,pw/2,ph-8,{s:7.5,c:'#888888',a:'center'})}
+  return doc.output('arraybuffer');
 }
 function renderAll(){renderResults();renderAnalysis()}
 
@@ -654,8 +758,10 @@ const csvq=v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'
 function resultsCSV(){const ok=[...okSheets()].sort((a,b)=>(a.cls??999)-(b.cls??999));
   return[['Class no.','Name','Score','Total','Percent',...cfg.key.map((_,i)=>'Q'+(i+1))],['','Answer key','','','',...cfg.key.map(k=>k==null?'':LET[k])],
     ...ok.map(s=>{const[sc,t]=scoreOf(s);return[s.cls??'',nameOf(s)||s.file,sc,t,t?(sc/t*100).toFixed(1):'',...s.resp.map(r=>r.a==null?'':r.a<0?'*':LET[r.a])]})].map(r=>r.map(csvq).join(',')).join('\n')}
-function itemsCSV(){const st=itemStats()||[];return[['Item','Key','Percent correct',...LET.slice(0,cfg.ch),'Blank or double','Difficulty','Discrimination','Remark'],
-  ...st.map(s=>[s.i+1,s.key==null?'':LET[s.key],s.p==null?'':(s.p*100).toFixed(1),...s.cnt,s.blank+s.dbl,diffL(s.p),s.D==null?'':s.D.toFixed(2),discL(s.D)])].map(r=>r.map(csvq).join(',')).join('\n')}
+function itemsCSV(){const st=itemStats()||[],ok=okSheets();if(!st.length)return'';const S=summary(ok),m=mastery(S.mps),R=kr20(ok);
+  return[['Item','Key','Upper correct','Lower correct','Group size','Facility index p','Difficulty','Discrimination index D','Discrimination','Percent correct','Mastery level','Decision',...LET.slice(0,cfg.ch),'Blank or double','Distractor notes'],
+  ...st.map(s=>{const mm=mastery(s.pc==null?null:s.pc*100);return[s.i+1,s.key==null?'':LET[s.key],s.D==null?'':s.RU,s.D==null?'':s.RL,s.D==null?'':s.g,s.p==null?'':s.p.toFixed(2),s.p==null?'':diffL(s.p),s.D==null?'':s.D.toFixed(2),s.D==null?'':discL(s.D),s.pc==null?'':(s.pc*100).toFixed(1),mm?mm[1]:'',s.dec||'',...s.cnt,s.blank+s.dbl,s.dis.join('; ')]}),
+  [],['Examinees',ok.length],['Mean',S.m.toFixed(2)],['SD',S.sd.toFixed(2)],['MPS',S.mps.toFixed(2)],['Descriptive equivalent',m?m[1]:''],['KR-20',R==null?'':R.toFixed(2)]].map(r=>r.map(csvq).join(',')).join('\n')}
 const fname=ext=>(cfg.title||'exam').replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,60)+ext;
 const inClaude=!!(window.claude&&window.claude.use);
 async function save2(name,data,btn){
@@ -681,6 +787,11 @@ $('#ch').addEventListener('change',e=>{cfg.ch=+e.target.value;fixKey();save();re
 $('#paper').addEventListener('change',e=>{cfg.paper=e.target.value;$('#papername').textContent=PNAME[cfg.paper]||'';save()});
 $('#copies').addEventListener('change',e=>{cfg.copies=Math.max(1,Math.min(80,parseInt(e.target.value)||1));e.target.value=cfg.copies;save()});
 $('#roster').addEventListener('input',e=>{cfg.roster=e.target.value;save();renderResults()});
+$('#gp').value=String(cfg.gp);$('#pm').value=cfg.pm;
+$('#gp').addEventListener('change',e=>{cfg.gp=+e.target.value;save();renderAnalysis()});
+$('#pm').addEventListener('change',e=>{cfg.pm=e.target.value;save();renderAnalysis()});
+[['r_school','school'],['r_q','q'],['r_sy','sy'],['r_t','t'],['r_c','c'],['r_n','n']].forEach(([id,k])=>{const el=$('#'+id);el.value=cfg.rep[k]||'';el.addEventListener('input',()=>{cfg.rep[k]=el.value;save()})});
+$('#rpt').addEventListener('click',async e=>{if(!okSheets().length){toast('Check some papers first.');return}if(!window.jspdf){toast('The PDF maker is still loading. Try again.');return}await save2(fname(' item analysis report.pdf'),reportPDF(),e.currentTarget)});
 $('#keygrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;cfg.key[i]=cfg.key[i]===j?null:j;keyChanged()});
 $('#keyapply').addEventListener('click',()=>{const L=[...$('#keytxt').value.toUpperCase().replace(/\d+\s*[.):-]?/g,'')].filter(c=>LET.slice(0,cfg.ch).includes(c));
   if(!L.length){flash($('#keymsg'),`No letters A to ${LET[cfg.ch-1]} found.`,'bad');return}
@@ -718,7 +829,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov'){$('#ov').hidden=tru
 $('#rvc').addEventListener('click',clickRv);
 addEventListener('keydown',e=>{if(rv<0)return;if(e.key==='Escape'){$('#ov').hidden=true;rv=-1}else if(e.key==='ArrowLeft')stepRv(-1);else if(e.key==='ArrowRight')stepRv(1)});
 addEventListener('resize',()=>{if(rv>=0)drawRv()});
-const dlBtns=['#pdfbtn','#csv1','#csv2'];
+const dlBtns=['#pdfbtn','#csv1','#csv2','#rpt'];
 function drawIcon(n,mask){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),s=n;
   x.fillStyle='#212429';if(mask)x.fillRect(0,0,s,s);else{x.beginPath();x.roundRect(0,0,s,s,s*.22);x.fill()}
   if(mask){x.translate(s*.1,s*.1);x.scale(.8,.8)}
