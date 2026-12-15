@@ -41,6 +41,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .top .tabs a:hover{background:#ffffff12;color:#fff}
 .top .tabs a[aria-current]{background:#f3f1eb;color:#1b1e23}
 .tabs svg{width:18px;height:18px;flex:none}
+@media(max-width:1120px){.top .tabs a{padding:10px 11px;font-size:14px}.top .tabs a svg{display:none}}
 .ghost{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid #ffffff30;background:transparent;color:#f3f1eb;font-weight:600;font-size:15px}
 .ghost:hover{background:#ffffff12}
 .ghost svg{width:18px;height:18px}
@@ -48,7 +49,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:760px){
   .top .tabs,.appbar #inst{display:none}
   .appbar .wrap{min-height:60px}.brand svg{width:34px;height:34px}.brand b{font-size:19px}
-  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px #0004}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px #0004}
   .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;background:none;border:0;min-height:52px}
   .bnav svg{width:22px;height:22px}
   .bnav a[aria-current]{color:var(--red);background:var(--redbg)}
@@ -67,6 +68,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
       <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Exam &amp; sheet</a>
       <a href="#check" data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Check papers</a>
       <a href="#analysis" data-v="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Item analysis</a>
+      <a href="#guide" data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>How to use</a>
     </nav>
     <button class="ghost" id="inst" hidden>Install app</button>
     <button class="ghost about-top" data-about aria-label="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></button>
@@ -233,6 +235,7 @@ td input:hover,td input:focus{border-color:var(--line);background:var(--card)}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span>Use even light. Avoid strong shadows from your phone or hand.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4"/></svg><span>Scanner apps (CamScanner, Google Drive scan) give the cleanest images.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><span>Photos stay on this device. Nothing is uploaded anywhere.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="12" r="4" fill="currentColor"/><circle cx="17" cy="12" r="4" fill="currentColor"/></svg><span>Two shaded answers count as wrong and are flagged in red. X marks and check marks on other circles are ignored.</span></li>
       </ul>
     </div>
   </div>
@@ -334,6 +337,103 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
     </div>
   </details>
 </section>
+<style>
+.gsteps{margin:0;padding-left:22px;display:grid;gap:10px}
+.gsteps li{padding-left:4px}
+.gsteps b{font-weight:600}
+.gcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:940px){.gcols{grid-template-columns:minmax(0,1fr)}}
+.gcols>.card{margin:0}
+.stu{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:14px 16px 14px 34px;margin:0}
+.stu li{margin:4px 0}
+.ex{display:inline-flex;gap:4px;vertical-align:middle;margin:0 2px}
+.ex i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block}
+.ex i.f{background:var(--ink)}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:28px}
+.faq p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.rt td:first-child{font-weight:500}
+</style>
+<section class="view" id="v-guide" hidden>
+  <div class="phead">
+    <div><h1>How to use IKAW CHECK BI</h1><p>From setting the answer key to submitting the item analysis report. Everything runs on your device, and nothing needs an account.</p></div>
+  </div>
+
+  <div class="gcols">
+    <div class="card">
+      <div class="ch"><h2>Before the exam</h2><p>Exam &amp; sheet tab</p></div>
+      <ol class="gsteps">
+        <li><b>Enter the exam details:</b> title, subject or section, number of items (up to 100) and choices (A to D or A to E).</li>
+        <li><b>Set the answer key.</b> Tap the letters, or type or paste them (for example ABCDA BCDAD), or shade one sheet correctly and use <b>Read key from a shaded sheet</b>.</li>
+        <li><b>Add your class list</b> (optional): one name per line, in class-number order, so each paper is matched to a name.</li>
+        <li><b>Download the answer sheet (PDF)</b> and print it at 100% or "fit to page". Photocopies are fine.</li>
+      </ol>
+      <p class="note">Print a new sheet whenever you change the number of items or choices. The sheet and the key must match.</p>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h2>Instructions for students</h2><button class="btn mini" id="copystu">Copy</button></div>
+      <ol class="stu" id="stutext">
+        <li>Write your name, section and the date.</li>
+        <li>Shade your class number: Tens row and Ones row. For No. 7, shade 0 and 7. For No. 23, shade 2 and 3.</li>
+        <li>Shade only one circle per item, completely, with a dark pencil or black pen.</li>
+        <li>To change an answer, erase it completely. Do not put an X on a shaded circle.</li>
+        <li>Do not write on or near the four black corner squares.</li>
+        <li>Do not fold, crumple or staple the answer sheet.</li>
+      </ol>
+      <p class="note">Read these aloud before the exam, or paste them into your test paper. Correct: <span class="ex"><i></i><i class="f"></i><i></i><i></i></span> &nbsp;Wrong: <span class="ex"><i class="f"></i><i class="f"></i><i></i><i></i></span></p>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h2>Checking the papers</h2><p>Check papers tab</p></div>
+      <ol class="gsteps">
+        <li><b>Take or choose photos.</b> Use <b>Choose photos</b> to pick many at once, or <b>Take a photo</b> for one at a time.</li>
+        <li><b>Take good photos.</b> Lay each sheet flat, fit all four black squares in the frame, and use even light without shadows. Sideways or upside-down photos are fine.</li>
+        <li><b>Look at "Needs a look".</b> Tap <b>Review</b> to see how a paper was read. Tap a circle to change the answer; tap it again to make it blank.</li>
+        <li><b>Fix names if needed</b> by typing in the Student column.</li>
+        <li><b>Save your results.</b> Use <b>Download CSV</b> or <b>Copy for Excel</b> before closing. Results are not kept after you close the app.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h2>Item analysis and report</h2><p>Item analysis tab</p></div>
+      <ol class="gsteps">
+        <li><b>Choose the groups:</b> upper and lower 27% (standard), or 50% for very small classes.</li>
+        <li><b>Read each item:</b> facility index p, discrimination index D, mastery level and the decision to <b>Retain</b>, <b>Revise</b> or <b>Reject</b>.</li>
+        <li><b>Use the least mastered items</b> for remediation and for your least mastered competencies report.</li>
+        <li><b>Fill in Report details</b> once (school, quarter, school year, names), then tap <b>Item analysis report (PDF)</b> to print or submit.</li>
+      </ol>
+      <p class="note">The indices become dependable with about 20 or more papers.</p>
+    </div>
+  </div>
+
+  <div class="gcols" style="margin-top:18px">
+    <div class="card">
+      <div class="ch"><h2>How answers are read</h2></div>
+      <div class="tbl"><table class="rt">
+        <tr><th>What the student did</th><th>Result</th></tr>
+        <tr><td>Shaded one circle</td><td>That answer</td></tr>
+        <tr><td>Shaded two circles</td><td>Wrong, flagged "double"</td></tr>
+        <tr><td>X or check mark on another circle</td><td>Ignored; the shaded one counts</td></tr>
+        <tr><td>Shaded small or off-center</td><td>Still read</td></tr>
+        <tr><td>Erased one, shaded another</td><td>The darker one; flagged if unclear</td></tr>
+        <tr><td>X on top of a shaded circle</td><td>Counted as shaded; fix it in Review</td></tr>
+        <tr><td>Nothing shaded</td><td>Blank, flagged</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card faq">
+      <div class="ch"><h2>Problems and answers</h2></div>
+      <details><summary>"Could not find all four black corner squares"</summary><p>Retake the photo with the whole sheet inside the frame, lying flat, with no finger or shadow over a corner. Make sure the printout's corner squares are solid black.</p></details>
+      <details><summary>An answer was read wrong</summary><p>Tap Review and tap the right circle. If it happens often, use darker pencils, better light, or a scanner app such as Google Drive scan.</p></details>
+      <details><summary>No class number, or the same number twice</summary><p>Open Review and tap the correct Tens and Ones circles, or type the name directly in the results table.</p></details>
+      <details><summary>I can't change the number of items</summary><p>Items and choices are locked while there are checked papers. Download your results, then tap Clear all.</p></details>
+      <details><summary>Can I use it without internet?</summary><p>Yes, once installed. On Android, open the link in Chrome and choose Install app. On iPhone, open it in Safari, tap Share, then Add to Home Screen. Open it once online first.</p></details>
+      <details><summary>Are my students' photos uploaded?</summary><p>No. Photos are read on your own device and are never sent anywhere. The answer key and class list are saved only on this device.</p></details>
+    </div>
+  </div>
+</section>
 </main>
 
 <style>
@@ -348,6 +448,7 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
   <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Exam</a>
   <a href="#check" data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Check</a>
   <a href="#analysis" data-v="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Analysis</a>
+  <a href="#guide" data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>Guide</a>
   <button data-about><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
 </nav>
 
@@ -446,7 +547,8 @@ function layout(c){
   T(6,39,3,'Score');Ln(17,40.6,34,40.6);T(36,39,3,'/ '+c.n);
   T(104,20.5,3,'Class no.',{b:1});T(104,27,2.5,'Tens');T(104,34,2.5,'Ones');
   CLS.forEach(row=>row.forEach((b,d)=>C(b.x,b.y,G.cr,String(d),2.3)));
-  T(6,45.3,2.6,'Shade one circle per item completely with a dark pencil or black pen. Erase cleanly. Do not fold.',{col:'#333333'});
+  T(6,43.9,2.4,'Shade one circle per item completely with a dark pencil or black pen. Shade your class number: Tens and Ones.',{col:'#333333'});
+  T(6,47.1,2.4,'To change an answer, erase it completely. Do not put an X on a shaded circle. Do not fold or write near the black squares.',{col:'#333333'});
   Ln(6,49.5,174,49.5,'#999999',.2);
   T(6,246.2,2.2,'IKAW CHECK BI · By Teacher. For Teachers.',{col:'#777777'});
   grid(c.n,c.ch).forEach((it,i)=>{T(it.nx,it.y+.1,3,String(i+1),{a:'e',b:1});it.b.forEach((b,j)=>C(b.x,b.y,G.r,LET[j],2.5))});
@@ -544,12 +646,19 @@ function findSheet(im){
   }
   return best;
 }
-const IN=[[0,0]];for(let k=0;k<6;k++){const a=k*Math.PI/3;IN.push([.32*Math.cos(a),.32*Math.sin(a)])}for(let k=0;k<8;k++){const a=k*Math.PI/4+.39;IN.push([.62*Math.cos(a),.62*Math.sin(a)])}
+const IN=[];for(let u=-6;u<=6;u+=2)for(let v=-6;v<=6;v+=2)if(u*u+v*v<=40)IN.push([u/10,v/10]);
+const MID=Array.from({length:32},(_,k)=>[.7*Math.cos(k*Math.PI/16+.16),.7*Math.sin(k*Math.PI/16+.16)]);
 const RG=Array.from({length:16},(_,k)=>[Math.cos(k*Math.PI/8),Math.sin(k*Math.PI/8)]);
+/* A shaded bubble is dark across its face, even when shaded small or off-centre. An X or a check mark crosses the
+   bubble in strips, so around a ring inside the bubble it shows several separate dark patches. Such crossing marks
+   only count when the ring is mostly dark too. */
 function dark(im,H,cx,cy,r,rr){
-  let s=0;for(const[u,v]of IN)s+=samp(im,...proj(H,cx+u*r,cy+v*r));s/=IN.length;
-  const ring=RG.map(([u,v])=>samp(im,...proj(H,cx+u*rr,cy+v*rr))).sort((a,b)=>a-b),ref=ring[11];
-  return Math.max(0,Math.min(1,1-s/Math.max(ref,1)));
+  const ring=RG.map(([u,v])=>samp(im,...proj(H,cx+u*rr,cy+v*rr))).sort((a,b)=>a-b),ref=Math.max(ring[11],1);
+  const core=IN.map(([u,v])=>samp(im,...proj(H,cx+u*r,cy+v*r))).sort((a,b)=>a-b),c=Math.max(0,1-core[Math.floor(core.length*.4)]/ref);
+  const md=MID.map(([u,v])=>Math.max(0,1-samp(im,...proj(H,cx+u*r,cy+v*r))/ref)),cut=Math.max(.18,c*.5);
+  let tr=0;for(let i=0;i<md.length;i++)if((md[i]>cut)!==(md[(i+1)%md.length]>cut))tr++;
+  const m=[...md].sort((a,b)=>b-a)[Math.floor(md.length*.5)];
+  return Math.min(1,tr>=4?Math.min(c,m):c);
 }
 function otsu(v){const N=64,h=new Array(N).fill(0);v.forEach(d=>h[Math.min(N-1,Math.floor(d*N))]++);
   let tot=v.length,sum=0;h.forEach((c,i)=>sum+=i*c);let sb=0,wb=0;const bv=new Array(N).fill(0);
@@ -774,8 +883,8 @@ async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Cop
 
 /* ---------- routing ---------- */
 addEventListener('hashchange',()=>scrollTo(0,0));
-function route(){const v=['exam','check','analysis'].includes(location.hash.slice(1))?location.hash.slice(1):'exam';
-  for(const s of['exam','check','analysis'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function route(){const v=['exam','check','analysis','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'exam';
+  for(const s of['exam','check','analysis','guide'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 
 /* ---------- wiring ---------- */
 syncForm();fixKey();renderPreview();renderKey();renderAll();route();
@@ -823,6 +932,7 @@ document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',
 $('#abclose').addEventListener('click',closeAb);ab.addEventListener('click',e=>{if(e.target===ab)closeAb()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ab.hidden)closeAb()});
 $('#copyno').addEventListener('click',()=>copy('09352923547'));
+$('#copystu').addEventListener('click',()=>copy('INSTRUCTIONS\n'+[...document.querySelectorAll('#stutext li')].map((li,i)=>(i+1)+'. '+li.textContent).join('\n')));
 $('#close').addEventListener('click',()=>{$('#ov').hidden=true;rv=-1});
 $('#pv').addEventListener('click',()=>stepRv(-1));$('#nx').addEventListener('click',()=>stepRv(1));
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov'){$('#ov').hidden=true;rv=-1}});
