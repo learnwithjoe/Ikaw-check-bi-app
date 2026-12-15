@@ -2,963 +2,318 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IKAW CHECK BI</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1b1e23">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoNHS Research Repository</title>
+<meta name="description" content="Research studies by learners and teachers of Cogon National High School, El Salvador City, Misamis Oriental.">
+<link rel="icon" href="assets/seal-small.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f2f0ea,#111316);--card:light-dark(#fff,#1a1d21);--ink:light-dark(#1b1e23,#eceae4);--mute:light-dark(#5f636a,#9fa4ab);--line:light-dark(#e2ded4,#2c3036);--soft:light-dark(#f7f5f0,#202328);--red:light-dark(#cf2236,#ff6b72);--redbg:light-dark(#fdebed,#3a1b20);--ok:light-dark(#0f7a4b,#4cc38a);--okbg:light-dark(#e3f4eb,#16302a);--warn:light-dark(#a65300,#f0a64a);--warnbg:light-dark(#fdf0de,#3a2a16);--bar:#1b1e23;--sh:0 1px 2px #0000000d,0 8px 24px -12px #00000026}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left))}
-.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#list">Skip to results</a>
+<div id="demo" class="hide">Demo mode: showing sample studies. Add your Supabase details to <code>js/config.js</code> to turn on accounts and submissions.</div>
 
-<style>
-.appbar{background:var(--bar);color:#f3f1eb;position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top);box-shadow:0 1px 0 #ffffff14}
-.appbar .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-right:auto}
-.brand svg{width:40px;height:40px;flex:none}
-.brand b{display:block;font:800 21px/1 Archivo,sans-serif;letter-spacing:.01em}
-.brand b span{color:#ff6b72}
-.brand small{display:block;font-size:12.5px;color:#b9b7b0;margin-top:4px}
-.tabs{display:flex;gap:4px}
-.top .tabs a{display:flex;align-items:center;gap:8px;color:#cfcdc6;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px}
-.top .tabs a:hover{background:#ffffff12;color:#fff}
-.top .tabs a[aria-current]{background:#f3f1eb;color:#1b1e23}
-.tabs svg{width:18px;height:18px;flex:none}
-@media(max-width:1120px){.top .tabs a{padding:10px 11px;font-size:14px}.top .tabs a svg{display:none}}
-.ghost{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid #ffffff30;background:transparent;color:#f3f1eb;font-weight:600;font-size:15px}
-.ghost:hover{background:#ffffff12}
-.ghost svg{width:18px;height:18px}
-.bnav{display:none}
-@media(max-width:760px){
-  .top .tabs,.appbar #inst{display:none}
-  .appbar .wrap{min-height:60px}.brand svg{width:34px;height:34px}.brand b{font-size:19px}
-  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px #0004}
-  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;background:none;border:0;min-height:52px}
-  .bnav svg{width:22px;height:22px}
-  .bnav a[aria-current]{color:var(--red);background:var(--redbg)}
-  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-  .ghost.about-top{display:none}
-  .stack td.num{text-align:start}
-}
-</style>
-<header class="appbar top">
-  <div class="wrap">
-    <a class="brand" href="#exam" aria-label="IKAW CHECK BI home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="13" fill="#e0283a"/><path d="M13.6 17.4l4.4 4.4 8.3-8.9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#ffffff9a" stroke-width=".9"><circle cx="9.5" cy="35.5" r="2"/><circle cx="16.5" cy="35.5" r="2"/><circle cx="30.5" cy="35.5" r="2"/></g><circle cx="23.5" cy="35.5" r="2.2" fill="#fff"/></svg>
-      <span><b>IKAW CHECK <span>BI</span></b><small>By Teacher. For Teachers.</small></span>
-    </a>
-    <nav class="tabs" aria-label="Main">
-      <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Exam &amp; sheet</a>
-      <a href="#check" data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Check papers</a>
-      <a href="#analysis" data-v="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Item analysis</a>
-      <a href="#guide" data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>How to use</a>
-    </nav>
-    <button class="ghost" id="inst" hidden>Install app</button>
-    <button class="ghost about-top" data-about aria-label="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></button>
+<!-- Top bar -->
+<div class="topbar"><div class="wrap tb">
+ <span>Republic of the Philippines · Department of Education · Region X · Division of El Salvador City</span>
+ <span class="tbr"><a href="#about">About the repository</a><a href="https://www.deped.gov.ph" target="_blank" rel="noopener">DepEd</a></span>
+</div></div>
+
+<!-- School header -->
+<header class="masthead"><div class="wrap mh">
+ <a class="brand" href="#repository">
+  <img class="seal" alt="Seal of Cogon National High School" src="assets/seal-small.webp">
+  <span class="bn"><small>Department of Education</small><b>Cogon National High School</b><span>Research Repository</span></span>
+ </a>
+ <div class="acct">
+  <button class="btn signin" id="signin">Sign in</button>
+  <div id="me" class="hide">
+   <button class="mebtn" id="mebtn" aria-haspopup="true" aria-expanded="false"><span class="av" id="meav"></span><span id="mename"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+   <div class="menu hide" id="menu">
+    <div class="mhead"><b id="mfull"></b><small id="mrole"></small></div>
+    <a href="#mine">My submissions <span class="badge hide" id="myn"></span></a>
+    <button id="m-saved">Saved studies <span id="savedn" class="muted"></span></button>
+    <a href="#review" id="m-review" class="hide">Review queue <span class="badge hide" id="qn"></span></a>
+    <a href="#admin" id="m-admin" class="hide">Administrator</a>
+    <a href="#account">Account settings</a>
+    <button class="out" id="signout">Sign out</button>
+   </div>
   </div>
-</header>
+ </div>
+</div></header>
 
-<style>
-main.wrap{padding-top:28px;padding-bottom:56px}
-.view[hidden]{display:none}
-.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.phead h1{font-size:clamp(30px,4.4vw,42px);font-weight:800}
-.phead p{margin:8px 0 0;color:var(--mute);max-width:62ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
-.card+.card{margin-top:18px}
-.ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.ch h2{font-size:20px;font-weight:700}
-.ch p{margin:0;font-size:14px;color:var(--mute)}
-.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
-@media(max-width:940px){.cols{grid-template-columns:minmax(0,1fr)}}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.f .w{grid-column:1/-1}
-input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-size:16px;min-height:46px;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--redbg)}
-input:disabled,select:disabled{opacity:.55}
-textarea{min-height:120px;resize:vertical;line-height:1.5}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;position:relative;transition:transform .08s,background .15s}
-.btn:hover{background:var(--soft)}.btn:active{transform:translateY(1px)}
-.btn.p{background:#d1243a;border-color:#d1243a;color:#fff;box-shadow:0 6px 16px -8px #d1243a}
-.btn.p:hover{filter:brightness(1.07);background:#d1243a}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn svg{width:18px;height:18px;flex:none}
-.btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-.mini{min-height:38px;padding:7px 13px;font-size:14px;border-radius:10px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.note{font-size:13.5px;color:var(--mute);margin:10px 0 0}
-.msg{font-size:14px;margin:12px 0 0;min-height:1.4em;font-weight:500}
-.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
-.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:6px 16px;margin-top:14px;max-height:520px;overflow:auto;padding:2px}
-.ki{display:flex;align-items:center;gap:4px}
-.ki b{width:28px;text-align:right;font-size:13px;margin-right:4px;color:var(--mute);font-variant-numeric:tabular-nums}
-.ki button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:12px;font-weight:700;padding:0;transition:background .12s}
-.ki button:hover{border-color:var(--ink)}
-.ki button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
-.ki.miss b{color:var(--red)}
-.prev{position:sticky;top:92px}
-.sheetwrap{background:linear-gradient(160deg,light-dark(#e7e3d9,#24282e),light-dark(#d9d4c8,#1a1d21));border-radius:14px;padding:clamp(14px,3vw,26px)}
-.sheet{background:#fff;border-radius:4px;box-shadow:0 2px 4px #0002,0 18px 40px -18px #0006;overflow:hidden;transform:rotate(-.4deg)}
-.sheet svg{display:block;width:100%;height:auto}
-</style>
-<main class="wrap">
+<!-- Main menu -->
+<div class="navbar"><div class="wrap nb">
+ <nav id="nav" aria-label="Main"><a href="#repository" data-v="repository" class="on">Repository</a><a href="#submit" data-v="submit">Submit research</a><a href="#news" data-v="news">News &amp; events</a><a href="#about" data-v="about">About</a><a href="#policy" data-v="policy">Policies</a></nav>
+ <button class="icon" id="n-search" aria-label="Search research"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+</div></div>
 
-<section class="view" id="v-exam">
-  <div class="phead">
-    <div><h1>Set up your exam</h1><p>Enter the details and the answer key, then download the answer sheet and print it for your class.</p></div>
+<!-- Banner, numbers and quick links (repository page only) -->
+<div id="hero">
+ <section class="banner"><div class="wrap">
+  <div class="eyebrow"><i></i> Learner and teacher research</div>
+  <h1 class="big">CoNHS Research Repository</h1>
+  <p class="lead">Starting point for learners interested in exploring research studies by Cogon National High School students across recent school years.</p>
+  <form class="search" id="sform" role="search"><input id="q" type="search" placeholder="Search by title, author or keyword" aria-label="Search research"><button>Search</button></form>
+ </div></section>
+ <div class="wrap">
+  <div class="stats"><div><b id="s1">0</b><span>Studies</span></div><div><b id="s2">0</b><span>Strands &amp; programs</span></div><div><b id="s3">0</b><span>School years</span></div><div><b id="s4">0</b><span>Researchers</span></div></div>
+ </div>
+ <section class="quick"><div class="wrap">
+  <h2 class="sec">Explore the repository</h2>
+  <div class="tiles">
+   <a class="tile" href="#list"><span class="no">01</span><b>Browse studies</b><p>Filter published research by school year, grade level and strand.</p></a>
+   <a class="tile" href="#submit"><span class="no">02</span><b>Submit research</b><p>Send your final paper for review by your research adviser.</p></a>
+   <a class="tile" href="#mine"><span class="no">03</span><b>Track your paper</b><p>See whether your submission is pending, returned or published.</p></a>
+   <a class="tile" href="#about"><span class="no">04</span><b>Read and cite</b><p>Open full papers and copy ready-made APA 7 and MLA 9 citations.</p></a>
   </div>
-  <div class="cols">
-    <div>
-      <div class="card">
-        <div class="ch"><h2>Exam details</h2><p>Shown on top of the sheet</p></div>
-        <div class="f">
-          <div class="w"><label for="title">Exam title</label><input type="text" id="title" maxlength="60"></div>
-          <div class="w"><label for="sub">Subject, grade or section</label><input type="text" id="sub" maxlength="70"></div>
-          <div><label for="n">Number of items</label><input type="number" id="n" min="1" max="100" inputmode="numeric"></div>
-          <div><label for="ch">Choices</label><select id="ch"><option value="4">A to D</option><option value="5">A to E</option></select></div>
-          <div><label for="paper">Paper</label><select id="paper"><option value="letter">Short bond (8.5×11 in)</option><option value="a4">A4</option><option value="long">Long bond (8.5×13 in)</option></select></div>
-          <div><label for="copies">Copies in PDF</label><input type="number" id="copies" min="1" max="80" inputmode="numeric"></div>
-        </div>
-        <p class="note" id="locknote" hidden>Items and choices are locked while there are checked papers. Clear the results to change them.</p>
-      </div>
-
-      <div class="card">
-        <div class="ch"><h2>Answer key</h2><span class="chip" id="keycount"></span></div>
-        <p class="note" id="samplenote" style="margin:-4px 0 12px">A sample key is loaded. Replace it with yours.</p>
-        <label for="keytxt">Type or paste the key</label>
-        <div class="row" style="flex-wrap:nowrap"><input type="text" id="keytxt" placeholder="e.g. ABDCA BCDAD …" autocomplete="off" autocapitalize="characters"><button class="btn" id="keyapply">Apply</button></div>
-        <div class="row" style="margin-top:12px">
-          <span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Read key from a shaded sheet<input type="file" id="keyfile" accept="image/*"></span>
-          <button class="btn" id="keyclear">Clear key</button>
-        </div>
-        <p class="msg" id="keymsg"></p>
-        <div class="keygrid" id="keygrid"></div>
-      </div>
-
-      <div class="card">
-        <div class="ch"><h2>Class list</h2><p>Optional</p></div>
-        <label for="roster">One name per line, in class-number order</label>
-        <textarea id="roster" placeholder="Abella, Mark&#10;Bacus, Janine&#10;Cabahug, Ella"></textarea>
-        <p class="note">Students shade their class number on the sheet, so each paper is matched to a name automatically.</p>
-      </div>
-    </div>
-
-    <div class="prev">
-      <div class="card">
-        <div class="ch"><h2>Answer sheet</h2><span class="chip" id="papername"></span></div>
-        <div class="sheetwrap"><div class="sheet" id="preview"></div></div>
-        <div class="row" style="margin-top:16px">
-          <button class="btn p" id="pdfbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download answer sheet (PDF)</button>
-          <span class="note" id="pdfnote" style="margin:0"></span>
-        </div>
-        <p class="note">Print at 100% or "fit to page". Photocopies work too, as long as the four black corner squares stay sharp.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.drop{border:2px dashed var(--line);border-radius:16px;padding:30px 20px;text-align:center;background:var(--soft);transition:border-color .15s,background .15s}
-.drop.on{border-color:var(--red);background:var(--redbg)}
-.drop .ill{width:84px;height:84px;margin:0 auto 12px;display:block}
-.drop h2{font-size:22px;margin-bottom:6px}
-.pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:16px auto 0;max-width:420px}
-.pbar[hidden]{display:none}
-.pbar i{display:block;height:100%;width:0;background:#d1243a;transition:width .2s}
-.tips{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.tips li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;font-size:14.5px}
-.tips svg{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--redbg);color:var(--red)}
-.checkgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:stretch}
-@media(max-width:940px){.checkgrid{grid-template-columns:minmax(0,1fr)}}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}
-.stats:empty{display:none}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
-.stat b{display:block;font:800 32px/1.05 Archivo,sans-serif;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:var(--mute)}
-.stat.hl{background:var(--bar);border-color:var(--bar);color:#f3f1eb}.stat.hl span{color:#bdbab2}.stat.hl b{color:#ff8a90}
-table{width:100%;border-collapse:collapse;background:var(--card)}
-th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover td{background:var(--soft)}
-th{font-size:12.5px;color:var(--mute);font-weight:600;background:var(--soft)}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.tbl{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh);background:var(--card)}
-td input{min-height:38px;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:transparent;width:100%;font-size:15px;font-weight:500}
-td input:hover,td input:focus{border-color:var(--line);background:var(--card)}
-.flag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--warnbg);color:var(--warn);margin:2px 3px 2px 0}
-.flag.bad{background:var(--redbg);color:var(--red)}
-.pill{display:inline-block;min-width:62px;text-align:center;font-weight:700;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
-.pill.hi{background:var(--okbg);color:var(--ok)}.pill.mid{background:var(--warnbg);color:var(--warn)}.pill.lo{background:var(--redbg);color:var(--red)}
-.empty{text-align:center;padding:34px 16px;color:var(--mute)}
-.empty b{display:block;color:var(--ink);font:700 18px Archivo,sans-serif;margin-bottom:4px}
-</style>
-<section class="view" id="v-check" hidden>
-  <div class="phead">
-    <div><h1>Check papers</h1><p>Take or choose photos of the shaded sheets. Each one is scored in about a second, right on this device.</p></div>
-  </div>
-  <div class="checkgrid">
-    <div class="drop" id="drop">
-      <svg class="ill" viewBox="0 0 84 84" aria-hidden="true"><rect x="16" y="8" width="44" height="58" rx="4" fill="var(--card)" stroke="var(--line)" stroke-width="2" transform="rotate(-6 38 37)"/><rect x="24" y="14" width="44" height="58" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><rect x="27" y="17" width="5" height="5" fill="var(--ink)"/><rect x="60" y="17" width="5" height="5" fill="var(--ink)"/><rect x="27" y="64" width="5" height="5" fill="var(--ink)"/><rect x="60" y="64" width="5" height="5" fill="var(--ink)"/><g fill="none" stroke="var(--mute)" stroke-width="1.4"><circle cx="38" cy="32" r="3"/><circle cx="46" cy="32" r="3"/><circle cx="54" cy="32" r="3"/><circle cx="38" cy="42" r="3"/><circle cx="54" cy="42" r="3"/><circle cx="46" cy="52" r="3"/><circle cx="54" cy="52" r="3"/></g><circle cx="46" cy="42" r="3.4" fill="var(--ink)"/><circle cx="38" cy="52" r="3.4" fill="var(--ink)"/><circle cx="64" cy="66" r="13" fill="var(--red)"/><path d="M58.5 66.3l3.8 3.8 7-7.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h2>Drop photos of shaded sheets</h2>
-      <p class="note" style="margin:0 0 18px">Pick many at once: JPG or PNG, from the phone camera or a scanner app.</p>
-      <div class="row" style="justify-content:center">
-        <span class="btn p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V8M7 13l5-5 5 5M5 4h14"/></svg>Choose photos<input type="file" id="files" accept="image/*" multiple></span>
-        <span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a photo<input type="file" id="cam" accept="image/*" capture="environment"></span>
-        <button class="btn" id="demo">Try a sample paper</button>
-      </div>
-      <div class="pbar" id="pbar" hidden><i></i></div>
-      <p class="msg" id="prog" aria-live="polite"></p>
-    </div>
-    <div class="card">
-      <div class="ch"><h2>For a clean read</h2></div>
-      <ul class="tips">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="4" height="4" fill="currentColor"/><rect x="16" y="4" width="4" height="4" fill="currentColor"/><rect x="4" y="16" width="4" height="4" fill="currentColor"/><rect x="16" y="16" width="4" height="4" fill="currentColor"/></svg><span>Fit all four black corner squares in the photo, with the sheet lying flat.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span>Use even light. Avoid strong shadows from your phone or hand.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4"/></svg><span>Scanner apps (CamScanner, Google Drive scan) give the cleanest images.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><span>Photos stay on this device. Nothing is uploaded anywhere.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="12" r="4" fill="currentColor"/><circle cx="17" cy="12" r="4" fill="currentColor"/></svg><span>Two shaded answers count as wrong and are flagged in red. X marks and check marks on other circles are ignored.</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="stats" id="stats"></div>
-
-  <div class="row" style="justify-content:space-between;margin:26px 0 12px">
-    <h2 style="font-size:22px">Results</h2>
-    <div class="row">
-      <button class="btn mini" id="csv1">Download CSV</button>
-      <button class="btn mini" id="copy1">Copy for Excel</button>
-      <button class="btn mini" id="clear">Clear all</button>
-    </div>
-  </div>
-  <div class="tbl scroll"><table class="stack" id="res"><thead><tr><th class="num">No.</th><th>Student</th><th class="num">Score</th><th class="num">%</th><th>Needs a look</th><th></th></tr></thead><tbody></tbody></table>
-    <div class="empty" id="resnote"><b>No papers checked yet</b>Results stay here until you close or reload the page. Download the CSV before leaving.</div></div>
-</section>
-
-<style>
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;min-width:60px}
-.bar i{display:block;height:100%;background:var(--ink);border-radius:5px}
-.bar i.lo{background:var(--red)}
-.dist{display:grid;gap:7px}
-.dist div{display:grid;grid-template-columns:72px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px}
-.dist .bar{height:20px;border-radius:6px}
-.dist .bar i{background:var(--red);border-radius:6px}
-td.k{font-weight:700;color:var(--ok)}
-.least{display:flex;flex-wrap:wrap;gap:6px}
-.least span{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:14px}
-.least b{color:var(--red)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-@media(max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}
-.two>.card{margin:0}
-.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
-.dec div{border-radius:16px;padding:16px 18px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh)}
-.dec b{display:block;font:800 34px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
-.dec span{font-size:14px;font-weight:600}
-.dec small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
-.dec .r b,.dec .r span{color:var(--ok)}.dec .v b,.dec .v span{color:var(--warn)}.dec .x b,.dec .x span{color:var(--red)}
-.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.tag.r{background:var(--okbg);color:var(--ok)}.tag.v{background:var(--warnbg);color:var(--warn)}.tag.x{background:var(--redbg);color:var(--red)}.tag.n{background:var(--soft);color:var(--mute)}
-#items td,#items th{white-space:nowrap}
-#items td.wrap{white-space:normal;min-width:150px;font-size:13px;color:var(--mute)}
-.settings{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:0 0 18px}
-.settings>div{min-width:180px}
-.legend2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
-.legend2 table{font-size:13.5px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.legend2 th,.legend2 td{padding:6px 9px}
-details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-position:outside}
-.rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-</style>
-<section class="view" id="v-analysis" hidden>
-  <div class="phead">
-    <div><h1>Item analysis</h1><p>DepEd-style analysis of every item: facility and discrimination indices, mastery level, and a decision to retain, revise or reject.</p></div>
-  </div>
-  <div class="settings card">
-    <div><label for="gp">Upper and lower groups</label><select id="gp"><option value="0.27">27% each (standard)</option><option value="0.25">25% each</option><option value="0.33">33% each</option><option value="0.5">50% each (small class)</option></select></div>
-    <div><label for="pm">Facility index computed from</label><select id="pm"><option value="class">Whole class</option><option value="ul">Upper and lower groups (U-L method)</option></select></div>
-    <p class="note" id="gnote" style="margin:0 0 10px;flex:1 1 220px"></p>
-  </div>
-  <div class="stats" id="astats" style="margin-top:0"></div>
-  <div class="dec" id="dec"></div>
-  <div class="two">
-    <div class="card"><div class="ch"><h2>Score distribution</h2><p>Papers per range</p></div><div class="dist" id="dist"></div></div>
-    <div class="card"><div class="ch"><h2>Least mastered items</h2><p>Below 75% correct, lowest first</p></div><div class="least" id="least"></div>
-      <p class="note">Use these for remediation and for reporting least mastered competencies.</p></div>
-  </div>
-  <div class="row" style="justify-content:space-between;margin:26px 0 12px">
-    <h2 style="font-size:22px">Per item</h2>
-    <div class="row"><button class="btn mini p" id="rpt">Item analysis report (PDF)</button><button class="btn mini" id="csv2">Download CSV</button><button class="btn mini" id="copy2">Copy for Excel</button></div>
-  </div>
-  <div class="tbl scroll"><table id="items"></table></div>
-  <p class="note" id="anote"></p>
-
-  <details class="card" style="margin-top:18px">
-    <summary>Report details (for the PDF)</summary>
-    <div class="rf" style="margin-top:14px">
-      <div><label for="r_school">School</label><input type="text" id="r_school" placeholder="e.g. Cogon National High School"></div>
-      <div><label for="r_q">Quarter / term</label><input type="text" id="r_q" placeholder="e.g. Third Quarter"></div>
-      <div><label for="r_sy">School year</label><input type="text" id="r_sy" placeholder="e.g. 2026–2027"></div>
-      <div><label for="r_t">Prepared by (teacher)</label><input type="text" id="r_t"></div>
-      <div><label for="r_c">Checked by</label><input type="text" id="r_c" placeholder="Name, position"></div>
-      <div><label for="r_n">Noted by</label><input type="text" id="r_n" placeholder="Name, position"></div>
-    </div>
-  </details>
-
-  <details class="card" style="margin-top:18px">
-    <summary>How to read the analysis</summary>
-    <div class="legend2">
-      <div><h3 style="font-size:15px;margin:0 0 6px">Facility (difficulty) index, p</h3><p class="note" style="margin:0 0 8px">p = number who got the item right ÷ number of examinees.</p>
-        <table><tr><th>p</th><th>Interpretation</th></tr><tr><td>0.81 – 1.00</td><td>Very easy</td></tr><tr><td>0.61 – 0.80</td><td>Easy</td></tr><tr><td>0.41 – 0.60</td><td>Average</td></tr><tr><td>0.21 – 0.40</td><td>Difficult</td></tr><tr><td>0.00 – 0.20</td><td>Very difficult</td></tr></table></div>
-      <div><h3 style="font-size:15px;margin:0 0 6px">Discrimination index, D</h3><p class="note" style="margin:0 0 8px">D = (right in upper group − right in lower group) ÷ students per group.</p>
-        <table><tr><th>D</th><th>Interpretation</th></tr><tr><td>0.40 and above</td><td>Excellent</td></tr><tr><td>0.30 – 0.39</td><td>Reasonably good</td></tr><tr><td>0.20 – 0.29</td><td>Marginal</td></tr><tr><td>0.19 and below</td><td>Poor</td></tr><tr><td>Below 0</td><td>Negative: check the key</td></tr></table></div>
-      <div><h3 style="font-size:15px;margin:0 0 6px">Decision</h3><p class="note" style="margin:0 0 8px">Difficulty level against discrimination level.</p>
-        <table><tr><th></th><th>Exc.</th><th>Good</th><th>Marg.</th><th>Poor</th></tr><tr><td>Very easy</td><td>Retain</td><td>Revise</td><td>Revise</td><td>Reject</td></tr><tr><td>Easy</td><td>Retain</td><td>Retain</td><td>Revise</td><td>Reject</td></tr><tr><td>Average</td><td>Retain</td><td>Retain</td><td>Revise</td><td>Reject</td></tr><tr><td>Difficult</td><td>Retain</td><td>Retain</td><td>Revise</td><td>Reject</td></tr><tr><td>Very difficult</td><td>Retain</td><td>Revise</td><td>Revise</td><td>Reject</td></tr></table></div>
-      <div><h3 style="font-size:15px;margin:0 0 6px">Mastery level (DepEd MPS scale)</h3><p class="note" style="margin:0 0 8px">Used for the class MPS and for each item's percent correct.</p>
-        <table><tr><th>MPS</th><th>Descriptive equivalent</th></tr><tr><td>96 – 100</td><td>Mastered</td></tr><tr><td>86 – 95</td><td>Closely approximating mastery</td></tr><tr><td>66 – 85</td><td>Moving towards mastery</td></tr><tr><td>35 – 65</td><td>Average mastery</td></tr><tr><td>15 – 34</td><td>Low mastery</td></tr><tr><td>5 – 14</td><td>Very low mastery</td></tr><tr><td>0 – 4</td><td>Absolutely no mastery</td></tr></table></div>
-      <div><h3 style="font-size:15px;margin:0 0 6px">Distractors and reliability</h3><p class="note" style="margin:0">A wrong option works as a distractor when at least one student picks it and the lower group picks it more than the upper group. Options nobody picked, or that attract the upper group, are listed so you can rewrite them.<br><br>KR-20 estimates how consistent the whole test is: 0.90 and up excellent, 0.80–0.89 good, 0.70–0.79 acceptable, 0.60–0.69 questionable, below 0.60 poor. It is most meaningful with 20 or more papers.</p></div>
-    </div>
-  </details>
-</section>
-<style>
-.gsteps{margin:0;padding-left:22px;display:grid;gap:10px}
-.gsteps li{padding-left:4px}
-.gsteps b{font-weight:600}
-.gcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:940px){.gcols{grid-template-columns:minmax(0,1fr)}}
-.gcols>.card{margin:0}
-.stu{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:14px 16px 14px 34px;margin:0}
-.stu li{margin:4px 0}
-.ex{display:inline-flex;gap:4px;vertical-align:middle;margin:0 2px}
-.ex i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block}
-.ex i.f{background:var(--ink)}
-.faq details{border-top:1px solid var(--line);padding:12px 0}
-.faq details:first-of-type{border-top:0}
-.faq summary{cursor:pointer;font-weight:600;min-height:28px}
-.faq p{margin:8px 0 0;color:var(--mute);font-size:15px}
-.rt td:first-child{font-weight:500}
-</style>
-<section class="view" id="v-guide" hidden>
-  <div class="phead">
-    <div><h1>How to use IKAW CHECK BI</h1><p>From setting the answer key to submitting the item analysis report. Everything runs on your device, and nothing needs an account.</p></div>
-  </div>
-
-  <div class="gcols">
-    <div class="card">
-      <div class="ch"><h2>Before the exam</h2><p>Exam &amp; sheet tab</p></div>
-      <ol class="gsteps">
-        <li><b>Enter the exam details:</b> title, subject or section, number of items (up to 100) and choices (A to D or A to E).</li>
-        <li><b>Set the answer key.</b> Tap the letters, or type or paste them (for example ABCDA BCDAD), or shade one sheet correctly and use <b>Read key from a shaded sheet</b>.</li>
-        <li><b>Add your class list</b> (optional): one name per line, in class-number order, so each paper is matched to a name.</li>
-        <li><b>Download the answer sheet (PDF)</b> and print it at 100% or "fit to page". Photocopies are fine.</li>
-      </ol>
-      <p class="note">Print a new sheet whenever you change the number of items or choices. The sheet and the key must match.</p>
-    </div>
-
-    <div class="card">
-      <div class="ch"><h2>Instructions for students</h2><button class="btn mini" id="copystu">Copy</button></div>
-      <ol class="stu" id="stutext">
-        <li>Write your name, section and the date.</li>
-        <li>Shade your class number: Tens row and Ones row. For No. 7, shade 0 and 7. For No. 23, shade 2 and 3.</li>
-        <li>Shade only one circle per item, completely, with a dark pencil or black pen.</li>
-        <li>To change an answer, erase it completely. Do not put an X on a shaded circle.</li>
-        <li>Do not write on or near the four black corner squares.</li>
-        <li>Do not fold, crumple or staple the answer sheet.</li>
-      </ol>
-      <p class="note">Read these aloud before the exam, or paste them into your test paper. Correct: <span class="ex"><i></i><i class="f"></i><i></i><i></i></span> &nbsp;Wrong: <span class="ex"><i class="f"></i><i class="f"></i><i></i><i></i></span></p>
-    </div>
-
-    <div class="card">
-      <div class="ch"><h2>Checking the papers</h2><p>Check papers tab</p></div>
-      <ol class="gsteps">
-        <li><b>Take or choose photos.</b> Use <b>Choose photos</b> to pick many at once, or <b>Take a photo</b> for one at a time.</li>
-        <li><b>Take good photos.</b> Lay each sheet flat, fit all four black squares in the frame, and use even light without shadows. Sideways or upside-down photos are fine.</li>
-        <li><b>Look at "Needs a look".</b> Tap <b>Review</b> to see how a paper was read. Tap a circle to change the answer; tap it again to make it blank.</li>
-        <li><b>Fix names if needed</b> by typing in the Student column.</li>
-        <li><b>Save your results.</b> Use <b>Download CSV</b> or <b>Copy for Excel</b> before closing. Results are not kept after you close the app.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <div class="ch"><h2>Item analysis and report</h2><p>Item analysis tab</p></div>
-      <ol class="gsteps">
-        <li><b>Choose the groups:</b> upper and lower 27% (standard), or 50% for very small classes.</li>
-        <li><b>Read each item:</b> facility index p, discrimination index D, mastery level and the decision to <b>Retain</b>, <b>Revise</b> or <b>Reject</b>.</li>
-        <li><b>Use the least mastered items</b> for remediation and for your least mastered competencies report.</li>
-        <li><b>Fill in Report details</b> once (school, quarter, school year, names), then tap <b>Item analysis report (PDF)</b> to print or submit.</li>
-      </ol>
-      <p class="note">The indices become dependable with about 20 or more papers.</p>
-    </div>
-  </div>
-
-  <div class="gcols" style="margin-top:18px">
-    <div class="card">
-      <div class="ch"><h2>How answers are read</h2></div>
-      <div class="tbl"><table class="rt">
-        <tr><th>What the student did</th><th>Result</th></tr>
-        <tr><td>Shaded one circle</td><td>That answer</td></tr>
-        <tr><td>Shaded two circles</td><td>Wrong, flagged "double"</td></tr>
-        <tr><td>X or check mark on another circle</td><td>Ignored; the shaded one counts</td></tr>
-        <tr><td>Shaded small or off-center</td><td>Still read</td></tr>
-        <tr><td>Erased one, shaded another</td><td>The darker one; flagged if unclear</td></tr>
-        <tr><td>X on top of a shaded circle</td><td>Counted as shaded; fix it in Review</td></tr>
-        <tr><td>Nothing shaded</td><td>Blank, flagged</td></tr>
-      </table></div>
-    </div>
-
-    <div class="card faq">
-      <div class="ch"><h2>Problems and answers</h2></div>
-      <details><summary>"Could not find all four black corner squares"</summary><p>Retake the photo with the whole sheet inside the frame, lying flat, with no finger or shadow over a corner. Make sure the printout's corner squares are solid black.</p></details>
-      <details><summary>An answer was read wrong</summary><p>Tap Review and tap the right circle. If it happens often, use darker pencils, better light, or a scanner app such as Google Drive scan.</p></details>
-      <details><summary>No class number, or the same number twice</summary><p>Open Review and tap the correct Tens and Ones circles, or type the name directly in the results table.</p></details>
-      <details><summary>I can't change the number of items</summary><p>Items and choices are locked while there are checked papers. Download your results, then tap Clear all.</p></details>
-      <details><summary>Can I use it without internet?</summary><p>Yes, once installed. On Android, open the link in Chrome and choose Install app. On iPhone, open it in Safari, tap Share, then Add to Home Screen. Open it once online first.</p></details>
-      <details><summary>Are my students' photos uploaded?</summary><p>No. Photos are read on your own device and are never sent anywhere. The answer key and class list are saved only on this device.</p></details>
-    </div>
-  </div>
-</section>
-</main>
-
-<style>
-.foot{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mute);font-size:14px}
-.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-.foot b{color:var(--ink)}
-.foot button{background:none;border:0;color:var(--red);font-weight:600;padding:8px 0;min-height:44px}
-</style>
-<footer class="foot"><div class="wrap"><span><b>IKAW CHECK BI</b> · Made by Joel Sabasaje Gabac</span><button data-about>About and contact</button></div></footer>
-
-<nav class="bnav tabs" aria-label="Main">
-  <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Exam</a>
-  <a href="#check" data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Check</a>
-  <a href="#analysis" data-v="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Analysis</a>
-  <a href="#guide" data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>Guide</a>
-  <button data-about><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
-</nav>
-
-<style>
-.ov{position:fixed;inset:0;background:#0009;backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:9}
-.ov[hidden]{display:none}
-.ovb{background:var(--card);border-radius:18px;padding:18px;width:min(760px,100%);box-shadow:0 30px 60px -20px #000a}
-.ovb canvas{display:block;width:100%;border-radius:8px;cursor:crosshair;touch-action:manipulation}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:10px 0}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.5px solid;vertical-align:-1px;margin-right:5px}
-.about{width:min(520px,100%);padding:0;overflow:hidden;margin-top:6vh}
-.about .hero{background:var(--bar);color:#f3f1eb;padding:28px 24px 22px;text-align:center}
-.about .hero svg{width:72px;height:72px}
-.about .hero h2{font-size:28px;font-weight:800;margin-top:10px}.about .hero h2 span{color:#ff6b72}
-.about .hero p{margin:6px 0 0;color:#c9c6be}
-.about .body{padding:20px 24px 24px}
-.dev{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
-.dev .av{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 19px Archivo,sans-serif;flex:none}
-.dev b{display:block;font-size:17px}.dev span{font-size:13.5px;color:var(--mute)}
-.contact{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.contact li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
-.contact svg{width:40px;height:40px;padding:9px;border-radius:10px;background:var(--redbg);color:var(--red)}
-.contact small{display:block;color:var(--mute);font-size:12.5px}
-.contact a{color:inherit;font-weight:600;text-decoration:none}
-.about h3{font-size:15px;margin:20px 0 6px}
-.about ol{margin:0;padding-left:20px;font-size:14.5px}
-.about .fine{font-size:12.5px;color:var(--mute);margin:16px 0 0}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--bar);color:#f3f1eb;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14.5px;box-shadow:0 12px 30px -10px #000a;transition:opacity .2s,transform .2s;z-index:12;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){.toast{bottom:calc(96px + env(safe-area-inset-bottom))}}
-</style>
-<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt">
-  <div class="ovb">
-    <div class="row" style="justify-content:space-between">
-      <h2 id="ovt" style="font-size:20px"></h2>
-      <div class="row"><button class="btn mini" id="pv" aria-label="Previous paper">‹ Prev</button><button class="btn mini" id="nx" aria-label="Next paper">Next ›</button><button class="btn mini" id="close">Close</button></div>
-    </div>
-    <div class="legend"><span><i style="border-color:#11a05f"></i>Correct</span><span><i style="border-color:#e0283a"></i>Wrong answer</span><span><i style="border-color:#11a05f;border-style:dashed"></i>Correct answer</span><span><i style="border-color:#f08a00;border-radius:3px"></i>Blank, faint or double</span></div>
-    <p class="note" style="margin:0 0 10px">Tap a circle to change what was read. Tap it again to make that item blank.</p>
-    <canvas id="rvc"></canvas>
-  </div>
+ </div></section>
+ <section class="newsec hide" id="hnews"><div class="wrap">
+  <div class="sechead"><h2 class="sec">News and events</h2><a class="more" href="#news">View all news and events <span aria-hidden="true">→</span></a></div>
+  <div class="ngrid" id="hnewslist"></div>
+ </div></section>
 </div>
 
-<div class="ov" id="ab" hidden role="dialog" aria-modal="true" aria-labelledby="abt">
-  <div class="ovb about">
-    <div class="hero">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="13" fill="#e0283a"/><path d="M13.6 17.4l4.4 4.4 8.3-8.9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#ffffff9a" stroke-width=".9"><circle cx="9.5" cy="35.5" r="2"/><circle cx="16.5" cy="35.5" r="2"/><circle cx="30.5" cy="35.5" r="2"/></g><circle cx="23.5" cy="35.5" r="2.2" fill="#fff"/></svg>
-      <h2 id="abt">IKAW CHECK <span>BI</span></h2>
-      <p>By Teacher. For Teachers.</p>
-    </div>
-    <div class="body">
-      <div class="dev"><div class="av" aria-hidden="true">JG</div><div><b>Joel S. Gabac</b><span>Teacher and developer of IKAW CHECK BI</span></div></div>
-      <ul class="contact">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Mobile</small><a href="tel:+639352923547">0935 292 3547</a></span><button class="btn mini" id="copyno">Copy</button></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg><span><small>Facebook</small><span id="fb">Joel S. Gabac</span></span><span></span></li>
-      </ul>
-      <h3>How it works</h3>
-      <ol><li>Set the answer key and print the answer sheet.</li><li>Students shade their answers and class number.</li><li>Photograph the sheets and upload them here for instant scores and item analysis.</li></ol>
-      <p class="fine">Free to use. Photos are read on your own device and never uploaded. PDF sheets are made with jsPDF (MIT license). Version 1.3</p>
-      <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="abclose">Close</button></div>
-    </div>
-  </div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- Repository -->
+<section id="v-repository" class="view"><main>
+ <div class="wrap"><h2 class="sec">Published research</h2></div>
+ <div class="wrap layout">
+ <aside class="side" aria-label="Filters">
+  <h4>School year</h4><select id="fy" aria-label="School year"><option value="">All years</option></select>
+  <h4>Grade level</h4><select id="fg" aria-label="Grade level"><option value="">All grade levels</option></select>
+  <h4>Strand / program</h4><div id="subs"></div>
+  <label id="savedwrap" class="sv hide"><input type="checkbox" id="fsaved"> Saved studies only</label>
+  <p style="margin:12px 0 0"><button class="btn g sm" id="clear" type="button">Clear filters</button></p>
+ </aside>
+ <div>
+  <div class="bar"><span class="count" id="count"></span><select id="sort" aria-label="Sort"><option value="n">Newest first</option><option value="o">Oldest first</option><option value="t">Title A–Z</option></select></div>
+  <div id="note" class="note hide"></div>
+  <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+ </div>
+</div></main></section>
 
-<script src="jspdf.umd.min.js"></script>
+<!-- Submit -->
+<main id="v-submit" class="view hide"><div class="wrap narrow">
+ <div id="subgate"></div>
+ <form class="box form hide" id="sf" novalidate>
+  <h2 id="sfh">Submit your research</h2>
+  <div class="note">Complete all required information and attach your research paper in PDF format. Your research adviser reviews every submission before it appears in the repository.</div>
+  <label for="f-t">Research title *</label><input id="f-t" maxlength="300">
+  <label for="f-a">Authors / group members * <small>one name per line, e.g. Juan Dela Cruz</small></label><textarea id="f-a" rows="3"></textarea>
+  <div class="grid2">
+   <div><label for="f-g">Grade level *</label><select id="f-g"></select></div>
+   <div><label for="f-s">Strand / program *</label><select id="f-s"></select></div>
+   <div><label for="f-y">School year *</label><select id="f-y"></select></div>
+   <div><label for="f-st">Section <small>optional</small></label><input id="f-st" placeholder="e.g. Rizal"></div>
+  </div>
+  <label for="f-adv">Research adviser * <small>for teachers' research, the reviewing committee or head</small></label><input id="f-adv" placeholder="e.g. Mr. Joel Gabac">
+  <label for="f-ab">Abstract * <small id="wc">0 words · aim for 150–300</small></label><textarea id="f-ab" rows="8"></textarea>
+  <label for="f-k">Keywords * <small>separate with commas</small></label><input id="f-k" placeholder="e.g. moringa, plant growth, organic fertilizer">
+  <label for="f-pdf">Full paper (PDF, up to 20 MB)</label><input id="f-pdf" type="file" accept="application/pdf"><div class="hint" id="pdfnow"></div>
+  <label for="f-link">Or link to your paper <small>Google Drive or other https:// link</small></label><input id="f-link" type="url" placeholder="https://">
+  <label class="check"><input type="checkbox" id="f-ok"> <span>All authors (and their parents or guardians, for learners under 18) agree to publish this paper in the school repository, and our research adviser has approved this final version. Personal information of respondents has been removed, in line with the Data Privacy Act of 2012.</span></label>
+  <div class="err" id="ferr" role="alert"></div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="fsub">Submit for adviser review</button><button type="button" class="btn g hide" id="fcancel">Cancel editing</button></div>
+ </form>
+</div></main>
+
+<!-- My submissions -->
+<main id="v-mine" class="view hide"><div class="wrap narrow">
+ <div class="vh"><h2>My submissions</h2><a class="btn" href="#submit">Submit new research</a></div>
+ <div id="minebody" class="list2"></div>
+</div></main>
+
+<!-- Review queue -->
+<main id="v-review" class="view hide"><div class="wrap narrow">
+ <div class="vh"><h2>Review queue</h2><div class="tabs" id="rtabs"><button data-r="pending" class="on">Pending</button><button data-r="returned">Returned</button><button data-r="approved">Published</button></div></div>
+ <div id="revbody" class="list2"></div>
+</div></main>
+
+<!-- Administrator -->
+<main id="v-admin" class="view hide"><div class="wrap wide">
+ <div class="vh"><div><h2>Administrator</h2><span class="muted">Accounts, activity and repository health</span></div><button class="btn g sm" id="arefresh">Refresh</button></div>
+ <div id="agate"></div>
+ <div id="abody" class="hide">
+  <div class="kpis" id="kpis"></div>
+   <div class="box" style="margin-bottom:20px">
+    <div class="vh" style="margin-bottom:8px"><h3>Accounts</h3><input id="usearch" type="search" placeholder="Search name or email" aria-label="Search accounts" style="padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text)"></div>
+    <div class="tabs" id="ufilter" style="margin-bottom:8px"><button data-f="" class="on">All</button><button data-f="student">Students</button><button data-f="adviser">Advisers</button><button data-f="admin">Admins</button><button data-f="inactive">Deactivated</button></div>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Person</th><th>Role</th><th>Status</th><th>Last sign-in</th><th class="num">Papers</th><th></th></tr></thead><tbody id="utable"></tbody></table></div>
+   </div>
+  <div class="agrid">
+    <form class="box form" id="cform" novalidate>
+     <h3>Create an account</h3>
+     <span class="muted">For colleagues, advisers and students. Share the starting password with them privately; they can change it in Account settings.</span>
+     <label for="c-name">Full name *</label><input id="c-name" autocomplete="off">
+     <label for="c-email">Email address *</label><input id="c-email" type="email" autocomplete="off">
+     <div class="grid2">
+      <div><label for="c-role">Role *</label><select id="c-role"><option value="student">Student researcher</option><option value="adviser">Research adviser</option><option value="admin">Administrator</option></select></div>
+      <div><label for="c-pw">Starting password *</label><div class="pw"><input id="c-pw" autocomplete="new-password"><button type="button" class="btn g sm" id="c-gen">New</button></div></div>
+     </div>
+     <div class="err" id="cerr" role="alert"></div><div class="ok" id="cok" role="status"></div>
+     <button class="btn full" id="csub">Create account</button>
+    </form>
+    <div class="box"><h3>Recent activity</h3><span class="muted">Sign-ins, submissions, reviews and account changes</span><ul class="log" id="alog"></ul></div>
+  </div>
+  <div class="box" style="margin-top:20px">
+   <h3>News and events</h3><span class="muted">Post announcements and events. Published posts appear on the home page and the News &amp; events page.</span>
+   <div class="agrid" style="margin-top:6px">
+    <form class="form" id="nform" novalidate>
+     <h4 class="mini" id="nfh">New post</h4>
+     <div class="grid2">
+      <div><label for="n-kind">Type *</label><select id="n-kind"><option value="news">News</option><option value="event">Event</option></select></div>
+      <div><label for="n-date">Event date <small>for events</small></label><input id="n-date" type="date"></div>
+     </div>
+     <label for="n-title">Title *</label><input id="n-title" maxlength="200">
+     <label for="n-loc">Venue <small>optional, e.g. CNHS Gymnasium</small></label><input id="n-loc" maxlength="160">
+     <label for="n-body">Details *</label><textarea id="n-body" rows="6"></textarea>
+     <label for="n-img">Photo <small>JPG, PNG or WebP, up to 5 MB</small></label><input id="n-img" type="file" accept="image/jpeg,image/png,image/webp"><div class="hint" id="nimgnow"></div>
+     <label for="n-link">Link <small>optional, starts with https://</small></label><input id="n-link" type="url" placeholder="https://">
+     <label class="check"><input type="checkbox" id="n-pub" checked> <span>Show on the website now</span></label>
+     <div class="err" id="nferr" role="alert"></div><div class="ok" id="nfok" role="status"></div>
+     <div class="row" style="margin-top:14px"><button class="btn" id="nsub">Post</button><button type="button" class="btn g hide" id="ncancel">Cancel editing</button></div>
+    </form>
+    <div><h4 class="mini">Posted</h4><div id="nposts" class="list2"></div></div>
+   </div>
+  </div>
+ </div>
+</div></main>
+
+<!-- Account settings -->
+<main id="v-account" class="view hide"><div class="wrap narrow">
+ <div id="accgate"></div>
+ <div id="accbody" class="hide" style="display:grid;gap:20px">
+  <form class="box form" id="nameform" novalidate><h2>Account settings</h2><span class="muted" id="accemail"></span>
+   <label for="a-name">Full name</label><input id="a-name"><div class="err" id="nerr"></div>
+   <button class="btn full" style="max-width:220px">Save name</button></form>
+  <form class="box form" id="pwform" novalidate><h2 style="font-size:1.25rem">Change password</h2>
+   <label for="a-pw">New password <small>at least 8 characters</small></label><input id="a-pw" type="password" autocomplete="new-password">
+   <label for="a-pw2">Type it again</label><input id="a-pw2" type="password" autocomplete="new-password"><div class="err" id="perr"></div>
+   <button class="btn full" style="max-width:220px">Change password</button></form>
+ </div>
+</div></main>
+
+<!-- News and events -->
+<main id="v-news" class="view hide"><div class="wrap">
+ <div class="phead"><div class="eyebrow dark"><i></i> Cogon National High School</div><h2>News and events</h2><p class="muted">Research activities, announcements and upcoming events.</p></div>
+ <div class="tabs" id="ntabs" style="margin-bottom:20px"><button data-n="all" class="on">All</button><button data-n="event">Events</button><button data-n="news">News</button></div>
+ <div id="upnext"></div>
+ <div class="ngrid" id="newslist"></div>
+</div></main>
+
+<!-- About -->
+<main id="v-about" class="view hide"><div class="wrap narrow"><div class="box about">
+ <h2>About the repository</h2>
+ <p>The CoNHS Research Repository preserves the research outputs of Cogon National High School learners so that future students can read, cite and build on earlier work. Each record includes the title, authors, grade level, strand or program, school year, research adviser, abstract and keywords, and, where available, the full paper.</p>
+ <h3>How publishing works</h3>
+ <div class="steps">
+  <div><b>Sign in</b><p>Use the account the school gave you, or create one if sign-up is open.</p></div>
+  <div><b>Submit</b><p>Fill in the details, attach the PDF and confirm consent.</p></div>
+  <div><b>Adviser review</b><p>A research adviser publishes the paper or returns it with a note for revision.</p></div>
+  <div><b>Published</b><p>The study appears in the repository, with ready-made APA and MLA citations.</p></div>
+ </div>
+ <h3>Who can do what</h3>
+ <div class="scroll"><table class="t"><thead><tr><th>Role</th><th>Can</th></tr></thead><tbody>
+  <tr><td>Visitor</td><td>Search, read abstracts, open published papers, copy citations</td></tr>
+  <tr><td>Student researcher</td><td>Everything above, plus save studies, submit research and track its review</td></tr>
+  <tr><td>Research adviser</td><td>Review submissions, publish or return them with notes, unpublish entries, and submit Teachers' Research</td></tr>
+  <tr><td>Administrator</td><td>Everything above, plus create and manage accounts and see all activity</td></tr>
+ </tbody></table></div>
+ <h3>Privacy</h3>
+ <p>Only papers approved by an adviser are shown publicly. Submissions in review are visible to the student who sent them and to advisers. Do not include respondents' names, addresses or other personal information in abstracts or papers.</p>
+</div></div></main>
+
+<!-- Policies -->
+<main id="v-policy" class="view hide"><div class="wrap">
+ <div class="phead"><div class="eyebrow dark"><i></i> Cogon National High School</div><h2>Repository Policy and Guidelines</h2><p class="muted">Rules for submitting, reviewing, publishing and protecting research in the CoNHS Research Repository. Last updated December 2026.</p></div>
+ <div class="pol">
+  <aside class="toc" aria-label="On this page"><h4>On this page</h4>
+   <a href="#p1">1. Purpose</a><a href="#p2">2. Objectives</a><a href="#p3">3. Scope and coverage</a><a href="#p4">4. User access and security</a><a href="#p5">5. Submission guidelines</a><a href="#p6">6. Review and publication</a><a href="#p7">7. Data privacy and backup</a><a href="#p8">8. Intellectual property and ethics</a><a href="#p9">9. Withdrawal and corrections</a><a href="#p10">10. Compliance and accountability</a><a href="#p11">11. Monitoring and reporting</a><a href="#p12">12. Contact</a>
+  </aside>
+  <article class="box polbody">
+   <section id="p1"><h3><span>1</span>Purpose</h3>
+    <p>The CoNHS Research Repository is the official online record of research completed by learners and teachers of Cogon National High School, Division of El Salvador City. It follows the spirit of the DepEd Research Management Guidelines (DepEd Order No. 16, s. 2017), which encourage schools to keep and share research results.</p>
+    <p><b>This policy ensures that:</b></p>
+    <ul><li>all completed research is kept in one central, searchable place;</li><li>only authorized people can submit, review and manage records;</li><li>every study is checked by a research adviser before it becomes public;</li><li>research is preserved for future learners to read, cite and build on; and</li><li>the school can track its research output for planning and reporting.</li></ul>
+   </section>
+   <section id="p2"><h3><span>2</span>Objectives</h3>
+    <ol><li>Build a central repository of learner and teacher research.</li><li>Set one standard way to submit, review and publish research.</li><li>Protect the personal information of authors and respondents.</li><li>Produce accurate counts of research by school year, grade level and strand.</li><li>Make CoNHS research visible to learners, teachers and the wider community.</li></ol>
+   </section>
+   <section id="p3"><h3><span>3</span>Scope and coverage</h3>
+    <p>This policy covers:</p>
+    <ul><li><b>Junior High School</b> research, including STE program studies;</li><li><b>Senior High School</b> research from all strands and programs offered by the school;</li><li><b>Teachers' Research</b>, including action research by CoNHS teachers and staff.</li></ul>
+    <p>Only <b>final, adviser-approved</b> papers are accepted. Drafts, proposals still under revision and papers without the required consent are not published.</p>
+    <h5>Supervising office</h5><p>The <b>School Research Coordinator</b>, with the research advisers, supervises the repository: setting submission schedules, reviewing records and preparing reports for the School Head.</p>
+    <h5>Technical custodian</h5><p>The <b>Repository Administrator</b>, a teacher designated by the School Head, manages accounts, keeps the website running, and makes sure the database is backed up regularly.</p>
+   </section>
+   <section id="p4"><h3><span>4</span>User access and security</h3>
+    <h5>Roles</h5>
+    <div class="scroll"><table class="t"><thead><tr><th>Role</th><th>Access</th></tr></thead><tbody>
+     <tr><td>Visitor</td><td>Search and read published studies and copy citations. No account needed.</td></tr>
+     <tr><td>Student researcher</td><td>Submit research, track its review status and save studies.</td></tr>
+     <tr><td>Research adviser</td><td>Review submissions, publish or return them, and submit Teachers' Research.</td></tr>
+     <tr><td>Administrator</td><td>Create and manage accounts and see all repository activity.</td></tr>
+    </tbody></table></div>
+    <h5>Issuing accounts</h5>
+    <ul><li>Accounts are created by the Repository Administrator. Teachers should use their official DepEd email address.</li><li>Starting passwords are given privately. Users must change them after their first sign-in in <i>Account settings</i>.</li><li>Accounts are personal. Never share your password or let others submit using your account.</li><li>Accounts of learners and staff who leave the school are deactivated.</li><li>Sign-ins, submissions, reviews and account changes are recorded in the activity log.</li></ul>
+   </section>
+   <section id="p5"><h3><span>5</span>Submission guidelines</h3>
+    <h5>When to submit</h5><p>Submit after your final defense and once your adviser has approved the final version, within the schedule set by the School Research Coordinator.</p>
+    <h5>How to submit</h5>
+    <ol><li>Sign in with the account the school gave you.</li><li>Open <b>Submit research</b> and fill in the title, authors, grade level, strand or program, school year and adviser.</li><li>Write an abstract of about 150–300 words and add keywords separated by commas.</li><li>Attach the full paper as a PDF (up to 20 MB) or give a secure link to it.</li><li>Confirm consent and adviser approval, then click <b>Submit for adviser review</b>.</li><li>Track the status in <b>My submissions</b>: <i>Pending review</i>, <i>Needs revision</i> or <i>Published</i>.</li></ol>
+    <p class="pnote">New submissions are <b>not public</b>. Only the author and the advisers can see them until an adviser approves them.</p>
+   </section>
+   <section id="p6"><h3><span>6</span>Review and publication</h3>
+    <h5>Adviser review</h5><p>The research adviser checks that the details are complete and correct, that the file opens and is the approved final version, that consent is confirmed, and that no personal information of respondents is included.</p>
+    <h5>Decision</h5><ul><li><b>Approve and publish:</b> the study becomes public, searchable and counted in the repository statistics.</li><li><b>Return for revision:</b> the adviser writes a note, and the author corrects the paper and resubmits it.</li><li><b>Unpublish:</b> an adviser may remove a published study if a problem is found later.</li></ul>
+   </section>
+   <section id="p7"><h3><span>7</span>Data privacy and backup</h3>
+    <ol><li>The repository follows the <b>Data Privacy Act of 2012 (Republic Act No. 10173)</b>.</li><li>Abstracts and papers must not contain respondents' names, addresses, photos or other personal information.</li><li>For learners under 18, the consent of a parent or guardian is required before publishing.</li><li>Only published studies are public. Accounts, submissions under review and activity records are visible only to authorized users.</li><li>The database is backed up automatically every week, and backup copies are kept privately by the Repository Administrator.</li><li>Misuse of the repository or of personal information may lead to account deactivation and referral to the School Head.</li></ol>
+   </section>
+   <section id="p8"><h3><span>8</span>Intellectual property and research ethics</h3>
+    <ol><li>Authors keep the copyright of their work under the <b>Intellectual Property Code of the Philippines (Republic Act No. 8293)</b>.</li><li>By submitting, authors allow the school to display and preserve the work in the repository for educational, non-commercial use.</li><li>Others may read and cite published studies but may not copy them as their own. Use the APA or MLA citation shown with each study.</li><li>Plagiarism, fabricated or falsified data, and other research misconduct are not allowed. Such papers will be removed and reported to the adviser and the School Research Coordinator.</li><li>Studies that involve people should follow the ethical guidance of the adviser and the school's research committee.</li></ol>
+   </section>
+   <section id="p9"><h3><span>9</span>Withdrawal and corrections</h3>
+    <ul><li>Authors may withdraw a submission themselves while it is still pending review.</li><li>To correct or remove a published study, authors ask their research adviser or the Repository Administrator.</li><li>A study may also be removed if consent is withdrawn or if it breaks this policy.</li></ul>
+   </section>
+   <section id="p10"><h3><span>10</span>Compliance and accountability</h3>
+    <ul><li><b>Learners</b> are responsible for the honesty and accuracy of their work and the information they submit.</li><li><b>Research advisers</b> make sure only complete, approved and privacy-safe papers are published.</li><li><b>The School Research Coordinator</b> monitors timely submission and the quality of records.</li><li><b>The Repository Administrator</b> manages accounts, security and backups.</li></ul>
+   </section>
+   <section id="p11"><h3><span>11</span>Monitoring and reporting</h3>
+    <p>The repository counts studies by school year, grade level and strand, submissions waiting for review, and account activity. These figures may be used in school reports, research conferences and planning for research instruction.</p>
+   </section>
+   <section id="p12"><h3><span>12</span>Contact</h3>
+    <p>For questions, accounts or corrections, contact the <b>School Research Coordinator</b> or the <b>Repository Administrator</b> at Cogon National High School, Cogon, El Salvador City, Misamis Oriental.</p>
+   </section>
+  </article>
+ </div>
+</div></main>
+
+<!-- Footer -->
+<footer>
+ <div class="wrap fgrid">
+  <div class="fbrand"><img src="assets/seal-small.webp" alt=""><div><b>Cogon National High School</b><span>School ID 304065</span><span>Cogon, El Salvador City, Misamis Oriental</span><span>Division of El Salvador City · Region X</span></div></div>
+  <div><h4>Repository</h4><a href="#repository">Browse research</a><a href="#submit">Submit research</a><a href="#news">News and events</a><a href="#about">About the repository</a><a href="#policy">Policies and guidelines</a></div>
+  <div><h4>Related links</h4><a href="https://www.deped.gov.ph" target="_blank" rel="noopener">Department of Education</a><a href="https://www.gov.ph" target="_blank" rel="noopener">GOV.PH</a><a href="https://www.foi.gov.ph" target="_blank" rel="noopener">Freedom of Information</a></div>
+ </div>
+ <div class="fbot"><div class="wrap">© <span id="yr">2026</span> Cogon National High School · Research Repository</div></div>
+</footer>
+
+<dialog id="dlg" aria-label="Study details"><div class="dx"><button class="icon" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dl" id="dbody"></div></dialog>
+<dialog id="auth" class="small" aria-label="Sign in"><div class="dx"><button class="icon" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dl" id="authbody"></div></dialog>
+<div id="toast" class="hide" role="status"></div>
+
 <script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LET='ABCDE';
-const G={W:180,H:250,r:2.3,ring:3.4,cr:2.1,cring:3.0,colW:42,rowH:7.2,top:57};
-const SAMPLE='BCADDABCCADBACDBBADCACBDDCABADCBCADBBDACADCBBACDAD';
-const PAPER={a4:[210,297],letter:[215.9,279.4],long:[215.9,330.2]};
-const store={get(){try{return JSON.parse(localStorage.getItem('bubblecheck.v1'))}catch(e){return null}},set(v){try{localStorage.setItem('bubblecheck.v1',JSON.stringify(v))}catch(e){}}};
-let cfg=store.get();
-if(!cfg||!cfg.n)cfg={title:'Research 9 — Quarterly Examination',sub:'Grade 9 STE',n:50,ch:4,paper:'letter',copies:1,key:[...SAMPLE].map(c=>LET.indexOf(c)),roster:'',sample:true};
-if(cfg.gp==null)cfg.gp=.27;if(!cfg.pm)cfg.pm='class';if(!cfg.rep)cfg.rep={};
-let sheets=[],dl=null,busy=false,rv=-1,uid=0;
-
-/* ---------- geometry ---------- */
-function grid(n,ch){const cols=Math.ceil(n/25),rows=Math.ceil(n/cols),sx=6+(168-cols*G.colW)/2;
-  return Array.from({length:n},(_,i)=>{const c=Math.floor(i/rows),r=i%rows,bx=sx+c*G.colW,y=G.top+r*G.rowH;
-    return{nx:bx+8.5,y,b:Array.from({length:ch},(_,j)=>({x:bx+12.5+j*6.2,y}))}})}
-const CLS=[0,1].map(r=>Array.from({length:10},(_,d)=>({x:118+d*5.6,y:27+r*7})));
-function layout(c){
-  const P=[],R=(x,y,w,h)=>P.push({t:'r',x,y,w,h}),T=(x,y,s,txt,o={})=>P.push({t:'t',x,y,s,txt,...o}),
-    Ln=(x1,y1,x2,y2,col='#000000',w=.25)=>P.push({t:'l',x1,y1,x2,y2,col,w}),
-    C=(x,y,r,lab,s)=>{P.push({t:'c',x,y,r});T(x,y+.1,s,lab,{a:'m',col:'#8a8a8a'})};
-  for(const[x,y]of[[0,0],[G.W,0],[G.W,G.H],[0,G.H]])R(x-4,y-4,8,8);
-  R(10,-2,24,4);
-  T(6,11,5,c.title||'Examination',{b:1});
-  T(6,17,3.1,[c.sub,c.n+' items'].filter(Boolean).join('  ·  '),{col:'#444444'});
-  T(6,25,3,'Name');Ln(17,26.6,98,26.6);
-  T(6,32,3,'Section');Ln(20,33.6,58,33.6);T(61,32,3,'Date');Ln(70,33.6,98,33.6);
-  T(6,39,3,'Score');Ln(17,40.6,34,40.6);T(36,39,3,'/ '+c.n);
-  T(104,20.5,3,'Class no.',{b:1});T(104,27,2.5,'Tens');T(104,34,2.5,'Ones');
-  CLS.forEach(row=>row.forEach((b,d)=>C(b.x,b.y,G.cr,String(d),2.3)));
-  T(6,43.9,2.4,'Shade one circle per item completely with a dark pencil or black pen. Shade your class number: Tens and Ones.',{col:'#333333'});
-  T(6,47.1,2.4,'To change an answer, erase it completely. Do not put an X on a shaded circle. Do not fold or write near the black squares.',{col:'#333333'});
-  Ln(6,49.5,174,49.5,'#999999',.2);
-  T(6,246.2,2.2,'IKAW CHECK BI · By Teacher. For Teachers.',{col:'#777777'});
-  grid(c.n,c.ch).forEach((it,i)=>{T(it.nx,it.y+.1,3,String(i+1),{a:'e',b:1});it.b.forEach((b,j)=>C(b.x,b.y,G.r,LET[j],2.5))});
-  return P;
-}
-function toSVG(P){
-  const a=p=>p.a=='m'?'middle':p.a=='e'?'end':'start';
-  return `<svg viewBox="-12 -12 204 274" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Answer sheet preview"><rect x="-12" y="-12" width="204" height="274" fill="#fff"/>`+
-  P.map(p=>p.t=='r'?`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}"/>`:
-    p.t=='l'?`<line x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" stroke="${p.col}" stroke-width="${p.w}"/>`:
-    p.t=='c'?`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="none" stroke="#333" stroke-width=".25"/>`:
-    `<text x="${p.x}" y="${p.y}" font-size="${p.s}" fill="${p.col||'#000'}" font-weight="${p.b?700:400}" text-anchor="${a(p)}" dominant-baseline="central">${esc(p.txt)}</text>`).join('')+'</svg>';
-}
-function drawP(x,P,k,ox,oy){
-  for(const p of P){
-    if(p.t=='r'){x.fillStyle='#000';x.fillRect((ox+p.x)*k,(oy+p.y)*k,p.w*k,p.h*k)}
-    else if(p.t=='l'){x.strokeStyle=p.col;x.lineWidth=p.w*k;x.beginPath();x.moveTo((ox+p.x1)*k,(oy+p.y1)*k);x.lineTo((ox+p.x2)*k,(oy+p.y2)*k);x.stroke()}
-    else if(p.t=='c'){x.strokeStyle='#333';x.lineWidth=.25*k;x.beginPath();x.arc((ox+p.x)*k,(oy+p.y)*k,p.r*k,0,7);x.stroke()}
-    else{x.fillStyle=p.col||'#000';x.font=`${p.b?'bold ':''}${p.s*k}px Arial,Helvetica,sans-serif`;x.textAlign=p.a=='m'?'center':p.a=='e'?'right':'left';x.textBaseline='middle';x.fillText(p.txt,(ox+p.x)*k,(oy+p.y)*k)}
-  }
-}
-function makePDF(){
-  const{jsPDF}=window.jspdf,[pw,ph]=PAPER[cfg.paper]||PAPER.letter,doc=new jsPDF({unit:'mm',format:[pw,ph],orientation:'portrait'});
-  const ox=(pw-G.W)/2,oy=(ph-G.H)/2,P=layout(cfg),n=Math.max(1,Math.min(80,cfg.copies|0||1));
-  for(let c=0;c<n;c++){
-    if(c)doc.addPage([pw,ph],'portrait');
-    for(const p of P){
-      if(p.t=='r'){doc.setFillColor(0,0,0);doc.rect(ox+p.x,oy+p.y,p.w,p.h,'F')}
-      else if(p.t=='l'){doc.setDrawColor(p.col);doc.setLineWidth(p.w);doc.line(ox+p.x1,oy+p.y1,ox+p.x2,oy+p.y2)}
-      else if(p.t=='c'){doc.setDrawColor('#333333');doc.setLineWidth(.25);doc.circle(ox+p.x,oy+p.y,p.r,'S')}
-      else{doc.setFont('helvetica',p.b?'bold':'normal');doc.setFontSize(p.s*2.835);doc.setTextColor(p.col||'#000000');
-        doc.text(String(p.txt),ox+p.x,oy+p.y,{align:p.a=='m'?'center':p.a=='e'?'right':'left',baseline:'middle'})}
-    }
-  }
-  return doc.output('arraybuffer');
-}
-
-/* ---------- reading a photo ---------- */
-function loadImg(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Not a readable image'))};im.src=u})}
-function raster(im,max=1600){
-  const sc=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc);
-  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
-  x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
-  const rgba=x.getImageData(0,0,w,h).data,g=new Uint8ClampedArray(w*h);
-  for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(rgba[j]*77+rgba[j+1]*150+rgba[j+2]*29)>>8;
-  return{w,h,rgba,g};
-}
-function blobs(g,w,h){
-  const W1=w+1,I=new Uint32Array(W1*(h+1));
-  for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=g[y*w+x];I[(y+1)*W1+x+1]=I[y*W1+x+1]+s}}
-  const s=Math.max(8,Math.round(Math.max(w,h)/24)),bin=new Uint8Array(w*h);
-  for(let y=0;y<h;y++){const y1=Math.max(0,y-s),y2=Math.min(h-1,y+s);
-    for(let x=0;x<w;x++){const x1=Math.max(0,x-s),x2=Math.min(w-1,x+s),cnt=(x2-x1+1)*(y2-y1+1),
-      sum=I[(y2+1)*W1+x2+1]-I[y1*W1+x2+1]-I[(y2+1)*W1+x1]+I[y1*W1+x1];
-      if(g[y*w+x]*cnt<sum*.75)bin[y*w+x]=1}}
-  const lab=new Uint8Array(w*h),st=new Int32Array(w*h),out=[];
-  for(let p=0;p<w*h;p++){if(!bin[p]||lab[p])continue;
-    let top=0,a=0,sx=0,sy=0,x0=w,x1=0,y0=h,y1=0;st[top++]=p;lab[p]=1;
-    while(top){const q=st[--top],x=q%w,y=(q-x)/w;a++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
-      if(x>0&&bin[q-1]&&!lab[q-1]){lab[q-1]=1;st[top++]=q-1}
-      if(x<w-1&&bin[q+1]&&!lab[q+1]){lab[q+1]=1;st[top++]=q+1}
-      if(y>0&&bin[q-w]&&!lab[q-w]){lab[q-w]=1;st[top++]=q-w}
-      if(y<h-1&&bin[q+w]&&!lab[q+w]){lab[q+w]=1;st[top++]=q+w}}
-    if(a>=25)out.push({a,x:sx/a,y:sy/a,bw:x1-x0+1,bh:y1-y0+1})}
-  return out;
-}
-function homog(S,D){
-  const A=[];for(let i=0;i<4;i++){const[X,Y]=S[i],[x,y]=D[i];A.push([X,Y,1,0,0,0,-x*X,-x*Y,x]);A.push([0,0,0,X,Y,1,-y*X,-y*Y,y])}
-  for(let c=0;c<8;c++){let m=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[m][c]))m=r;[A[c],A[m]]=[A[m],A[c]];
-    const p=A[c][c];if(Math.abs(p)<1e-12)return null;for(let r=0;r<8;r++)if(r!=c){const f=A[r][c]/p;for(let k=c;k<9;k++)A[r][k]-=f*A[c][k]}}
-  return A.map((r,i)=>r[8]/r[i]);
-}
-const proj=(H,X,Y)=>{const d=H[6]*X+H[7]*Y+1;return[(H[0]*X+H[1]*Y+H[2])/d,(H[3]*X+H[4]*Y+H[5])/d]};
-function samp(im,x,y){const{g,w,h}=im;if(x<0||y<0||x>=w-1||y>=h-1)return 255;const xi=x|0,yi=y|0,fx=x-xi,fy=y-yi,i=yi*w+xi;
-  return(g[i]*(1-fx)+g[i+1]*fx)*(1-fy)+(g[i+w]*(1-fx)+g[i+w+1]*fx)*fy}
-const SC=[[0,0],[G.W,0],[G.W,G.H],[0,G.H]];
-function polyA(p){let a=0;for(let i=0;i<p.length;i++){const[x1,y1]=p[i],[x2,y2]=p[(i+1)%p.length];a+=x1*y2-x2*y1}return Math.abs(a)/2}
-function findSheet(im){
-  const{w,h}=im,B=blobs(im.g,w,h).filter(b=>b.bw>=5&&b.bh>=5&&Math.max(b.bw,b.bh)/Math.min(b.bw,b.bh)<=2.3&&b.a/(b.bw*b.bh)>=.5&&b.a<w*h*.02).sort((a,b)=>b.a-a.a).slice(0,12);
-  let best=null;const n=B.length;
-  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)for(let l=k+1;l<n;l++){
-    const q=[B[i],B[j],B[k],B[l]],as=q.map(b=>b.a);if(Math.max(...as)/Math.min(...as)>3.2)continue;
-    const cx=(q[0].x+q[1].x+q[2].x+q[3].x)/4,cy=(q[0].y+q[1].y+q[2].y+q[3].y)/4;
-    q.sort((a,b)=>Math.atan2(a.y-cy,a.x-cx)-Math.atan2(b.y-cy,b.x-cx));
-    let conv=true;for(let t=0;t<4;t++){const a=q[t],b=q[(t+1)%4],c=q[(t+2)%4];if((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x)<=0)conv=false}
-    if(!conv)continue;
-    for(let r=0;r<4;r++){
-      const D=[0,1,2,3].map(t=>[q[(t+r)%4].x,q[(t+r)%4].y]),H=homog(SC,D);if(!H)continue;
-      let ok=true;for(let t=0;t<4;t++){const[X,Y]=SC[t],e=polyA([[-4,-4],[4,-4],[4,4],[-4,4]].map(([u,v])=>proj(H,X+u,Y+v))),ra=q[(t+r)%4].a/e;if(ra<.4||ra>2){ok=false;break}}
-      if(!ok)continue;
-      const bar=[14,18,22,26,30].reduce((s,x)=>s+samp(im,...proj(H,x,0)),0)/5,
-        pap=[[22,4.8],[60,0],[100,0],[140,0]].reduce((s,[x,y])=>s+samp(im,...proj(H,x,y)),0)/4,sc=1-bar/Math.max(pap,1);
-      const qa=polyA(D);if(sc>.35&&(!best||qa>best.qa))best={H,sc,qa};
-    }
-  }
-  return best;
-}
-const IN=[];for(let u=-6;u<=6;u+=2)for(let v=-6;v<=6;v+=2)if(u*u+v*v<=40)IN.push([u/10,v/10]);
-const MID=Array.from({length:32},(_,k)=>[.7*Math.cos(k*Math.PI/16+.16),.7*Math.sin(k*Math.PI/16+.16)]);
-const RG=Array.from({length:16},(_,k)=>[Math.cos(k*Math.PI/8),Math.sin(k*Math.PI/8)]);
-/* A shaded bubble is dark across its face, even when shaded small or off-centre. An X or a check mark crosses the
-   bubble in strips, so around a ring inside the bubble it shows several separate dark patches. Such crossing marks
-   only count when the ring is mostly dark too. */
-function dark(im,H,cx,cy,r,rr){
-  const ring=RG.map(([u,v])=>samp(im,...proj(H,cx+u*rr,cy+v*rr))).sort((a,b)=>a-b),ref=Math.max(ring[11],1);
-  const core=IN.map(([u,v])=>samp(im,...proj(H,cx+u*r,cy+v*r))).sort((a,b)=>a-b),c=Math.max(0,1-core[Math.floor(core.length*.4)]/ref);
-  const md=MID.map(([u,v])=>Math.max(0,1-samp(im,...proj(H,cx+u*r,cy+v*r))/ref)),cut=Math.max(.18,c*.5);
-  let tr=0;for(let i=0;i<md.length;i++)if((md[i]>cut)!==(md[(i+1)%md.length]>cut))tr++;
-  const m=[...md].sort((a,b)=>b-a)[Math.floor(md.length*.5)];
-  return Math.min(1,tr>=4?Math.min(c,m):c);
-}
-function otsu(v){const N=64,h=new Array(N).fill(0);v.forEach(d=>h[Math.min(N-1,Math.floor(d*N))]++);
-  let tot=v.length,sum=0;h.forEach((c,i)=>sum+=i*c);let sb=0,wb=0;const bv=new Array(N).fill(0);
-  for(let i=0;i<N;i++){wb+=h[i];if(!wb)continue;const wf=tot-wb;if(!wf)break;sb+=i*h[i];const mb=sb/wb,mf=(sum-sb)/wf;bv[i]=wb*wf*(mb-mf)**2}
-  const best=Math.max(...bv);if(!best)return 0;let a=bv.findIndex(b=>b>=best*.995),z=a;while(z+1<N&&bv[z+1]>=best*.995)z++;
-  return((a+z)/2+1)/N}
-function decide(ds,thr){
-  const o=ds.map((d,i)=>[d,i]).sort((a,b)=>b[0]-a[0]),[d1,i1]=o[0],d2=o[1]?o[1][0]:0;
-  if(d1<thr)return{a:null,f:d1>thr*.7?'faint':'blank'};
-  if(d2>=thr)return d2<d1*.72?{a:i1,f:'check'}:{a:-1,f:'double'};
-  return{a:i1,f:''};
-}
-function rectify(im,H){
-  const k=3,cw=196*k,chh=266*k,c=document.createElement('canvas');c.width=cw;c.height=chh;
-  const x=c.getContext('2d'),od=x.createImageData(cw,chh),o=od.data,{rgba,w,h}=im;
-  for(let py=0;py<chh;py++){const Y=py/k-8;for(let px=0;px<cw;px++){const X=px/k-8,d=H[6]*X+H[7]*Y+1,sx=((H[0]*X+H[1]*Y+H[2])/d)|0,sy=((H[3]*X+H[4]*Y+H[5])/d)|0,q=(py*cw+px)*4;
-    if(sx>=0&&sy>=0&&sx<w&&sy<h){const s=(sy*w+sx)*4;o[q]=rgba[s];o[q+1]=rgba[s+1];o[q+2]=rgba[s+2]}else{o[q]=o[q+1]=o[q+2]=255}o[q+3]=255}}
-  x.putImageData(od,0,0);return c.toDataURL('image/jpeg',.72);
-}
-async function readSheet(blob,n,ch,withImg=true){
-  const im=raster(await loadImg(blob)),S=findSheet(im);
-  if(!S)return{err:'Could not find all four black corner squares. Retake the photo with the whole sheet in view.'};
-  const it=grid(n,ch),D=it.map(t=>t.b.map(b=>dark(im,S.H,b.x,b.y,G.r,G.ring))),C=CLS.map(row=>row.map(b=>dark(im,S.H,b.x,b.y,G.cr,G.cring)));
-  const thr=Math.min(.5,Math.max(.2,otsu(D.flat().concat(C.flat()))));
-  const resp=D.map(ds=>decide(ds,thr)),t=decide(C[0],thr),o=decide(C[1],thr);
-  let cls=null;if(o.a>=0&&o.a!=null)cls=(t.a>=0&&t.a!=null?t.a*10:0)+o.a;
-  return{resp,cls,clsFlag:(o.a==null||o.a<0||t.f=='double'||o.f)?1:0,thr,img:withImg?rectify(im,S.H):null};
-}
-
-/* ---------- sample photo ---------- */
-async function samplePhoto(){
-  const k=5,pw=216,ph=280,pc=document.createElement('canvas');pc.width=pw*k;pc.height=ph*k;const x=pc.getContext('2d');
-  x.fillStyle='#fbfbf7';x.fillRect(0,0,pc.width,pc.height);const ox=(pw-G.W)/2,oy=(ph-G.H)/2;drawP(x,layout(cfg),k,ox,oy);
-  const fill=(b,r)=>{x.fillStyle=`rgba(${38+Math.random()*20|0},${40+Math.random()*20|0},${48+Math.random()*20|0},${.82+Math.random()*.15})`;x.beginPath();
-    x.ellipse((ox+b.x+(Math.random()-.5)*.5)*k,(oy+b.y+(Math.random()-.5)*.5)*k,r*(.9+Math.random()*.15)*k,r*(.85+Math.random()*.15)*k,Math.random(),0,7);x.fill()};
-  grid(cfg.n,cfg.ch).forEach((it,i)=>{const key=cfg.key[i];if(Math.random()<.04)return;const a=key!=null&&Math.random()<.72?key:Math.floor(Math.random()*cfg.ch);fill(it.b[a],G.r)});
-  const no=1+Math.floor(Math.random()*40);fill(CLS[0][Math.floor(no/10)],G.cr);fill(CLS[1][no%10],G.cr);
-  x.fillStyle='#222';x.font=`${4*k}px "Segoe Print","Comic Sans MS",cursive`;x.textAlign='left';x.textBaseline='alphabetic';x.fillText('Sample student',(ox+20)*k,(oy+25.6)*k);
-  const W=1200,Hh=1600,c=document.createElement('canvas');c.width=W;c.height=Hh;const y=c.getContext('2d');
-  const bg=y.createLinearGradient(0,0,W,Hh);bg.addColorStop(0,'#7a6650');bg.addColorStop(1,'#4d3f31');y.fillStyle=bg;y.fillRect(0,0,W,Hh);
-  y.save();y.translate(W/2+(Math.random()-.5)*40,Hh/2+(Math.random()-.5)*40);y.rotate((Math.random()-.5)*.12);const s=Math.min(W*.88/pc.width,Hh*.88/pc.height);y.scale(s,s);
-  y.shadowColor='#0008';y.shadowBlur=30;y.drawImage(pc,-pc.width/2,-pc.height/2);y.restore();
-  const sh=y.createLinearGradient(0,0,W,Hh);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.28)');y.fillStyle=sh;y.fillRect(0,0,W,Hh);
-  return new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',.85));
-}
-
-/* ---------- state helpers ---------- */
-function fixKey(){cfg.key=Array.from({length:cfg.n},(_,i)=>{const k=cfg.key?.[i];return k!=null&&k>=0&&k<cfg.ch?k:null})}
-function roster(){return(cfg.roster||'').split('\n').map(s=>s.trim())}
-function nameOf(s){return s.name!=null?s.name:(s.cls!=null&&roster()[s.cls-1])||''}
-function scoreOf(s){let sc=0,t=0;cfg.key.forEach((k,i)=>{if(k==null)return;t++;if(s.resp[i]?.a===k)sc++});return[sc,t]}
-const okSheets=()=>sheets.filter(s=>!s.err);
-function save(){store.set(cfg)}
-
-/* ---------- exam view ---------- */
-function renderPreview(){$('#preview').innerHTML=toSVG(layout(cfg))}
-function renderKey(){
-  fixKey();const set=cfg.key.filter(k=>k!=null).length;
-  $('#keygrid').innerHTML=cfg.key.map((k,i)=>`<div class="ki${k==null?' miss':''}"><b>${i+1}</b>${[...LET.slice(0,cfg.ch)].map((L,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${k===j}" aria-label="Item ${i+1} ${L}">${L}</button>`).join('')}</div>`).join('');
-  const m=$('#keymsg');if(!m.dataset.hold){m.className='msg'+(set<cfg.n?' bad':'');m.textContent=set<cfg.n?`${set} of ${cfg.n} items have an answer. Items without one are not scored.`:`All ${cfg.n} items have an answer.`}
-  $('#samplenote').hidden=!cfg.sample;$('#keycount').textContent=`${set} of ${cfg.n} set`;
-}
-function lock(){const l=okSheets().length>0;$('#n').disabled=l;$('#ch').disabled=l;$('#locknote').hidden=!l}
-const PNAME={letter:'Short bond',a4:'A4',long:'Long bond'};
-function syncForm(){$('#papername').textContent=PNAME[cfg.paper]||'';$('#title').value=cfg.title;$('#sub').value=cfg.sub;$('#n').value=cfg.n;$('#ch').value=cfg.ch;$('#paper').value=cfg.paper;$('#copies').value=cfg.copies;$('#roster').value=cfg.roster||''}
-function keyChanged(){cfg.sample=false;save();renderKey();renderAll()}
-function flash(el,t,cls){el.dataset.hold=1;el.className='msg '+(cls||'');el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>{delete el.dataset.hold;renderKey()},5000)}
-
-/* ---------- check view ---------- */
-const FL={blank:'blank',faint:'faint',double:'double',check:'erasure?'};
-function renderResults(){
-  const ok=okSheets(),sorted=[...sheets].sort((a,b)=>(a.err?1:0)-(b.err?1:0)||(a.cls??999)-(b.cls??999)),cnt={};
-  ok.forEach(s=>{if(s.cls!=null)cnt[s.cls]=(cnt[s.cls]||0)+1});
-  $('#res tbody').innerHTML=sorted.map(s=>{
-    if(s.err)return`<tr><td class="num">—</td><td>${esc(s.file)}</td><td class="num"></td><td class="num"></td><td><span class="flag bad">${esc(s.err)}</span></td><td><button class="btn mini" data-del="${s.id}">Remove</button></td></tr>`;
-    const[sc,t]=scoreOf(s),fl={};s.resp.forEach((r,i)=>{if(r.f)(fl[r.f]=fl[r.f]||[]).push(i+1)});
-    const tags=Object.entries(fl).map(([f,l])=>`<span class="flag${f=='double'?' bad':''}">${FL[f]}: ${l.slice(0,6).join(', ')}${l.length>6?'…':''}</span>`).join('')+
-      (s.cls==null?'<span class="flag bad">no class no.</span>':cnt[s.cls]>1?'<span class="flag bad">same class no. twice</span>':s.clsFlag?'<span class="flag">check class no.</span>':'');
-    return`<tr><td class="num">${s.cls??'—'}</td><td><input data-name="${s.id}" value="${esc(nameOf(s))}" placeholder="${esc(s.file)}" aria-label="Name"></td><td class="num"><span class="pill ${t&&sc/t>=.75?'hi':t&&sc/t>=.5?'mid':'lo'}">${sc} / ${t}</span></td><td class="num">${t?Math.round(sc/t*100):0}%</td><td>${tags||'<span class="note" style="margin:0">—</span>'}</td><td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn mini" data-rv="${s.id}">Review</button><button class="btn mini" data-del="${s.id}" aria-label="Remove">✕</button></div></td></tr>`}).join('');
-  $('#resnote').hidden=sheets.length>0;
-  $('#stats').innerHTML=ok.length?statTiles(ok):'';
-  lock();
-}
-function summary(ok){const sc=ok.map(s=>scoreOf(s)[0]),t=scoreOf(ok[0])[1],m=sc.reduce((a,b)=>a+b,0)/sc.length,sd=Math.sqrt(sc.reduce((a,b)=>a+(b-m)**2,0)/sc.length);
-  return{sc,t,m,sd,mps:t?m/t*100:0,hi:Math.max(...sc),lo:Math.min(...sc)}}
-function statTiles(ok){const S=summary(ok);
-  return[[ok.length,'papers checked'],[S.m.toFixed(1),'mean score / '+S.t],[S.mps.toFixed(1)+'%','MPS · '+(mastery(S.mps)||['',''])[1]],[S.sd.toFixed(2),'standard deviation'],[S.hi,'highest'],[S.lo,'lowest']]
-    .map(([b,s],i)=>`<div class="stat${i==2?' hl':''}"><b>${b}</b><span>${s}</span></div>`).join('')}
-
-async function addFiles(list){
-  if(busy)return;const files=[...list].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|heic)$/i.test(f.name));if(!files.length)return;
-  busy=true;const p=$('#prog');let bad=0;
-  for(let i=0;i<files.length;i++){
-    p.className='msg';p.textContent=`Checking ${i+1} of ${files.length}…`;$('#pbar').hidden=false;$('#pbar i').style.width=(i/files.length*100)+'%';await new Promise(r=>setTimeout(r,20));
-    let s;try{s=await readSheet(files[i],cfg.n,cfg.ch)}catch(e){s={err:'This file could not be opened as an image.'}}
-    if(s.err)bad++;sheets.push({id:++uid,file:files[i].name||'photo',...s});renderResults();
-  }
-  p.className='msg '+(bad?'bad':'good');p.textContent=`Checked ${files.length} photo${files.length>1?'s':''}.`+(bad?` ${bad} could not be read.`:'');
-  $('#pbar i').style.width='100%';setTimeout(()=>{$('#pbar').hidden=true;$('#pbar i').style.width='0'},700);
-  busy=false;renderAnalysis();if(!bad)toast(`${files.length} paper${files.length>1?'s':''} checked`);
-}
-
-/* ---------- review ---------- */
-function openRv(id){rv=sheets.findIndex(s=>s.id==id);if(rv<0)return;$('#ov').hidden=false;drawRv();$('#close').focus()}
-function stepRv(d){const ok=[...sheets].filter(s=>!s.err).sort((a,b)=>(a.cls??999)-(b.cls??999));if(!ok.length)return;let i=ok.indexOf(sheets[rv]);i=(i+d+ok.length)%ok.length;rv=sheets.indexOf(ok[i]);drawRv()}
-function drawRv(){
-  const s=sheets[rv],cv=$('#rvc'),dpr=window.devicePixelRatio||1,W=cv.clientWidth||700,k=W/196;cv.width=W*dpr;cv.height=266*k*dpr;cv.style.height=266*k+'px';
-  const[sc,t]=scoreOf(s);$('#ovt').textContent=`${s.cls!=null?'No. '+s.cls+' · ':''}${nameOf(s)||s.file} — ${sc}/${t}`;
-  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
-  const go=()=>{x.drawImage(s._im,0,0,W,266*k);const X=v=>(v+8)*k,ring=(b,col,r,dash)=>{x.setLineDash(dash?[4,3]:[]);x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();x.arc(X(b.x),X(b.y),(r+.9)*k,0,7);x.stroke()};
-    grid(cfg.n,cfg.ch).forEach((it,i)=>{const r=s.resp[i],key=cfg.key[i];
-      if(r.a>=0&&r.a!=null)ring(it.b[r.a],key==null?'#2f6fd6':r.a===key?'#11a05f':'#e0283a',G.r);
-      if(key!=null&&r.a!==key)ring(it.b[key],'#11a05f',G.r,1);
-      if(r.f){x.setLineDash([]);x.strokeStyle='#f08a00';x.lineWidth=2;const b0=it.b[0],b1=it.b[it.b.length-1];x.strokeRect(X(b0.x-8.5),X(b0.y-3.3),(b1.x-b0.x+11.5)*k,6.6*k)}});
-    if(s.cls!=null){if(s.cls>=10)ring(CLS[0][Math.floor(s.cls/10)],'#2f6fd6',G.cr);ring(CLS[1][s.cls%10],'#2f6fd6',G.cr)}
-    x.setLineDash([])};
-  if(s._im&&s._im.complete)go();else{s._im=new Image();s._im.onload=go;s._im.src=s.img}
-}
-function clickRv(e){
-  const s=sheets[rv],cv=$('#rvc'),r=cv.getBoundingClientRect(),k=r.width/196,mx=(e.clientX-r.left)/k-8,my=(e.clientY-r.top)/k-8,near=(b,rad)=>Math.hypot(b.x-mx,b.y-my)<=rad*1.35;
-  const it=grid(cfg.n,cfg.ch);
-  for(let i=0;i<it.length;i++)for(let j=0;j<it[i].b.length;j++)if(near(it[i].b[j],G.r)){const q=s.resp[i];q.a=q.a===j?null:j;q.f=q.a==null?'blank':'';drawRv();renderAll();return}
-  for(let row=0;row<2;row++)for(let d=0;d<10;d++)if(near(CLS[row][d],G.cr)){const c=s.cls??0;s.cls=row?Math.floor(c/10)*10+d:d*10+c%10;s.clsFlag=0;s.name=null;drawRv();renderAll();return}
-}
-
-/* ---------- analysis (DepEd-style) ---------- */
-const MAST=[[96,'Mastered','M'],[86,'Closely approximating mastery','CAM'],[66,'Moving towards mastery','MTM'],[35,'Average mastery','AM'],[15,'Low mastery','LM'],[5,'Very low mastery','VLM'],[0,'Absolutely no mastery','ANM']];
-const mastery=pct=>pct==null?null:MAST.find(m=>Math.round(pct)>=m[0]);
-const r2=v=>Math.round(v*100)/100;
-const diffL=p=>p==null?'—':(p=r2(p))>=.81?'Very easy':p>=.61?'Easy':p>=.41?'Average':p>=.21?'Difficult':'Very difficult';
-const discL=D=>D==null?'—':(D=r2(D))<0?'Negative':D>=.4?'Excellent':D>=.3?'Reasonably good':D>=.2?'Marginal':'Poor';
-const DM={'Very easy':['Retain','Revise','Revise','Reject'],'Easy':['Retain','Retain','Revise','Reject'],'Average':['Retain','Retain','Revise','Reject'],'Difficult':['Retain','Retain','Revise','Reject'],'Very difficult':['Retain','Revise','Revise','Reject']};
-function decideItem(p,D){if(p==null||D==null)return null;const dl=discL(D);if(dl==='Negative'||dl==='Poor')return'Reject';return DM[diffL(p)][['Excellent','Reasonably good','Marginal'].indexOf(dl)]}
-const tagC=d=>d==='Retain'?'r':d==='Revise'?'v':d==='Reject'?'x':'n';
-function itemStats(){
-  const ok=okSheets();if(!ok.length)return null;const N=ok.length,ch=cfg.ch,GP=+cfg.gp||.27;
-  const ranked=[...ok].sort((a,b)=>scoreOf(b)[0]-scoreOf(a)[0]),g=Math.max(1,Math.round(N*GP)),hasD=N>=4&&2*g<=N,U=ranked.slice(0,g),Lw=ranked.slice(-g);
-  return Array.from({length:cfg.n},(_,i)=>{
-    const cnt=new Array(ch).fill(0),cu=new Array(ch).fill(0),cl=new Array(ch).fill(0);let blank=0,dbl=0;
-    ok.forEach(s=>{const a=s.resp[i].a;if(a==null)blank++;else if(a<0)dbl++;else cnt[a]++});
-    U.forEach(s=>{const a=s.resp[i].a;if(a>=0&&a!=null)cu[a]++});Lw.forEach(s=>{const a=s.resp[i].a;if(a>=0&&a!=null)cl[a]++});
-    const key=cfg.key[i];if(key==null)return{i,key,cnt,blank,dbl,p:null,pc:null,D:null,RU:null,RL:null,g,dec:null,dis:[]};
-    const RU=cu[key],RL=cl[key],pc=cnt[key]/N,pul=(RU+RL)/(2*g),p=cfg.pm==='ul'&&hasD?pul:pc,D=hasD?(RU-RL)/g:null;
-    const dis=[];for(let j=0;j<ch;j++){if(j===key)continue;if(!cnt[j])dis.push(LET[j]+' not chosen');else if(hasD&&cu[j]>cl[j])dis.push(LET[j]+' attracts upper group')}
-    return{i,key,cnt,blank,dbl,p,pc,D,RU,RL,g,dec:decideItem(p,D),dis};
-  });
-}
-function kr20(ok){const keyed=cfg.key.map((k,i)=>k==null?-1:i).filter(i=>i>=0),k=keyed.length,N=ok.length;if(k<2||N<2)return null;
-  const tot=ok.map(s=>keyed.filter(i=>s.resp[i].a===cfg.key[i]).length),m=tot.reduce((a,b)=>a+b,0)/N,v=tot.reduce((a,b)=>a+(b-m)**2,0)/N;if(!v)return null;
-  const pq=keyed.reduce((a,i)=>{const p=ok.filter(s=>s.resp[i].a===cfg.key[i]).length/N;return a+p*(1-p)},0);return k/(k-1)*(1-pq/v)}
-const relL=r=>r==null?'—':r>=.9?'Excellent':r>=.8?'Good':r>=.7?'Acceptable':r>=.6?'Questionable':'Poor';
-function renderAnalysis(){
-  const ok=okSheets(),st=itemStats();
-  if(!st){$('#astats').innerHTML='';$('#dec').innerHTML='';$('#dist').innerHTML='<p class="note">Check some papers first.</p>';$('#least').innerHTML='';$('#items').innerHTML='';$('#anote').textContent='';$('#gnote').textContent='';return}
-  const S=summary(ok),m=mastery(S.mps),R=kr20(ok),g=st[0].g,hasD=st.some(s=>s.D!=null);
-  $('#astats').innerHTML=[[ok.length,'examinees'],[S.m.toFixed(2),'mean score / '+S.t],[S.mps.toFixed(2)+'%','MPS · '+(m?m[1]:'')],[S.sd.toFixed(2),'standard deviation'],[S.hi+' / '+S.lo,'highest / lowest'],[R==null?'—':R.toFixed(2),'KR-20 reliability · '+relL(R)]]
-    .map(([b,s],i)=>`<div class="stat${i==2?' hl':''}"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
-  const nd=d=>st.filter(s=>s.dec===d).length;
-  $('#dec').innerHTML=hasD?[['r','Retain',nd('Retain'),'Good items, keep as is'],['v','Revise',nd('Revise'),'Improve the stem or options'],['x','Reject',nd('Reject'),'Replace with a new item']].map(([c,l,n,t])=>`<div class="${c}"><b>${n}</b><span>${l}</span><small>${t}</small></div>`).join(''):'';
-  $('#gnote').textContent=hasD?`Upper and lower groups: ${g} students each, out of ${ok.length}.`:`Discrimination and decisions need at least 4 papers (you have ${ok.length}).`;
-  const bins=new Array(10).fill(0);S.sc.forEach(v=>bins[Math.min(9,Math.floor((S.t?v/S.t:0)*10))]++);const mx=Math.max(...bins,1);
-  $('#dist').innerHTML=bins.map((c,b)=>`<div><span>${b*10}–${b==9?100:b*10+9}%</span><span class="bar"><i style="width:${c/mx*100}%"></i></span><span class="num">${c}</span></div>`).reverse().join('');
-  const lo=st.filter(s=>s.pc!=null&&s.pc<.75).sort((a,b)=>a.pc-b.pc);
-  $('#least').innerHTML=lo.length?lo.map(s=>`<span>Item ${s.i+1} <b>${Math.round(s.pc*100)}%</b></span>`).join(''):'<span>None. Every item is at 75% or higher.</span>';
-  $('#items').innerHTML=`<thead><tr><th class="num">Item</th><th>Key</th><th class="num">Upper</th><th class="num">Lower</th><th class="num">Facility p</th><th>Difficulty</th><th class="num">Discrim. D</th><th>Discrimination</th><th>Mastery level</th><th>Decision</th><th>Responses</th><th>Distractors</th></tr></thead><tbody>`+
-    st.map(s=>{const mm=mastery(s.pc==null?null:s.pc*100);return`<tr><td class="num"><b>${s.i+1}</b></td><td class="k">${s.key==null?'—':LET[s.key]}</td><td class="num">${s.RU==null||s.D==null?'—':s.RU+'/'+s.g}</td><td class="num">${s.RL==null||s.D==null?'—':s.RL+'/'+s.g}</td><td class="num">${s.p==null?'—':s.p.toFixed(2)}</td><td>${diffL(s.p)}</td><td class="num">${s.D==null?'—':s.D.toFixed(2)}</td><td>${discL(s.D)}</td><td>${mm?Math.round(s.pc*100)+'% · '+mm[2]:'—'}</td><td>${s.dec?`<span class="tag ${tagC(s.dec)}">${s.dec}</span>`:'<span class="tag n">—</span>'}</td><td>${s.cnt.map((c,j)=>j===s.key?`<b style="color:var(--ok)">${LET[j]} ${c}</b>`:`${LET[j]} ${c}`).join(' · ')}${s.blank+s.dbl?' · blank '+(s.blank+s.dbl):''}</td><td class="wrap">${s.key==null?'No key set':s.dis.length?esc(s.dis.join(', ')):'All working'}${s.D!=null&&s.D<0?'. Check the answer key.':''}</td></tr>`}).join('')+'</tbody>';
-  $('#anote').textContent=(ok.length<20?`With ${ok.length} papers the indices are rough. They become dependable at about 20 or more. `:'')+'Mastery level uses the DepEd MPS scale on each item\'s percent correct.';
-}
-function reportPDF(){
-  const st=itemStats(),ok=okSheets();if(!st)return null;const S=summary(ok),m=mastery(S.mps),R=kr20(ok),rp=cfg.rep||{};
-  const{jsPDF}=window.jspdf,[pw,ph]=PAPER[cfg.paper]||PAPER.letter,doc=new jsPDF({unit:'mm',format:[pw,ph]}),M=14,W=pw-2*M;let y=16;
-  const T=(t,x,yy,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||9);doc.setTextColor(o.c||'#1b1e23');doc.text(String(t),x,yy,{align:o.a||'left'})};
-  if(rp.school)T(rp.school,pw/2,y,{b:1,s:12,a:'center'}),y+=6;
-  T('ITEM ANALYSIS REPORT',pw/2,y,{b:1,s:13,a:'center'});y+=6;
-  T([cfg.title,cfg.sub].filter(Boolean).join(' - '),pw/2,y,{s:10,a:'center'});y+=5;
-  const qs=[rp.q,rp.sy?'S.Y. '+rp.sy:''].filter(Boolean).join(' | ');if(qs)T(qs,pw/2,y,{s:9.5,a:'center',c:'#555555'}),y+=5;
-  y+=2;doc.setDrawColor('#bbbbbb');doc.line(M,y,pw-M,y);y+=6;
-  const nd=d=>st.filter(s=>s.dec===d).length,g=st[0].g;
-  const sum=[['Number of examinees',ok.length],['Number of items',S.t],['Mean score',S.m.toFixed(2)],['Standard deviation',S.sd.toFixed(2)],['Highest / lowest score',S.hi+' / '+S.lo],['Mean percentage score (MPS)',S.mps.toFixed(2)+'%'],['Descriptive equivalent',m?m[1]:'-'],['KR-20 reliability',R==null?'-':R.toFixed(2)+' ('+relL(R)+')'],['Upper / lower group',Math.round((+cfg.gp||.27)*100)+'% each ('+g+' students)'],['Items: retain / revise / reject',nd('Retain')+' / '+nd('Revise')+' / '+nd('Reject')]];
-  sum.forEach(([k,v],i)=>{const col=i%2,x=M+col*(W/2);T(k+':',x,y,{c:'#555555'});T(v,x+48,y,{b:1});if(col)y+=5});if(sum.length%2)y+=5;y+=4;
-  const cols=[['Item',11,'c'],['Key',10,'c'],['Upper',13,'c'],['Lower',13,'c'],['p',12,'c'],['Difficulty',24,'l'],['D',12,'c'],['Discrimination',27,'l'],['Mastery',28,'l'],['Decision',0,'l']];
-  const fixed=cols.reduce((a,c)=>a+c[1],0);cols[cols.length-1][1]=W-fixed;
-  const head=()=>{doc.setFillColor('#1b1e23');doc.rect(M,y-4,W,6.5,'F');let x=M;cols.forEach(([h,w,a])=>{T(h,a=='c'?x+w/2:x+1.5,y,{b:1,s:8,c:'#ffffff',a:a=='c'?'center':'left'});x+=w});y+=6.5};
-  head();
-  st.forEach((s,i)=>{if(y>ph-22){doc.addPage([pw,ph]);y=16;head()}
-    if(i%2){doc.setFillColor('#f3f1eb');doc.rect(M,y-4,W,5.6,'F')}
-    const mm=mastery(s.pc==null?null:s.pc*100);
-    const v=[s.i+1,s.key==null?'-':LET[s.key],s.D==null?'-':s.RU+'/'+s.g,s.D==null?'-':s.RL+'/'+s.g,s.p==null?'-':s.p.toFixed(2),s.p==null?'-':diffL(s.p),s.D==null?'-':s.D.toFixed(2),s.D==null?'-':discL(s.D),mm?Math.round(s.pc*100)+'% '+mm[2]:'-',s.dec||'-'];
-    let x=M;cols.forEach(([h,w,a],j)=>{const c=j==9?(s.dec==='Retain'?'#0f7a4b':s.dec==='Revise'?'#a65300':s.dec==='Reject'?'#cf2236':'#1b1e23'):'#1b1e23';T(v[j],a=='c'?x+w/2:x+1.5,y,{s:8.3,b:j==9||j==0,c,a:a=='c'?'center':'left'});x+=w});y+=5.6});
-  y+=4;if(y>ph-60){doc.addPage([pw,ph]);y=18}
-  const lo=st.filter(s=>s.pc!=null&&s.pc<.75).sort((a,b)=>a.pc-b.pc).map(s=>s.i+1);
-  T('Least mastered items (below 75% correct):',M,y,{b:1});y+=5;doc.setFont('helvetica','normal');doc.setFontSize(9);
-  const lines=doc.splitTextToSize(lo.length?lo.join(', '):'None',W);doc.text(lines,M,y);y+=lines.length*4.5+3;
-  T('Legend: p = facility index (0.81-1.00 very easy, 0.61-0.80 easy, 0.41-0.60 average, 0.21-0.40 difficult, 0-0.20 very difficult). D = discrimination index',M,y,{s:7.5,c:'#555555'});y+=3.8;
-  T('(0.40+ excellent, 0.30-0.39 reasonably good, 0.20-0.29 marginal, 0.19 and below poor). Mastery: M, CAM, MTM, AM, LM, VLM, ANM per the DepEd MPS scale.',M,y,{s:7.5,c:'#555555'});y+=12;
-  if(y>ph-30){doc.addPage([pw,ph]);y=24}
-  const sig=[['Prepared by:',rp.t,'Teacher'],['Checked by:',rp.c,''],['Noted by:',rp.n,'']],cw=W/3;
-  sig.forEach(([l,n,r],i)=>{const x=M+i*cw;T(l,x,y,{s:9,c:'#555555'});doc.setDrawColor('#1b1e23');doc.line(x,y+12,x+cw-8,y+12);if(n)T(n,x+(cw-8)/2,y+10.5,{b:1,s:9,a:'center'});if(r)T(r,x+(cw-8)/2,y+16,{s:8,a:'center',c:'#555555'})});
-  const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);T('IKAW CHECK BI  |  Page '+i+' of '+pages,pw/2,ph-8,{s:7.5,c:'#888888',a:'center'})}
-  return doc.output('arraybuffer');
-}
-function renderAll(){renderResults();renderAnalysis()}
-
-/* ---------- export ---------- */
-const csvq=v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-function resultsCSV(){const ok=[...okSheets()].sort((a,b)=>(a.cls??999)-(b.cls??999));
-  return[['Class no.','Name','Score','Total','Percent',...cfg.key.map((_,i)=>'Q'+(i+1))],['','Answer key','','','',...cfg.key.map(k=>k==null?'':LET[k])],
-    ...ok.map(s=>{const[sc,t]=scoreOf(s);return[s.cls??'',nameOf(s)||s.file,sc,t,t?(sc/t*100).toFixed(1):'',...s.resp.map(r=>r.a==null?'':r.a<0?'*':LET[r.a])]})].map(r=>r.map(csvq).join(',')).join('\n')}
-function itemsCSV(){const st=itemStats()||[],ok=okSheets();if(!st.length)return'';const S=summary(ok),m=mastery(S.mps),R=kr20(ok);
-  return[['Item','Key','Upper correct','Lower correct','Group size','Facility index p','Difficulty','Discrimination index D','Discrimination','Percent correct','Mastery level','Decision',...LET.slice(0,cfg.ch),'Blank or double','Distractor notes'],
-  ...st.map(s=>{const mm=mastery(s.pc==null?null:s.pc*100);return[s.i+1,s.key==null?'':LET[s.key],s.D==null?'':s.RU,s.D==null?'':s.RL,s.D==null?'':s.g,s.p==null?'':s.p.toFixed(2),s.p==null?'':diffL(s.p),s.D==null?'':s.D.toFixed(2),s.D==null?'':discL(s.D),s.pc==null?'':(s.pc*100).toFixed(1),mm?mm[1]:'',s.dec||'',...s.cnt,s.blank+s.dbl,s.dis.join('; ')]}),
-  [],['Examinees',ok.length],['Mean',S.m.toFixed(2)],['SD',S.sd.toFixed(2)],['MPS',S.mps.toFixed(2)],['Descriptive equivalent',m?m[1]:''],['KR-20',R==null?'':R.toFixed(2)]].map(r=>r.map(csvq).join(',')).join('\n')}
-const fname=ext=>(cfg.title||'exam').replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,60)+ext;
-const inClaude=!!(window.claude&&window.claude.use);
-async function save2(name,data,btn){
-  if(dl){try{await dl.save({filename:name,data});toast('Saved '+name)}catch(e){if(e&&e.code&&e.code!=='declined'){btn.textContent='Download not available here'}}return}
-  if(inClaude)return;
-  const ext=name.split('.').pop(),type=ext=='pdf'?'application/pdf':'text/csv;charset=utf-8',u=URL.createObjectURL(new Blob([ext=='csv'?'\ufeff'+data:data],{type})),a=document.createElement('a');
-  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
-async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it into Excel or Google Sheets.')}catch(e){toast('Copying is blocked here.')}}
-
-/* ---------- routing ---------- */
-addEventListener('hashchange',()=>scrollTo(0,0));
-function route(){const v=['exam','check','analysis','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'exam';
-  for(const s of['exam','check','analysis','guide'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
-
-/* ---------- wiring ---------- */
-syncForm();fixKey();renderPreview();renderKey();renderAll();route();
-addEventListener('hashchange',route);
-$('#title').addEventListener('input',e=>{cfg.title=e.target.value;save();renderPreview()});
-$('#sub').addEventListener('input',e=>{cfg.sub=e.target.value;save();renderPreview()});
-$('#n').addEventListener('change',e=>{cfg.n=Math.max(1,Math.min(100,parseInt(e.target.value)||50));e.target.value=cfg.n;fixKey();save();renderPreview();renderKey()});
-$('#ch').addEventListener('change',e=>{cfg.ch=+e.target.value;fixKey();save();renderPreview();renderKey()});
-$('#paper').addEventListener('change',e=>{cfg.paper=e.target.value;$('#papername').textContent=PNAME[cfg.paper]||'';save()});
-$('#copies').addEventListener('change',e=>{cfg.copies=Math.max(1,Math.min(80,parseInt(e.target.value)||1));e.target.value=cfg.copies;save()});
-$('#roster').addEventListener('input',e=>{cfg.roster=e.target.value;save();renderResults()});
-$('#gp').value=String(cfg.gp);$('#pm').value=cfg.pm;
-$('#gp').addEventListener('change',e=>{cfg.gp=+e.target.value;save();renderAnalysis()});
-$('#pm').addEventListener('change',e=>{cfg.pm=e.target.value;save();renderAnalysis()});
-[['r_school','school'],['r_q','q'],['r_sy','sy'],['r_t','t'],['r_c','c'],['r_n','n']].forEach(([id,k])=>{const el=$('#'+id);el.value=cfg.rep[k]||'';el.addEventListener('input',()=>{cfg.rep[k]=el.value;save()})});
-$('#rpt').addEventListener('click',async e=>{if(!okSheets().length){toast('Check some papers first.');return}if(!window.jspdf){toast('The PDF maker is still loading. Try again.');return}await save2(fname(' item analysis report.pdf'),reportPDF(),e.currentTarget)});
-$('#keygrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;cfg.key[i]=cfg.key[i]===j?null:j;keyChanged()});
-$('#keyapply').addEventListener('click',()=>{const L=[...$('#keytxt').value.toUpperCase().replace(/\d+\s*[.):-]?/g,'')].filter(c=>LET.slice(0,cfg.ch).includes(c));
-  if(!L.length){flash($('#keymsg'),`No letters A to ${LET[cfg.ch-1]} found.`,'bad');return}
-  cfg.key=Array.from({length:cfg.n},(_,i)=>i<L.length?LET.indexOf(L[i]):null);keyChanged();
-  flash($('#keymsg'),`Applied ${Math.min(L.length,cfg.n)} answers.`+(L.length>cfg.n?` ${L.length-cfg.n} extra letters were ignored.`:L.length<cfg.n?` Items ${L.length+1} to ${cfg.n} are still empty.`:''),L.length==cfg.n?'good':'bad')});
-$('#keytxt').addEventListener('keydown',e=>{if(e.key==='Enter')$('#keyapply').click()});
-$('#keyclear').addEventListener('click',()=>{cfg.key=[];keyChanged()});
-$('#keyfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const m=$('#keymsg');flash(m,'Reading the key sheet…');
-  try{const s=await readSheet(f,cfg.n,cfg.ch,false);if(s.err){flash(m,s.err,'bad');return}
-    cfg.key=s.resp.map(r=>r.a>=0?r.a:null);keyChanged();const miss=s.resp.filter(r=>!(r.a>=0)).length;
-    flash(m,miss?`Key read. ${miss} item(s) were blank or double-shaded: set them by hand below.`:`Key read: all ${cfg.n} answers set. Check them below.`,miss?'bad':'good')}
-  catch(err){flash(m,'That file could not be opened as an image.','bad')}});
-$('#pdfbtn').addEventListener('click',async e=>{if(!window.jspdf){$('#pdfnote').textContent='The PDF maker is still loading. Try again in a moment.';return}await save2(fname('.pdf'),makePDF(),e.currentTarget)});
-$('#files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
-$('#cam').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
-$('#demo').addEventListener('click',async()=>{const b=await samplePhoto();addFiles([new File([b],'sample-paper.jpg',{type:'image/jpeg'})])});
-const dz=$('#drop');dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
-dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');addFiles(e.dataTransfer.files)});
-$('#res').addEventListener('click',e=>{const d=e.target.closest('[data-del]'),r=e.target.closest('[data-rv]');
-  if(d){sheets=sheets.filter(s=>s.id!=d.dataset.del);renderAll()}if(r)openRv(r.dataset.rv)});
-$('#res').addEventListener('change',e=>{const id=e.target.dataset.name;if(id){const s=sheets.find(s=>s.id==id);if(s)s.name=e.target.value}});
-$('#clear').addEventListener('click',e=>{const b=e.currentTarget;if(!sheets.length)return;if(b.dataset.armed){sheets=[];delete b.dataset.armed;b.textContent='Clear all';renderAll();$('#prog').textContent=''}else{b.dataset.armed=1;b.textContent='Tap again to clear';setTimeout(()=>{delete b.dataset.armed;b.textContent='Clear all'},3000)}});
-$('#csv1').addEventListener('click',e=>save2(fname(' results.csv'),resultsCSV(),e.currentTarget));
-$('#csv2').addEventListener('click',e=>save2(fname(' item analysis.csv'),itemsCSV(),e.currentTarget));
-$('#copy1').addEventListener('click',()=>copy(resultsCSV().replace(/,/g,'\t')));
-$('#copy2').addEventListener('click',()=>copy(itemsCSV().replace(/,/g,'\t')));
-const ab=$('#ab'),openAb=()=>{ab.hidden=false;$('#abclose').focus()},closeAb=()=>{ab.hidden=true};
-document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',openAb));
-$('#abclose').addEventListener('click',closeAb);ab.addEventListener('click',e=>{if(e.target===ab)closeAb()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!ab.hidden)closeAb()});
-$('#copyno').addEventListener('click',()=>copy('09352923547'));
-$('#copystu').addEventListener('click',()=>copy('INSTRUCTIONS\n'+[...document.querySelectorAll('#stutext li')].map((li,i)=>(i+1)+'. '+li.textContent).join('\n')));
-$('#close').addEventListener('click',()=>{$('#ov').hidden=true;rv=-1});
-$('#pv').addEventListener('click',()=>stepRv(-1));$('#nx').addEventListener('click',()=>stepRv(1));
-$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'){$('#ov').hidden=true;rv=-1}});
-$('#rvc').addEventListener('click',clickRv);
-addEventListener('keydown',e=>{if(rv<0)return;if(e.key==='Escape'){$('#ov').hidden=true;rv=-1}else if(e.key==='ArrowLeft')stepRv(-1);else if(e.key==='ArrowRight')stepRv(1)});
-addEventListener('resize',()=>{if(rv>=0)drawRv()});
-const dlBtns=['#pdfbtn','#csv1','#csv2','#rpt'];
-function drawIcon(n,mask){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),s=n;
-  x.fillStyle='#212429';if(mask)x.fillRect(0,0,s,s);else{x.beginPath();x.roundRect(0,0,s,s,s*.22);x.fill()}
-  if(mask){x.translate(s*.1,s*.1);x.scale(.8,.8)}
-  x.fillStyle='#e0283a';x.beginPath();x.arc(s*.5,s*.43,s*.27,0,7);x.fill();
-  x.strokeStyle='#fff';x.lineWidth=s*.065;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(s*.37,s*.44);x.lineTo(s*.465,s*.535);x.lineTo(s*.64,s*.345);x.stroke();
-  [.29,.43,.57,.71].forEach((cx,i)=>{x.beginPath();x.arc(s*cx,s*.83,s*.047,0,7);if(i==2){x.fillStyle='#fff';x.fill()}else{x.strokeStyle='#ffffffa0';x.lineWidth=s*.014;x.stroke()}});
-  return c}
-if(inClaude){dlBtns.forEach(s=>$(s).hidden=true);
-  window.claude.use('downloads').then(d=>{dl=d;if(d)dlBtns.forEach(s=>$(s).hidden=false);else $('#pdfnote').textContent='Open this page in Claude to download the PDF.'}).catch(()=>{});
-  window.claude.use('desktop').then(async d=>{
-    if(!d)return;
-    if(d.app&&d.app.dock){d.app.dock.setIcon(drawIcon(256).toDataURL('image/png')).catch(()=>{});return}
-    const b=$('#inst'),offer=st=>{if(st==='opened'||st==='cancelled')return;const open=st==='installed'&&d.install.open;
-      if(open||st==='available'){b.hidden=false;b.textContent=open?'Open app':'Install app';b.onclick=()=>d.install[open?'open':'request']().then(offer,()=>{})}else b.hidden=true};
-    offer(await d.install?.state?.().catch(()=>'unavailable'));
-  }).catch(()=>{});
-}
-}
+document.getElementById("yr").textContent = new Date().getFullYear();
+/* Policy table of contents: scroll to the section without leaving the Policies page */
+document.querySelectorAll(".toc a").forEach(function (a) {
+ a.addEventListener("click", function (e) { e.preventDefault(); var t = document.querySelector(a.getAttribute("href")); if (t) t.scrollIntoView({ behavior: "smooth" }); });
+});
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
