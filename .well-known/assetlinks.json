@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.learnwithjoe.twa",
+        "sha256_cert_fingerprints": ["FC:E1:44:2E:24:8F:4F:EB:8A:F9:21:B1:2A:D7:9E:C6:07:5E:F8:AF:00:FD:2E:55:B0:27:34:05:95:CF:6F:2B"]
+      }
+    }]
