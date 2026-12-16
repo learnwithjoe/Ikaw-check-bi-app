@@ -122,6 +122,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
 .sheet svg{display:block;width:100%;height:auto}
 </style>
 <main class="wrap">
+<div class="upd" id="upd" hidden><span><b>Updated to version 1.5:</b> check and print LRN answer sheets (40 or 50 items), half-sheet printing, plus last update's test results and Excel reports.</span><button class="btn mini p" id="updopen">See what's new</button><button class="btn mini" id="updx" aria-label="Dismiss">✕</button></div>
 
 <section class="view" id="v-exam">
   <div class="phead">
@@ -131,6 +132,8 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
     <div>
       <div class="card">
         <div class="ch"><h2>Exam details</h2><p>Shown on top of the sheet</p></div>
+        <div class="w" style="margin-bottom:12px"><label for="sheet">Answer sheet</label><select id="sheet"><option value="own">IKAW CHECK BI sheet (up to 100 items, class number)</option><option value="r40">LRN sheet, 40 items (regional term exam layout)</option><option value="r50">LRN sheet, 50 items (regional term exam layout)</option></select>
+          <p class="note" id="sheetnote" style="margin:6px 0 0"></p></div>
         <div class="f">
           <div class="w"><label for="title">Exam title</label><input type="text" id="title" maxlength="60"></div>
           <div class="w"><label for="sub">Subject, grade or section</label><input type="text" id="sub" maxlength="70"></div>
@@ -138,8 +141,9 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
           <div><label for="ch">Choices</label><select id="ch"><option value="4">A to D</option><option value="5">A to E</option></select></div>
           <div><label for="paper">Paper</label><select id="paper"><option value="letter">Short bond (8.5×11 in)</option><option value="a4">A4</option><option value="long">Long bond (8.5×13 in)</option></select></div>
           <div><label for="copies">Copies in PDF</label><input type="number" id="copies" min="1" max="80" inputmode="numeric"></div>
+          <div><label for="perpage">Sheets per page</label><select id="perpage"><option value="1">1 (whole page)</option><option value="2">2 (half sheets)</option></select></div>
         </div>
-        <p class="note" id="locknote" hidden>Items and choices are locked while there are checked papers. Clear the results to change them.</p>
+        <p class="note" id="locknote" hidden>The answer sheet, items and choices are locked while there are checked papers. Clear the results to change them.</p>
       </div>
 
       <div class="card">
@@ -157,9 +161,9 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
 
       <div class="card">
         <div class="ch"><h2>Class list</h2><p>Optional</p></div>
-        <label for="roster">One name per line, in class-number order</label>
+        <label for="roster" id="rosterl">One name per line, in class-number order</label>
         <textarea id="roster" placeholder="Abella, Mark&#10;Bacus, Janine&#10;Cabahug, Ella"></textarea>
-        <p class="note">Students shade their class number on the sheet, so each paper is matched to a name automatically.</p>
+        <p class="note" id="rosternote">Students shade their class number on the sheet, so each paper is matched to a name automatically.</p>
       </div>
     </div>
 
@@ -254,7 +258,7 @@ td input:hover,td input:focus{border-color:var(--line);background:var(--card)}
       <button class="btn mini" id="clear">Clear all</button>
     </div>
   </div>
-  <div class="tbl scroll"><table class="stack" id="res"><thead><tr><th class="num">No.</th><th>Student</th><th class="num">Score</th><th class="num">%</th><th>Needs a look</th><th></th></tr></thead><tbody></tbody></table>
+  <div class="tbl scroll"><table class="stack" id="res"><thead><tr><th class="num" id="nohead">No.</th><th>Student</th><th class="num">Score</th><th class="num">%</th><th>Needs a look</th><th></th></tr></thead><tbody></tbody></table>
     <div class="empty" id="resnote"><b>No papers checked yet</b>Checked papers stay here until you close or reload the page. Tap <b>Save to Test results</b> to keep the scores.</div></div>
 </section>
 
@@ -291,6 +295,7 @@ td.k{font-weight:700;color:var(--ok)}
 details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-position:outside}
 .rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .rh{font-size:15px;margin:18px 0 8px}
+.lrn{font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--soft);gap:2px}
 .seg button{border:0;background:none;font:600 13.5px Inter,sans-serif;color:var(--mute);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:34px}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
@@ -493,6 +498,17 @@ details.card>summary.sm{font-size:16px}
     </div>
 
     <div class="card">
+      <div class="ch"><h2>LRN answer sheets (40 or 50 items)</h2><p>Exam &amp; sheet tab</p></div>
+      <ol class="gsteps">
+        <li><b>Choose the sheet</b> under <b>Answer sheet</b>: LRN sheet, 40 items or 50 items. These follow the layout of the regional term exam answer sheets, so papers your school already printed can be checked too.</li>
+        <li><b>Paste the class list as LRN and name,</b> one learner per line, for example <i>123456789012, Abella, Mark</i>. Each paper is matched to its learner by the shaded LRN.</li>
+        <li><b>Any paper size works,</b> including half sheets. Keep all four black corner squares in the photo.</li>
+        <li><b>Choices are A to D.</b> Set the number of items you used; unused items on the sheet are ignored.</li>
+        <li>Papers with an unclear LRN are flagged <b>check LRN</b>. Tap <b>Review</b> and tap the right digit to fix it.</li>
+      </ol>
+    </div>
+
+    <div class="card">
       <div class="ch"><h2>Test results report</h2><p>Test results tab</p></div>
       <ol class="gsteps">
         <li><b>After checking each exam,</b> tap <b>Save to Test results</b> and type the subject, grade and section, and term.</li>
@@ -590,6 +606,36 @@ details.card>summary.sm{font-size:16px}
   </div>
 </div>
 
+<div class="ov" id="wn" hidden role="dialog" aria-modal="true" aria-labelledby="wnt">
+  <div class="ovb wnb">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 id="wnt" tabindex="-1" style="font-size:22px;outline:none">What's new in version 1.5</h2><span class="chip">December 2026</span></div>
+    <ul class="wnl">
+      <li><b>Check LRN answer sheets.</b> Choose <b>LRN sheet, 40 items</b> or <b>50 items</b> under Answer sheet to check papers that use the regional term exam layout, including sheets your school already printed. Learners are matched by their shaded LRN.</li>
+      <li><b>Print LRN sheets.</b> Download blank 40- or 50-item LRN sheets with your school letterhead.</li>
+      <li><b>Half sheets.</b> Print 2 sheets per page to save paper. Any paper size can be checked.</li>
+    </ul>
+    <h3 style="font-size:16px;margin:16px 0 0">Version 1.4</h3>
+    <ul class="wnl">
+      <li><b>Item analysis in school format.</b> Every item now shows the number and percent of correct responses with a mastery remark, like the usual item analysis form. Tap <b>Advanced</b> for the difficulty and discrimination indices and the Retain, Revise or Reject decision.</li>
+      <li><b>Choose the mastery scale.</b> DepEd 7-level is the default. The Division 5-level scale (High, Moderately Average, Average, Low, No Mastery) is available beside the group settings.</li>
+      <li><b>Report settings.</b> Type your letterhead once (region, division, district, school, address), with grade and section, subject, term, school year, and Prepared, Checked and Noted by with positions.</li>
+      <li><b>New Test results tab.</b> Save each checked exam, then see one subject across your sections, or one section across all subjects. It shows RS, PS, MPS, % tested, learners reaching 75%, mean, standard deviation and the score distribution.</li>
+      <li><b>Excel downloads.</b> Item analysis and test results come as .xlsx files with your letterhead and working formulas, so you can still edit scores.</li>
+      <li><b>Combine results with other teachers.</b> Export your saved results and send the file; the adviser imports it to build the all-subjects report.</li>
+    </ul>
+    <p class="note" style="margin:12px 0 0">Saved results stay on this device. Use <b>Export saved results</b> in the Test results tab as a backup.</p>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Earlier updates</summary>
+      <ul class="wnl" style="margin-top:8px"><li>Live camera scanner with corner guides and automatic capture.</li><li>Scanning station mode for the ESP32-CAM stand.</li><li>Double shading flagged; X and check marks on other circles ignored.</li><li>DepEd-style item analysis with a PDF report, MPS and KR-20.</li><li>Installable app for phones and computers that works offline.</li></ul></details>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn mini" id="wngo">Open Test results</button><button class="btn p" id="wnclose">Got it</button></div>
+  </div>
+</div>
+<style>
+.wnb{width:min(640px,100%)}
+.wnl{margin:14px 0 0;padding-left:20px;display:grid;gap:9px;font-size:15px}
+.wnl b{font-weight:600}
+.upd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:12px 14px;margin:0 0 18px;box-shadow:var(--sh)}
+.upd span{flex:1 1 260px;font-size:14.5px}
+</style>
 <div class="ov" id="ab" hidden role="dialog" aria-modal="true" aria-labelledby="abt">
   <div class="ovb about">
     <div class="hero">
@@ -605,7 +651,8 @@ details.card>summary.sm{font-size:16px}
       </ul>
       <h3>How it works</h3>
       <ol><li>Set the answer key and print the answer sheet.</li><li>Students shade their answers and class number.</li><li>Photograph the sheets and upload them here for instant scores and item analysis.</li></ol>
-      <p class="fine">Free to use. Photos are read on your own device and never uploaded. PDF sheets are made with jsPDF (MIT license). Version 1.4</p>
+      <p style="margin:12px 0 0"><button class="btn mini" data-wn>What's new in version 1.5</button></p>
+      <p class="fine" id="vtag" hidden></p><p class="fine">Free to use. Photos are read on your own device and never uploaded. PDF sheets are made with jsPDF (MIT license). Version 1.5</p>
       <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="abclose">Close</button></div>
     </div>
   </div>
@@ -652,9 +699,9 @@ const G={W:180,H:250,r:2.3,ring:3.4,cr:2.1,cring:3.0,colW:42,rowH:7.2,top:57};
 const SAMPLE='BCADDABCCADBACDBBADCACBDDCABADCBCADBBDACADCBBACDAD';
 const PAPER={a4:[210,297],letter:[215.9,279.4],long:[215.9,330.2]};
 const store={get(){try{return JSON.parse(localStorage.getItem('bubblecheck.v1'))}catch(e){return null}},set(v){try{localStorage.setItem('bubblecheck.v1',JSON.stringify(v))}catch(e){}}};
-let cfg=store.get();
+let cfg=store.get();const returning=!!cfg;
 if(!cfg||!cfg.n)cfg={title:'Research 9 — Quarterly Examination',sub:'Grade 9 STE',n:50,ch:4,paper:'letter',copies:1,key:[...SAMPLE].map(c=>LET.indexOf(c)),roster:'',sample:true};
-if(cfg.gp==null)cfg.gp=.27;if(!cfg.pm)cfg.pm='class';if(!cfg.rep)cfg.rep={};if(!cfg.ms)cfg.ms='deped7';if(!cfg.av)cfg.av='simple';if(!cfg.rep.fmt)cfg.rep.fmt='both';
+if(cfg.gp==null)cfg.gp=.27;if(!cfg.pm)cfg.pm='class';if(!cfg.rep)cfg.rep={};if(!cfg.ms)cfg.ms='deped7';if(!cfg.sheet)cfg.sheet='own';if(!cfg.perpage)cfg.perpage=1;if(!cfg.av)cfg.av='simple';if(!cfg.rep.fmt)cfg.rep.fmt='both';
 {const D={region:'Sample Region',div:'Schools Division of Sample City',dist:'Sample District',school:'Sample National High School',addr:'Sample Address',tp:'Subject Teacher',np:'School Principal'};for(const k in D)if(cfg.rep[k]==null||cfg.rep[k]==='')cfg.rep[k]=D[k];}
 let sheets=[],dl=null,busy=false,rv=-1,uid=0;
 
@@ -663,7 +710,55 @@ function grid(n,ch){const cols=Math.ceil(n/25),rows=Math.ceil(n/cols),sx=6+(168-
   return Array.from({length:n},(_,i)=>{const c=Math.floor(i/rows),r=i%rows,bx=sx+c*G.colW,y=G.top+r*G.rowH;
     return{nx:bx+8.5,y,b:Array.from({length:ch},(_,j)=>({x:bx+12.5+j*6.2,y}))}})}
 const CLS=[0,1].map(r=>Array.from({length:10},(_,d)=>({x:118+d*5.6,y:27+r*7})));
+/* ---------- answer sheet types ---------- */
+const TPL={"r50":{"n":50,"W":177.62,"H":252.74,"mk":6.09,"r":2.5,"items":[[[40.22,112.71],[46.46,112.7],[52.8,112.67],[59.24,112.69]],[[40.22,119.62],[46.49,119.62],[52.82,119.63],[59.24,119.6]],[[40.23,126.52],[46.48,126.52],[52.79,126.49],[59.24,126.5]],[[40.21,133.58],[46.51,133.59],[52.79,133.56],[59.21,133.57]],[[40.18,140.45],[46.5,140.45],[52.83,140.47],[59.23,140.46]],[[40.18,147.4],[46.48,147.36],[52.77,147.37],[59.22,147.36]],[[40.19,154.29],[46.53,154.29],[52.83,154.25],[59.23,154.28]],[[40.21,161.17],[46.49,161.16],[52.77,161.13],[59.19,161.14]],[[40.21,168.22],[46.48,168.26],[52.78,168.23],[59.19,168.25]],[[40.2,175.13],[46.48,175.13],[52.82,175.12],[59.2,175.15]],[[80.26,112.73],[86.55,112.71],[92.9,112.7],[99.31,112.7]],[[80.28,119.76],[86.54,119.77],[92.9,119.74],[99.33,119.74]],[[80.28,126.68],[86.55,126.7],[92.87,126.64],[99.3,126.67]],[[80.26,133.78],[86.54,133.74],[92.85,133.76],[99.3,133.74]],[[80.22,140.66],[86.52,140.64],[92.86,140.65],[99.31,140.62]],[[80.22,147.57],[86.54,147.58],[92.81,147.56],[99.26,147.58]],[[80.22,154.64],[86.52,154.61],[92.83,154.61],[99.25,154.61]],[[80.21,161.52],[86.49,161.5],[92.82,161.49],[99.23,161.49]],[[80.21,168.56],[86.48,168.58],[92.83,168.55],[99.26,168.57]],[[80.2,175.51],[86.46,175.46],[92.78,175.48],[99.2,175.45]],[[120.28,113.72],[126.77,113.69],[133.07,113.68],[139.55,113.67]],[[120.28,120.6],[126.76,120.56],[133.04,120.56],[139.52,120.56]],[[120.23,127.52],[126.73,127.49],[133.04,127.46],[139.51,127.48]],[[120.23,134.59],[126.7,134.6],[132.99,134.56],[139.51,134.54]],[[120.2,141.5],[126.7,141.48],[132.99,141.48],[139.46,141.48]],[[120.21,148.41],[126.66,148.45],[132.97,148.4],[139.44,148.42]],[[120.19,155.3],[126.67,155.27],[132.94,155.28],[139.43,155.28]],[[120.19,162.21],[126.65,162.18],[132.95,162.19],[139.41,162.17]],[[120.13,169.25],[126.62,169.27],[132.92,169.24],[139.39,169.26]],[[120.13,176.14],[126.59,176.16],[132.9,176.1],[139.38,176.13]],[[40.07,186.46],[46.42,186.45],[52.78,186.46],[59.21,186.44]],[[40.03,193.53],[46.45,193.51],[52.77,193.52],[59.18,193.51]],[[40.03,200.38],[46.49,200.38],[52.8,200.37],[59.19,200.35]],[[39.98,207.43],[46.5,207.44],[52.76,207.42],[59.19,207.43]],[[40.05,214.29],[46.45,214.31],[52.8,214.31],[59.18,214.32]],[[40.03,221.19],[46.46,221.19],[52.76,221.2],[59.17,221.18]],[[40.0,228.18],[46.44,228.18],[52.76,228.22],[59.2,228.19]],[[40.05,235.1],[46.49,235.1],[52.75,235.08],[59.17,235.11]],[[40.02,242.14],[46.47,242.12],[52.75,242.15],[59.12,242.11]],[[39.99,248.97],[46.39,248.98],[52.72,248.98],[59.14,248.98]],[[80.3,186.76],[86.61,186.75],[93.06,186.75],[99.35,186.73]],[[80.31,193.66],[86.56,193.64],[93.04,193.66],[99.31,193.63]],[[80.28,200.53],[86.56,200.59],[93.01,200.5],[99.33,200.55]],[[80.26,207.54],[86.54,207.57],[93.0,207.54],[99.29,207.56]],[[80.27,214.46],[86.55,214.47],[93.0,214.46],[99.28,214.45]],[[80.24,221.32],[86.51,221.31],[92.99,221.32],[99.27,221.32]],[[80.26,228.19],[86.52,228.25],[92.99,228.21],[99.25,228.22]],[[80.24,235.07],[86.51,235.05],[92.96,235.07],[99.27,235.06]],[[80.22,242.13],[86.5,242.14],[92.97,242.11],[99.27,242.14]],[[80.25,248.98],[86.49,248.97],[92.92,249.0],[99.27,248.97]]],"lrn":[[[30.31,38.22],[36.0,38.2],[41.66,38.18],[47.53,38.18],[53.05,38.18],[58.73,38.17],[64.42,38.15],[70.14,38.15],[75.99,38.13],[81.73,38.1],[87.37,38.12],[93.09,38.12]],[[30.3,44.54],[35.99,44.5],[41.7,44.5],[47.51,44.48],[53.06,44.47],[58.77,44.47],[64.46,44.41],[70.15,44.44],[76.01,44.46],[81.68,44.43],[87.37,44.42],[93.09,44.42]],[[30.29,50.82],[36.0,50.83],[41.69,50.81],[47.54,50.78],[53.07,50.81],[58.75,50.76],[64.43,50.76],[70.1,50.76],[76.0,50.75],[81.67,50.75],[87.36,50.73],[93.04,50.74]],[[30.32,57.45],[35.99,57.43],[41.66,57.43],[47.49,57.43],[53.05,57.44],[58.73,57.38],[64.41,57.39],[70.11,57.35],[75.97,57.36],[81.68,57.37],[87.33,57.34],[93.04,57.35]],[[30.29,63.77],[35.98,63.71],[41.69,63.75],[47.5,63.72],[53.02,63.73],[58.76,63.71],[64.4,63.7],[70.08,63.69],[75.99,63.66],[81.65,63.68],[87.35,63.65],[93.02,63.65]],[[30.3,70.39],[35.99,70.34],[41.69,70.36],[47.51,70.29],[53.04,70.33],[58.7,70.34],[64.46,70.31],[70.11,70.33],[75.99,70.29],[81.66,70.29],[87.36,70.27],[93.02,70.29]],[[30.3,76.82],[35.96,76.84],[41.67,76.8],[47.52,76.78],[53.04,76.8],[58.68,76.74],[64.39,76.76],[70.08,76.75],[75.93,76.76],[81.65,76.77],[87.34,76.75],[92.99,76.72]],[[30.3,83.1],[35.98,83.07],[41.66,83.07],[47.5,83.07],[53.01,83.05],[58.72,83.07],[64.39,83.04],[70.08,83.05],[75.95,83.04],[81.63,83.01],[87.31,83.0],[93.04,83.02]],[[30.27,89.71],[36.0,89.73],[41.66,89.72],[47.51,89.65],[53.01,89.66],[58.68,89.63],[64.38,89.62],[70.08,89.67],[75.94,89.65],[81.59,89.68],[87.31,89.67],[93.0,89.63]],[[30.33,96.15],[36.0,96.16],[41.63,96.13],[47.52,96.14],[53.0,96.13],[58.68,96.12],[64.39,96.16],[70.05,96.13],[75.95,96.06],[81.59,96.08],[87.29,96.08],[92.99,96.09]]],"sq":[[0.0,0.0,6.09],[177.62,-0.0,6.09],[-0.0,252.74,6.03],[177.62,252.74,6.09]],"fields":[["Name",26.86,13.23,99.38,8.52],["Section",128.21,13.15,43.04,8.62],["School ID",105.67,34.37,65.5,8.58],["Grade Level",105.64,50.14,65.48,8.59],["Subject",105.61,62.94,65.45,11.56]],"frame":[26.86,27.29,70.02,72.73],"box":[27.29,34.12]},"r40":{"n":40,"W":178.22,"H":240.07,"mk":6.08,"r":2.51,"items":[[[40.38,99.7],[46.65,99.67],[52.97,99.68],[59.39,99.64]],[[40.38,106.61],[46.67,106.58],[52.98,106.59],[59.44,106.57]],[[40.37,113.44],[46.67,113.46],[52.98,113.44],[59.41,113.46]],[[40.37,120.51],[46.66,120.54],[52.94,120.53],[59.39,120.55]],[[40.37,127.44],[46.68,127.47],[52.97,127.44],[59.4,127.46]],[[40.36,134.37],[46.67,134.37],[52.99,134.36],[59.37,134.41]],[[40.4,141.29],[46.68,141.27],[52.99,141.28],[59.39,141.3]],[[40.39,148.23],[46.68,148.19],[52.98,148.19],[59.41,148.16]],[[40.37,155.25],[46.68,155.24],[52.98,155.27],[59.4,155.26]],[[40.36,162.13],[46.69,162.16],[52.96,162.13],[59.39,162.15]],[[80.49,99.73],[86.77,99.68],[93.08,99.71],[99.49,99.74]],[[80.44,106.77],[86.73,106.78],[93.04,106.79],[99.44,106.8]],[[80.41,113.72],[86.74,113.68],[93.03,113.68],[99.47,113.67]],[[80.45,120.75],[86.75,120.75],[93.03,120.76],[99.46,120.75]],[[80.45,127.64],[86.74,127.64],[93.03,127.65],[99.45,127.67]],[[80.45,134.54],[86.76,134.57],[93.08,134.53],[99.46,134.54]],[[80.44,141.62],[86.74,141.66],[93.03,141.6],[99.5,141.64]],[[80.45,148.56],[86.73,148.56],[93.02,148.54],[99.53,148.54]],[[80.45,155.65],[86.75,155.64],[93.03,155.67],[99.49,155.62]],[[80.44,162.51],[86.73,162.49],[93.0,162.51],[99.46,162.48]],[[120.36,100.73],[126.86,100.74],[133.14,100.72],[139.6,100.69]],[[120.35,107.67],[126.83,107.64],[133.12,107.62],[139.58,107.64]],[[120.37,114.53],[126.81,114.56],[133.1,114.54],[139.58,114.57]],[[120.36,121.57],[126.83,121.59],[133.15,121.59],[139.61,121.59]],[[120.38,128.55],[126.85,128.54],[133.13,128.53],[139.6,128.53]],[[120.39,135.43],[126.84,135.4],[133.13,135.43],[139.62,135.42]],[[120.43,142.4],[126.85,142.37],[133.13,142.39],[139.61,142.33]],[[120.4,149.27],[126.83,149.26],[133.13,149.22],[139.6,149.21]],[[120.35,156.3],[126.82,156.32],[133.09,156.33],[139.56,156.34]],[[120.38,163.23],[126.86,163.24],[133.14,163.26],[139.61,163.29]],[[40.2,173.55],[46.68,173.53],[52.92,173.55],[59.41,173.54]],[[40.21,180.62],[46.69,180.58],[52.97,180.62],[59.39,180.59]],[[40.22,187.56],[46.69,187.53],[52.96,187.49],[59.38,187.56]],[[40.21,194.54],[46.66,194.56],[52.93,194.56],[59.45,194.52]],[[40.17,201.49],[46.7,201.45],[52.95,201.47],[59.42,201.43]],[[40.22,208.39],[46.67,208.39],[52.95,208.4],[59.4,208.37]],[[40.23,215.47],[46.66,215.45],[52.93,215.5],[59.37,215.48]],[[40.23,222.38],[46.65,222.37],[52.98,222.38],[59.43,222.37]],[[40.24,229.44],[46.66,229.44],[52.96,229.39],[59.36,229.43]],[[40.26,236.3],[46.71,236.34],[52.95,236.32],[59.37,236.33]]],"lrn":[[[30.43,25.36],[36.07,25.31],[41.8,25.32],[47.61,25.36],[53.09,25.31],[58.86,25.3],[64.5,25.35],[70.14,25.34],[76.01,25.34],[81.74,25.32],[87.42,25.34],[93.05,25.32]],[[30.39,31.61],[36.04,31.59],[41.79,31.58],[47.57,31.6],[53.1,31.57],[58.85,31.58],[64.5,31.6],[70.17,31.64],[76.03,31.59],[81.77,31.6],[87.46,31.6],[93.06,31.62]],[[30.41,37.87],[36.07,37.93],[41.78,37.91],[47.6,37.86],[53.12,37.93],[58.83,37.9],[64.48,37.85],[70.15,37.87],[76.06,37.91],[81.77,37.91],[87.4,37.83],[93.09,37.87]],[[30.41,44.49],[36.08,44.47],[41.8,44.52],[47.6,44.43],[53.1,44.5],[58.81,44.48],[64.46,44.47],[70.15,44.46],[76.03,44.5],[81.75,44.49],[87.41,44.47],[93.07,44.44]],[[30.42,50.73],[36.09,50.75],[41.77,50.79],[47.61,50.73],[53.13,50.79],[58.83,50.75],[64.49,50.73],[70.17,50.74],[76.03,50.8],[81.74,50.78],[87.43,50.74],[93.06,50.71]],[[30.45,57.34],[36.06,57.36],[41.76,57.38],[47.59,57.31],[53.13,57.4],[58.86,57.37],[64.45,57.33],[70.11,57.35],[76.04,57.37],[81.76,57.37],[87.39,57.32],[93.09,57.34]],[[30.43,63.77],[36.1,63.8],[41.76,63.81],[47.68,63.76],[53.16,63.84],[58.8,63.78],[64.48,63.78],[70.18,63.79],[76.04,63.82],[81.7,63.81],[87.38,63.79],[93.07,63.75]],[[30.4,70.09],[36.09,70.05],[41.75,70.07],[47.61,70.07],[53.16,70.06],[58.8,70.07],[64.52,70.08],[70.2,70.06],[76.06,70.09],[81.73,70.07],[87.42,70.06],[93.09,70.09]],[[30.36,76.66],[36.1,76.66],[41.79,76.65],[47.64,76.62],[53.11,76.67],[58.79,76.66],[64.51,76.69],[70.17,76.64],[76.05,76.66],[81.73,76.67],[87.43,76.66],[93.07,76.64]],[[30.38,83.12],[36.1,83.1],[41.77,83.11],[47.61,83.11],[53.11,83.12],[58.85,83.1],[64.5,83.09],[70.19,83.12],[76.0,83.12],[81.75,83.13],[87.44,83.07],[93.07,83.08]]],"sq":[[0.0,-0.0,6.08],[178.22,-0.0,6.08],[23.83,19.11,3.79],[99.99,19.11,3.79],[23.83,87.96,3.79],[99.99,87.97,3.79],[34.57,94.05,3.87],[72.93,94.12,3.94],[112.79,94.11,4.01],[151.95,94.05,3.87],[0.0,120.24,6.08],[178.22,120.25,6.08],[34.56,167.62,3.94],[151.96,167.62,3.94],[73.36,167.98,3.94],[113.44,168.06,3.87],[0.0,240.06,6.16],[178.22,240.07,6.16],[34.57,241.13,3.94],[73.36,241.28,3.94],[113.01,241.71,3.94],[150.94,241.93,3.94]],"fields":[["Name",26.91,0.5,99.2,8.59],["Section",127.97,0.64,43.09,8.59],["School ID",105.64,21.69,65.42,8.59],["Grade Level",105.64,37.43,65.42,8.59],["Subject",105.64,50.17,65.42,11.6]],"frame":[27.05,11.24,70.0,75.87],"box":[11.24,21.25]}};
+for(const t of Object.values(TPL)){t.fields.forEach(f=>{if(f[0]==='Subject'&&f[4]>9){f[2]+=f[4]-8.6;f[4]=8.6}})}
+const OWN={own:true,W:G.W,H:G.H,mk:8,r:G.r,ring:G.ring,ch:null,max:100,pad:8};
+function geoOf(c){c=c||cfg;const t=TPL[c.sheet];if(!t)return OWN;
+  if(!t.g)t.g={own:false,W:t.W,H:t.H,mk:t.mk,r:t.r,ring:t.r*1.48,ch:4,max:t.n,pad:Math.round(t.mk*1.4),
+    items:t.items.map(row=>row.map(([x,y])=>({x,y}))),lrn:t.lrn.map(row=>row.map(([x,y])=>({x,y}))),t};
+  return t.g}
+const SCg=g=>[[0,0],[g.W,0],[g.W,g.H],[0,g.H]];
+const isLRN=()=>!geoOf().own;
+/* class list for LRN sheets: one learner per line with a 12-digit LRN anywhere in the line */
+function lrnList(){return(cfg.roster||'').split('\n').map(l=>{const m=l.match(/\d{12}/);if(!m)return null;
+  const name=l.replace(m[0],' ').replace(/^[\s,;|\t:-]+|[\s,;|\t:-]+$/g,'').replace(/\s{2,}/g,' ');return{lrn:m[0],name}}).filter(Boolean)}
+function syncLrn(){if(!isLRN())return;const L=lrnList();sheets.forEach(s=>{if(s.lrn==null)return;
+  let i=L.findIndex(x=>x.lrn===s.lrn);
+  if(i<0&&s.lrn.includes('?')){const re=new RegExp('^'+s.lrn.replace(/\?/g,'\\d')+'$'),m=L.map((x,j)=>re.test(x.lrn)?j:-1).filter(j=>j>=0);if(m.length===1)i=m[0]}
+  s.cls=i>=0?i+1:null})}
+
+
+function tplLayout(c,g){
+  const t=g.t,P=[],R=(x,y,w,h)=>P.push({t:'r',x,y,w,h}),T=(x,y,s,txt,o={})=>P.push({t:'t',x,y,s,txt,...o}),
+    Ln=(x1,y1,x2,y2,col='#000000',w=.25)=>P.push({t:'l',x1,y1,x2,y2,col,w}),
+    Bx=(x,y,w,h,col='#000000',lw=.35)=>{Ln(x,y,x+w,y,col,lw);Ln(x+w,y,x+w,y+h,col,lw);Ln(x+w,y+h,x,y+h,col,lw);Ln(x,y+h,x,y,col,lw)},
+    C=(x,y,r)=>P.push({t:'c',x,y,r,col:'#9a9a9a',w:.3}),rp=c.rep||{};
+  t.sq.forEach(([x,y,sz])=>R(x-sz/2,y-sz/2,sz,sz));
+  const hy=-12;T(g.W/2,hy-4.2,3.2,String(rp.school||'').toUpperCase(),{a:'m',b:1});
+  T(g.W/2,hy+.3,2.6,[rp.div,rp.region].filter(Boolean).join('  ·  '),{a:'m',col:'#444444'});
+  T(g.W/2,hy+4.6,3.4,c.title||'Examination',{a:'m',b:1});
+  t.fields.forEach(([lab,x,y,w,h])=>{T(x,y-1.9,3,lab);Bx(x,y,w,h)});
+  const[fx,fy,fw,fh]=t.frame,[by0,by1]=t.box;{const nb=t.fields[0][2]+t.fields[0][4],gap=fy-nb;gap<3.4?T(fx,(nb+fy)/2,2.2,'Student LRN'):T(fx,fy-1.9,3,'Student LRN')}Bx(fx,fy,fw,fh,'#bdbdbd',.35);
+  const cols=t.lrn[0].map(p=>p[0]),dx=cols[1]-cols[0];Ln(fx,by1,fx+fw,by1,'#bdbdbd',.35);
+  for(let i=1;i<12;i++){const x=cols[i]-dx/2;Ln(x,by0,x,by1,'#bdbdbd',.3)}
+  t.lrn.forEach((row,d)=>{T(fx-2.2,row[0][1]+.1,3.2,String(d),{a:'e'});row.forEach(([x,y])=>C(x,y,g.r))});
+  const n=c.n;let prevX=null;
+  t.items.forEach((row,i)=>{const[x0,y0]=row[0];
+    const first=i===0||Math.abs(x0-t.items[i-1][0][0])>3||y0<t.items[i-1][0][1];
+    if(first)row.forEach(([x,y],j)=>T(x,y-4.9,3.4,LET[j],{a:'m'}));
+    T(x0-g.r-1.6,y0+.1,3.4,String(i+1),{a:'e',col:i<n?'#000000':'#9a9a9a'});row.forEach(([x,y])=>C(x,y,g.r))});
+  const ix=g.W*0.62,iy=g.H-44;
+  T(ix,iy,3,'Instructions',{b:1});
+  ['Use a dark pen or pencil.','Fill each circle completely.','Shade your 12-digit LRN.','Erase mistakes completely.','Do not fold or bend the sheet.','Do not write near the black squares.']
+    .forEach((l,i)=>T(ix,iy+4.6+i*4,2.6,'• '+l,{col:'#333333'}));
+  T(ix,iy+30,2.6,n+' items  ·  answer items 1 to '+n,{col:'#333333',b:1});
+  T(g.W/2,g.H+6,2.2,'IKAW CHECK BI · By Teacher. For Teachers.',{a:'m',col:'#777777'});
+  return P;
+}
+function pageBox(g){return g.own?{x0:-12,y0:-12,w:G.W+24,h:G.H+24}:{x0:-g.mk,y0:-20,w:g.W+2*g.mk,h:g.H+20+g.mk+6}}
 function layout(c){
+  {const g=geoOf(c);if(!g.own)return tplLayout(c,g)}
   const P=[],R=(x,y,w,h)=>P.push({t:'r',x,y,w,h}),T=(x,y,s,txt,o={})=>P.push({t:'t',x,y,s,txt,...o}),
     Ln=(x1,y1,x2,y2,col='#000000',w=.25)=>P.push({t:'l',x1,y1,x2,y2,col,w}),
     C=(x,y,r,lab,s)=>{P.push({t:'c',x,y,r});T(x,y+.1,s,lab,{a:'m',col:'#8a8a8a'})};
@@ -685,31 +780,39 @@ function layout(c){
 }
 function toSVG(P){
   const a=p=>p.a=='m'?'middle':p.a=='e'?'end':'start';
-  return `<svg viewBox="-12 -12 204 274" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Answer sheet preview"><rect x="-12" y="-12" width="204" height="274" fill="#fff"/>`+
+  const B=pageBox(geoOf());
+  return `<svg viewBox="${B.x0} ${B.y0} ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Answer sheet preview"><rect x="${B.x0}" y="${B.y0}" width="${B.w}" height="${B.h}" fill="#fff"/>`+
   P.map(p=>p.t=='r'?`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}"/>`:
     p.t=='l'?`<line x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" stroke="${p.col}" stroke-width="${p.w}"/>`:
-    p.t=='c'?`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="none" stroke="#333" stroke-width=".25"/>`:
+    p.t=='c'?`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="none" stroke="${p.col||'#333'}" stroke-width="${p.w||.25}"/>`:
     `<text x="${p.x}" y="${p.y}" font-size="${p.s}" fill="${p.col||'#000'}" font-weight="${p.b?700:400}" text-anchor="${a(p)}" dominant-baseline="central">${esc(p.txt)}</text>`).join('')+'</svg>';
 }
 function drawP(x,P,k,ox,oy){
   for(const p of P){
     if(p.t=='r'){x.fillStyle='#000';x.fillRect((ox+p.x)*k,(oy+p.y)*k,p.w*k,p.h*k)}
     else if(p.t=='l'){x.strokeStyle=p.col;x.lineWidth=p.w*k;x.beginPath();x.moveTo((ox+p.x1)*k,(oy+p.y1)*k);x.lineTo((ox+p.x2)*k,(oy+p.y2)*k);x.stroke()}
-    else if(p.t=='c'){x.strokeStyle='#333';x.lineWidth=.25*k;x.beginPath();x.arc((ox+p.x)*k,(oy+p.y)*k,p.r*k,0,7);x.stroke()}
+    else if(p.t=='c'){x.strokeStyle=p.col||'#333';x.lineWidth=(p.w||.25)*k;x.beginPath();x.arc((ox+p.x)*k,(oy+p.y)*k,p.r*k,0,7);x.stroke()}
     else{x.fillStyle=p.col||'#000';x.font=`${p.b?'bold ':''}${p.s*k}px Arial,Helvetica,sans-serif`;x.textAlign=p.a=='m'?'center':p.a=='e'?'right':'left';x.textBaseline='middle';x.fillText(p.txt,(ox+p.x)*k,(oy+p.y)*k)}
   }
 }
 function makePDF(){
-  const{jsPDF}=window.jspdf,[pw,ph]=PAPER[cfg.paper]||PAPER.letter,doc=new jsPDF({unit:'mm',format:[pw,ph],orientation:'portrait'});
-  const ox=(pw-G.W)/2,oy=(ph-G.H)/2,P=layout(cfg),n=Math.max(1,Math.min(80,cfg.copies|0||1));
-  for(let c=0;c<n;c++){
-    if(c)doc.addPage([pw,ph],'portrait');
-    for(const p of P){
-      if(p.t=='r'){doc.setFillColor(0,0,0);doc.rect(ox+p.x,oy+p.y,p.w,p.h,'F')}
-      else if(p.t=='l'){doc.setDrawColor(p.col);doc.setLineWidth(p.w);doc.line(ox+p.x1,oy+p.y1,ox+p.x2,oy+p.y2)}
-      else if(p.t=='c'){doc.setDrawColor('#333333');doc.setLineWidth(.25);doc.circle(ox+p.x,oy+p.y,p.r,'S')}
-      else{doc.setFont('helvetica',p.b?'bold':'normal');doc.setFontSize(p.s*2.835);doc.setTextColor(p.col||'#000000');
-        doc.text(String(p.txt),ox+p.x,oy+p.y,{align:p.a=='m'?'center':p.a=='e'?'right':'left',baseline:'middle'})}
+  const{jsPDF}=window.jspdf,[pw0,ph0]=PAPER[cfg.paper]||PAPER.letter,two=cfg.perpage==2,pw=two?ph0:pw0,ph=two?pw0:ph0;
+  const doc=new jsPDF({unit:'mm',format:[pw0,ph0],orientation:two?'landscape':'portrait'});
+  const g=geoOf(),B=pageBox(g),P=layout(cfg),n=Math.max(1,Math.min(80,cfg.copies|0||1)),slots=two?2:1,sw=pw/slots,mg=6;
+  const k=Math.min(1,(sw-2*mg)/B.w,(ph-2*mg)/B.h);
+  let made=0;
+  while(made<n){
+    if(made)doc.addPage([pw0,ph0],two?'landscape':'portrait');
+    for(let sl=0;sl<slots&&made<n;sl++,made++){
+      const ox=sl*sw+(sw-B.w*k)/2-B.x0*k,oy=(ph-B.h*k)/2-B.y0*k,X=v=>ox+v*k,Y=v=>oy+v*k;
+      if(two&&sl){doc.setDrawColor('#bbbbbb');doc.setLineWidth(.2);doc.setLineDashPattern([2,2],0);doc.line(sw,4,sw,ph-4);doc.setLineDashPattern([],0)}
+      for(const p of P){
+        if(p.t=='r'){doc.setFillColor(0,0,0);doc.rect(X(p.x),Y(p.y),p.w*k,p.h*k,'F')}
+        else if(p.t=='l'){doc.setDrawColor(p.col);doc.setLineWidth(p.w*k);doc.line(X(p.x1),Y(p.y1),X(p.x2),Y(p.y2))}
+        else if(p.t=='c'){doc.setDrawColor(p.col||'#333333');doc.setLineWidth((p.w||.25)*k);doc.circle(X(p.x),Y(p.y),p.r*k,'S')}
+        else{doc.setFont('helvetica',p.b?'bold':'normal');doc.setFontSize(p.s*2.835*k);doc.setTextColor(p.col||'#000000');
+          doc.text(String(p.txt),X(p.x),Y(p.y),{align:p.a=='m'?'center':p.a=='e'?'right':'left',baseline:'middle'})}
+      }
     }
   }
   return doc.output('arraybuffer');
@@ -758,13 +861,21 @@ const SC=[[0,0],[G.W,0],[G.W,G.H],[0,G.H]];
 function polyA(p){let a=0;for(let i=0;i<p.length;i++){const[x1,y1]=p[i],[x2,y2]=p[(i+1)%p.length];a+=x1*y2-x2*y1}return Math.abs(a)/2}
 /* A true corner mark is a solid black square with white paper around it: every point inside it is dark,
    and a ring 6.5 mm from its centre is mostly paper. Background objects and shaded bubbles fail this. */
-function cornerOK(im,H,X,Y){
-  let worst=0;for(let u=-2.7;u<=2.71;u+=1.35)for(let v=-2.7;v<=2.71;v+=1.35){const b=samp(im,...proj(H,X+u,Y+v));if(b>worst)worst=b}
-  const ring=[];for(let k=0;k<16;k++){const a=k*Math.PI/8;ring.push(samp(im,...proj(H,X+6.5*Math.cos(a),Y+6.5*Math.sin(a))))}
+function cornerOK(im,H,X,Y,mk=8){
+  const hs=mk*.34,st=hs/2,ringR=mk<7.5?mk*1.15:6.5;
+  let worst=0;for(let u=-hs;u<=hs+.01;u+=st)for(let v=-hs;v<=hs+.01;v+=st){const b=samp(im,...proj(H,X+u,Y+v));if(b>worst)worst=b}
+  const ring=[];for(let k=0;k<16;k++){const a=k*Math.PI/8;ring.push(samp(im,...proj(H,X+ringR*Math.cos(a),Y+ringR*Math.sin(a))))}
   ring.sort((a,b)=>a-b);return 1-worst/Math.max(ring[9],1);
 }
-function findSheet(im){
-  const{w,h}=im,B=blobs(im.g,w,h).filter(b=>b.bw>=5&&b.bh>=5&&Math.max(b.bw,b.bh)/Math.min(b.bw,b.bh)<=2.3&&b.a/(b.bw*b.bh)>=.5&&b.a<w*h*.02).sort((a,b)=>b.a-a.a).slice(0,12);
+/* For the LRN sheets (no orientation bar), the printed bubble outlines confirm the sheet and its direction:
+   around each expected bubble, the outline ring is darker than the paper just outside it. */
+function layoutFit(im,H,g){const pts=g._probe||(g._probe=[...g.lrn[0],...g.lrn[9],...g.items.filter((_,i)=>i%3===0).flat()]);let hit=0;
+  for(const b of pts){let o=255,f=0;for(const rr of[.85,1,1.15]){let a=0;for(const[u,v]of OUT)a+=samp(im,...proj(H,b.x+u*g.r*rr,b.y+v*g.r*rr));if(a/16<o)o=a/16}
+    for(const[u,v]of OUT)f+=samp(im,...proj(H,b.x+u*g.r*1.6,b.y+v*g.r*1.6));f/=16;if(f-o>Math.max(6,f*.04))hit++}
+  return hit/pts.length}
+function findSheet(im,g){
+  g=g||geoOf();const SCx=SCg(g),hm=g.mk/2;
+  const{w,h}=im,B=blobs(im.g,w,h).filter(b=>b.bw>=5&&b.bh>=5&&Math.max(b.bw,b.bh)/Math.min(b.bw,b.bh)<=2.3&&b.a/(b.bw*b.bh)>=.5&&b.a<w*h*.02).sort((a,b)=>b.a-a.a).slice(0,g.own?12:14);
   let best=null;const n=B.length;
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)for(let l=k+1;l<n;l++){
     const q=[B[i],B[j],B[k],B[l]],as=q.map(b=>b.a);if(Math.max(...as)/Math.min(...as)>3.2)continue;
@@ -773,14 +884,15 @@ function findSheet(im){
     let conv=true;for(let t=0;t<4;t++){const a=q[t],b=q[(t+1)%4],c=q[(t+2)%4];if((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x)<=0)conv=false}
     if(!conv)continue;
     for(let r=0;r<8;r++){
-      const ix=t=>r<4?(t+r)%4:(r-t+8)%4,D=[0,1,2,3].map(t=>[q[ix(t)].x,q[ix(t)].y]),H=homog(SC,D);if(!H)continue;
-      let ok=true;for(let t=0;t<4;t++){const[X,Y]=SC[t],e=polyA([[-4,-4],[4,-4],[4,4],[-4,4]].map(([u,v])=>proj(H,X+u,Y+v))),ra=q[ix(t)].a/e;if(ra<.4||ra>2){ok=false;break}}
+      const ix=t=>r<4?(t+r)%4:(r-t+8)%4,D=[0,1,2,3].map(t=>[q[ix(t)].x,q[ix(t)].y]),H=homog(SCx,D);if(!H)continue;
+      let ok=true;for(let t=0;t<4;t++){const[X,Y]=SCx[t],e=polyA([[-hm,-hm],[hm,-hm],[hm,hm],[-hm,hm]].map(([u,v])=>proj(H,X+u,Y+v))),ra=q[ix(t)].a/e;if(ra<.4||ra>2){ok=false;break}}
       if(!ok)continue;
-      const bar=[14,18,22,26,30].reduce((s,x)=>s+samp(im,...proj(H,x,0)),0)/5,
-        pap=[[22,4.8],[60,0],[100,0],[140,0]].reduce((s,[x,y])=>s+samp(im,...proj(H,x,y)),0)/4,sc=1-bar/Math.max(pap,1);
-      if(sc<=.35)continue;
-      let cs=0,okc=true;for(const[X,Y]of SC){const v=cornerOK(im,H,X,Y);if(v<.3){okc=false;break}cs+=v}
+      let sc;
+      if(g.own){const bar=[14,18,22,26,30].reduce((s,x)=>s+samp(im,...proj(H,x,0)),0)/5,
+        pap=[[22,4.8],[60,0],[100,0],[140,0]].reduce((s,[x,y])=>s+samp(im,...proj(H,x,y)),0)/4;sc=1-bar/Math.max(pap,1);if(sc<=.35)continue}
+      let cs=0,okc=true;for(const[X,Y]of SCx){const v=cornerOK(im,H,X,Y,g.mk);if(v<.3){okc=false;break}cs+=v}
       if(!okc)continue;
+      if(!g.own){const L=layoutFit(im,H,g);if(L<.45)continue;sc=L*3}
       const score=cs+sc+polyA(D)/(w*h)*.5;if(!best||score>best.score)best={H,sc,score};
     }
   }
@@ -828,16 +940,17 @@ function decide(ds,thr){
   if(d2>=thr)return d2<d1*.72?{a:i1,f:'check'}:{a:-1,f:'double'};
   return{a:i1,f:''};
 }
-function rectify(im,H){
-  const k=3,cw=196*k,chh=266*k,c=document.createElement('canvas');c.width=cw;c.height=chh;
+function rectify(im,H,g){
+  g=g||OWN;const k=3,pd=g.pad,cw=Math.round((g.W+2*pd)*k),chh=Math.round((g.H+2*pd)*k),c=document.createElement('canvas');c.width=cw;c.height=chh;
   const x=c.getContext('2d'),od=x.createImageData(cw,chh),o=od.data,{rgba,w,h}=im;
-  for(let py=0;py<chh;py++){const Y=py/k-8;for(let px=0;px<cw;px++){const X=px/k-8,d=H[6]*X+H[7]*Y+1,sx=((H[0]*X+H[1]*Y+H[2])/d)|0,sy=((H[3]*X+H[4]*Y+H[5])/d)|0,q=(py*cw+px)*4;
+  for(let py=0;py<chh;py++){const Y=py/k-pd;for(let px=0;px<cw;px++){const X=px/k-pd,d=H[6]*X+H[7]*Y+1,sx=((H[0]*X+H[1]*Y+H[2])/d)|0,sy=((H[3]*X+H[4]*Y+H[5])/d)|0,q=(py*cw+px)*4;
     if(sx>=0&&sy>=0&&sx<w&&sy<h){const s=(sy*w+sx)*4;o[q]=rgba[s];o[q+1]=rgba[s+1];o[q+2]=rgba[s+2]}else{o[q]=o[q+1]=o[q+2]=255}o[q+3]=255}}
   x.putImageData(od,0,0);return c.toDataURL('image/jpeg',.72);
 }
 async function readSheet(blob,n,ch,withImg=true){return readImage(raster(await loadImg(blob)),n,ch,withImg)}
 function readImage(im,n,ch,withImg=true){
-  const S=findSheet(im);
+  const g=geoOf();if(!g.own)return readTpl(im,n,g,withImg);
+  const S=findSheet(im,g);
   if(!S)return{err:'Could not find all four black corner squares. Retake the photo with the whole sheet in view.'};
   const it=grid(n,ch),offI=alignRows(im,S.H,it.map(t=>t.b),G.r),offC=alignRows(im,S.H,CLS,G.cr,true);
   const D=it.map((t,i)=>t.b.map(b=>dark(im,S.H,b.x+offI[i][0],b.y+offI[i][1],G.r,G.ring))),C=CLS.map((row,i)=>row.map(b=>dark(im,S.H,b.x+offC[i][0],b.y+offC[i][1],G.cr,G.cring)));
@@ -845,18 +958,32 @@ function readImage(im,n,ch,withImg=true){
   const resp=D.map(ds=>decide(ds,thr)),t=decide(C[0],thr),o=decide(C[1],thr);
   let cls=null;if(o.a>=0&&o.a!=null)cls=(t.a>=0&&t.a!=null?t.a*10:0)+o.a;
   const mostlyBlank=resp.filter(r=>r.a==null).length>n*.6;
-  return{resp,cls,clsFlag:(o.a==null||o.a<0||t.f=='double'||o.f)?1:0,thr,mostlyBlank,img:withImg?rectify(im,S.H):null};
+  return{resp,cls,clsFlag:(o.a==null||o.a<0||t.f=='double'||o.f)?1:0,thr,mostlyBlank,img:withImg?rectify(im,S.H,g):null,sheet:'own'};
+}
+function readTpl(im,n,g,withImg){
+  const S=findSheet(im,g);
+  if(!S)return{err:'Could not find the sheet. Retake the photo with the whole sheet and all four corner squares in view.'};
+  const rows=g.items.slice(0,n),offI=alignRows(im,S.H,rows,g.r),offL=alignRows(im,S.H,g.lrn,g.r);
+  const D=rows.map((row,i)=>row.map(b=>dark(im,S.H,b.x+offI[i][0],b.y+offI[i][1],g.r,g.ring))),DL=g.lrn.map((row,i)=>row.map(b=>dark(im,S.H,b.x+offL[i][0],b.y+offL[i][1],g.r,g.ring)));
+  const thr=Math.min(.5,Math.max(.2,otsu(D.flat().concat(DL.flat()))));
+  const resp=D.map(ds=>decide(ds,thr)),ld=[];
+  for(let c=0;c<12;c++){const d=decide(DL.map(r=>r[c]),thr);ld.push(d.a>=0&&d.a!=null&&!(d.f==='double')?d.a:null)}
+  const lrn=ld.map(d=>d==null?'?':d).join(''),lrnFlag=ld.some(d=>d==null)?1:0,mostlyBlank=resp.filter(r=>r.a==null).length>n*.6;
+  return{resp,cls:null,lrn,lrnD:ld,lrnFlag,clsFlag:0,thr,mostlyBlank,img:withImg?rectify(im,S.H,g):null,sheet:cfg.sheet};
 }
 
 /* ---------- sample photo ---------- */
 async function samplePhoto(){
-  const k=5,pw=216,ph=280,pc=document.createElement('canvas');pc.width=pw*k;pc.height=ph*k;const x=pc.getContext('2d');
-  x.fillStyle='#fbfbf7';x.fillRect(0,0,pc.width,pc.height);const ox=(pw-G.W)/2,oy=(ph-G.H)/2;drawP(x,layout(cfg),k,ox,oy);
+  const g=geoOf(),B=pageBox(g),k=5,pw=Math.max(216,B.w+10),ph=Math.max(280,B.h+10),pc=document.createElement('canvas');pc.width=pw*k;pc.height=ph*k;const x=pc.getContext('2d');
+  x.fillStyle='#fbfbf7';x.fillRect(0,0,pc.width,pc.height);const ox=(pw-B.w)/2-B.x0,oy=(ph-B.h)/2-B.y0;drawP(x,layout(cfg),k,ox,oy);
   const fill=(b,r)=>{x.fillStyle=`rgba(${38+Math.random()*20|0},${40+Math.random()*20|0},${48+Math.random()*20|0},${.82+Math.random()*.15})`;x.beginPath();
     x.ellipse((ox+b.x+(Math.random()-.5)*.5)*k,(oy+b.y+(Math.random()-.5)*.5)*k,r*(.9+Math.random()*.15)*k,r*(.85+Math.random()*.15)*k,Math.random(),0,7);x.fill()};
-  grid(cfg.n,cfg.ch).forEach((it,i)=>{const key=cfg.key[i];if(Math.random()<.04)return;const a=key!=null&&Math.random()<.72?key:Math.floor(Math.random()*cfg.ch);fill(it.b[a],G.r)});
-  const no=1+Math.floor(Math.random()*40);fill(CLS[0][Math.floor(no/10)],G.cr);fill(CLS[1][no%10],G.cr);
-  x.fillStyle='#222';x.font=`${4*k}px "Segoe Print","Comic Sans MS",cursive`;x.textAlign='left';x.textBaseline='alphabetic';x.fillText('Sample student',(ox+20)*k,(oy+25.6)*k);
+  const rows=g.own?grid(cfg.n,cfg.ch).map(t=>t.b):g.items.slice(0,cfg.n),ch=g.own?cfg.ch:4;
+  rows.forEach((bs,i)=>{const key=cfg.key[i];if(Math.random()<.04)return;const a=key!=null&&key<ch&&Math.random()<.72?key:Math.floor(Math.random()*ch);fill(bs[a],g.r)});
+  if(g.own){const no=1+Math.floor(Math.random()*40);fill(CLS[0][Math.floor(no/10)],G.cr);fill(CLS[1][no%10],G.cr)}
+  else{const L=lrnList(),lr=L.length?L[Math.floor(Math.random()*L.length)].lrn:'1'+String(Math.floor(Math.random()*1e11)).padStart(11,'0');[...lr].forEach((d,c)=>fill(g.lrn[+d][c],g.r))}
+  x.fillStyle='#222';x.font=`${4*k}px "Segoe Print","Comic Sans MS",cursive`;x.textAlign='left';x.textBaseline='alphabetic';
+  if(g.own)x.fillText('Sample student',(ox+20)*k,(oy+25.6)*k);else{const f=g.t.fields[0];x.fillText('Sample student',(ox+f[1]+3)*k,(oy+f[2]+6)*k)}
   const W=1200,Hh=1600,c=document.createElement('canvas');c.width=W;c.height=Hh;const y=c.getContext('2d');
   const bg=y.createLinearGradient(0,0,W,Hh);bg.addColorStop(0,'#7a6650');bg.addColorStop(1,'#4d3f31');y.fillStyle=bg;y.fillRect(0,0,W,Hh);
   y.save();y.translate(W/2+(Math.random()-.5)*40,Hh/2+(Math.random()-.5)*40);y.rotate((Math.random()-.5)*.12);const s=Math.min(W*.88/pc.width,Hh*.88/pc.height);y.scale(s,s);
@@ -867,7 +994,7 @@ async function samplePhoto(){
 
 /* ---------- state helpers ---------- */
 function fixKey(){cfg.key=Array.from({length:cfg.n},(_,i)=>{const k=cfg.key?.[i];return k!=null&&k>=0&&k<cfg.ch?k:null})}
-function roster(){return(cfg.roster||'').split('\n').map(s=>s.trim())}
+function roster(){return isLRN()?lrnList().map(x=>x.name):(cfg.roster||'').split('\n').map(s=>s.trim())}
 function nameOf(s){return s.name!=null?s.name:(s.cls!=null&&roster()[s.cls-1])||''}
 function scoreOf(s){let sc=0,t=0;cfg.key.forEach((k,i)=>{if(k==null)return;t++;if(s.resp[i]?.a===k)sc++});return[sc,t]}
 const okSheets=()=>sheets.filter(s=>!s.err);
@@ -881,23 +1008,28 @@ function renderKey(){
   const m=$('#keymsg');if(!m.dataset.hold){m.className='msg'+(set<cfg.n?' bad':'');m.textContent=set<cfg.n?`${set} of ${cfg.n} items have an answer. Items without one are not scored.`:`All ${cfg.n} items have an answer.`}
   $('#samplenote').hidden=!cfg.sample;$('#keycount').textContent=`${set} of ${cfg.n} set`;
 }
-function lock(){const l=okSheets().length>0;$('#n').disabled=l;$('#ch').disabled=l;$('#locknote').hidden=!l}
+function lock(){const l=okSheets().length>0,g=geoOf();$('#n').disabled=l;$('#ch').disabled=l||!g.own;$('#sheet').disabled=l;$('#locknote').hidden=!l}
 const PNAME={letter:'Short bond',a4:'A4',long:'Long bond'};
-function syncForm(){$('#papername').textContent=PNAME[cfg.paper]||'';$('#title').value=cfg.title;$('#sub').value=cfg.sub;$('#n').value=cfg.n;$('#ch').value=cfg.ch;$('#paper').value=cfg.paper;$('#copies').value=cfg.copies;$('#roster').value=cfg.roster||''}
+function sheetUI(){const g=geoOf();$('#n').max=g.max;$('#ch').disabled=!g.own||okSheets().length>0;if(!g.own){$('#ch').value='4'}
+  $('#sheetnote').textContent=g.own?'Your own IKAW CHECK BI sheet with a class number.':`Learners shade their 12-digit LRN. Choices A to D, up to ${g.max} items. Papers your school already printed in this layout can be checked too.`;
+  $('#rosterl').textContent=g.own?'One name per line, in class-number order':'One learner per line: LRN and name';$('#roster').placeholder=g.own?'Abella, Mark\nBacus, Janine\nCabahug, Ella':'123456789012, Abella, Mark\n123456789013, Bacus, Janine';
+  $('#rosternote').textContent=g.own?'Students shade their class number on the sheet, so each paper is matched to a name automatically.':'Each paper is matched to a learner by the shaded LRN. Names in the results follow this list.';
+  const nh=$('#nohead');if(nh)nh.textContent=g.own?'No.':'LRN'}
+function syncForm(){$('#papername').textContent=PNAME[cfg.paper]||'';$('#sheet').value=cfg.sheet||'own';$('#perpage').value=String(cfg.perpage||1);sheetUI();$('#title').value=cfg.title;$('#sub').value=cfg.sub;$('#n').value=cfg.n;$('#ch').value=cfg.ch;$('#paper').value=cfg.paper;$('#copies').value=cfg.copies;$('#roster').value=cfg.roster||''}
 function keyChanged(){cfg.sample=false;save();renderKey();renderAll()}
 function flash(el,t,cls){el.dataset.hold=1;el.className='msg '+(cls||'');el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>{delete el.dataset.hold;renderKey()},5000)}
 
 /* ---------- check view ---------- */
 const FL={blank:'blank',faint:'faint',double:'double',check:'erasure?'};
 function renderResults(){
-  const ok=okSheets(),sorted=[...sheets].sort((a,b)=>(a.err?1:0)-(b.err?1:0)||(a.cls??999)-(b.cls??999)),cnt={};
+  syncLrn();const ok=okSheets(),sorted=[...sheets].sort((a,b)=>(a.err?1:0)-(b.err?1:0)||(a.cls??999)-(b.cls??999)),cnt={};
   ok.forEach(s=>{if(s.cls!=null)cnt[s.cls]=(cnt[s.cls]||0)+1});
   $('#res tbody').innerHTML=sorted.map(s=>{
     if(s.err)return`<tr><td class="num">—</td><td>${esc(s.file)}</td><td class="num"></td><td class="num"></td><td><span class="flag bad">${esc(s.err)}</span></td><td><button class="btn mini" data-del="${s.id}">Remove</button></td></tr>`;
     const[sc,t]=scoreOf(s),fl={};s.resp.forEach((r,i)=>{if(r.f)(fl[r.f]=fl[r.f]||[]).push(i+1)});
     const tags=Object.entries(fl).map(([f,l])=>`<span class="flag${f=='double'?' bad':''}">${FL[f]}: ${l.slice(0,6).join(', ')}${l.length>6?'…':''}</span>`).join('')+
-      (s.mostlyBlank?'<span class="flag bad">mostly blank: check the photo</span>':'')+(s.cls==null?'<span class="flag bad">no class no.</span>':cnt[s.cls]>1?'<span class="flag bad">same class no. twice</span>':s.clsFlag?'<span class="flag">check class no.</span>':'');
-    return`<tr><td class="num">${s.cls??'—'}</td><td><input data-name="${s.id}" value="${esc(nameOf(s))}" placeholder="${esc(s.file)}" aria-label="Name"></td><td class="num"><span class="pill ${t&&sc/t>=.75?'hi':t&&sc/t>=.5?'mid':'lo'}">${sc} / ${t}</span></td><td class="num">${t?Math.round(sc/t*100):0}%</td><td>${tags||'<span class="note" style="margin:0">—</span>'}</td><td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn mini" data-rv="${s.id}">Review</button><button class="btn mini" data-del="${s.id}" aria-label="Remove">✕</button></div></td></tr>`}).join('');
+      (s.mostlyBlank?'<span class="flag bad">mostly blank: check the photo</span>':'')+(s.lrn!=null?(s.lrnFlag?'<span class="flag bad">check LRN</span>':s.cls==null?(lrnList().length?'<span class="flag bad">LRN not in class list</span>':''):cnt[s.cls]>1?'<span class="flag bad">same LRN twice</span>':''):(s.cls==null?'<span class="flag bad">no class no.</span>':cnt[s.cls]>1?'<span class="flag bad">same class no. twice</span>':s.clsFlag?'<span class="flag">check class no.</span>':''));
+    return`<tr><td class="num">${s.lrn!=null?`<span class="lrn">${esc(s.lrn)}</span>`:(s.cls??'—')}</td><td><input data-name="${s.id}" value="${esc(nameOf(s))}" placeholder="${esc(s.file)}" aria-label="Name"></td><td class="num"><span class="pill ${t&&sc/t>=.75?'hi':t&&sc/t>=.5?'mid':'lo'}">${sc} / ${t}</span></td><td class="num">${t?Math.round(sc/t*100):0}%</td><td>${tags||'<span class="note" style="margin:0">—</span>'}</td><td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn mini" data-rv="${s.id}">Review</button><button class="btn mini" data-del="${s.id}" aria-label="Remove">✕</button></div></td></tr>`}).join('');
   $('#resnote').hidden=sheets.length>0;
   $('#stats').innerHTML=ok.length?statTiles(ok):'';
   lock();
@@ -924,24 +1056,28 @@ async function addFiles(list){
 /* ---------- review ---------- */
 function openRv(id){rv=sheets.findIndex(s=>s.id==id);if(rv<0)return;$('#ov').hidden=false;drawRv();$('#close').focus()}
 function stepRv(d){const ok=[...sheets].filter(s=>!s.err).sort((a,b)=>(a.cls??999)-(b.cls??999));if(!ok.length)return;let i=ok.indexOf(sheets[rv]);i=(i+d+ok.length)%ok.length;rv=sheets.indexOf(ok[i]);drawRv()}
+function rvGeo(s){return s.sheet&&s.sheet!=='own'?geoOf({sheet:s.sheet}):OWN}
+function rvItems(s,g){return g.own?grid(cfg.n,cfg.ch).map(t=>t.b):g.items.slice(0,cfg.n)}
 function drawRv(){
-  const s=sheets[rv],cv=$('#rvc'),dpr=window.devicePixelRatio||1,W=cv.clientWidth||700,k=W/196;cv.width=W*dpr;cv.height=266*k*dpr;cv.style.height=266*k+'px';
-  const[sc,t]=scoreOf(s);$('#ovt').textContent=`${s.cls!=null?'No. '+s.cls+' · ':''}${nameOf(s)||s.file} — ${sc}/${t}`;
+  const s=sheets[rv],g=rvGeo(s),pd=g.pad,VW=g.W+2*pd,VH=g.H+2*pd,cv=$('#rvc'),dpr=window.devicePixelRatio||1,W=cv.clientWidth||700,k=W/VW;cv.width=W*dpr;cv.height=VH*k*dpr;cv.style.height=VH*k+'px';
+  syncLrn();const[sc,t]=scoreOf(s);$('#ovt').textContent=`${s.lrn!=null?'LRN '+s.lrn+' · ':s.cls!=null?'No. '+s.cls+' · ':''}${nameOf(s)||s.file} — ${sc}/${t}`;
   const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
-  const go=()=>{x.drawImage(s._im,0,0,W,266*k);const X=v=>(v+8)*k,ring=(b,col,r,dash)=>{x.setLineDash(dash?[4,3]:[]);x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();x.arc(X(b.x),X(b.y),(r+.9)*k,0,7);x.stroke()};
-    grid(cfg.n,cfg.ch).forEach((it,i)=>{const r=s.resp[i],key=cfg.key[i];
-      if(r.a>=0&&r.a!=null)ring(it.b[r.a],key==null?'#2f6fd6':r.a===key?'#11a05f':'#e0283a',G.r);
-      if(key!=null&&r.a!==key)ring(it.b[key],'#11a05f',G.r,1);
-      if(r.f){x.setLineDash([]);x.strokeStyle='#f08a00';x.lineWidth=2;const b0=it.b[0],b1=it.b[it.b.length-1];x.strokeRect(X(b0.x-8.5),X(b0.y-3.3),(b1.x-b0.x+11.5)*k,6.6*k)}});
-    if(s.cls!=null){if(s.cls>=10)ring(CLS[0][Math.floor(s.cls/10)],'#2f6fd6',G.cr);ring(CLS[1][s.cls%10],'#2f6fd6',G.cr)}
+  const go=()=>{x.drawImage(s._im,0,0,W,VH*k);const X=v=>(v+pd)*k,ring=(b,col,r,dash)=>{x.setLineDash(dash?[4,3]:[]);x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();x.arc(X(b.x),X(b.y),(r+.9)*k,0,7);x.stroke()};
+    rvItems(s,g).forEach((bs,i)=>{const r=s.resp[i],key=cfg.key[i];if(!r)return;
+      if(r.a>=0&&r.a!=null)ring(bs[r.a],key==null?'#2f6fd6':r.a===key?'#11a05f':'#e0283a',g.r);
+      if(key!=null&&r.a!==key&&bs[key])ring(bs[key],'#11a05f',g.r,1);
+      if(r.f){x.setLineDash([]);x.strokeStyle='#f08a00';x.lineWidth=2;const b0=bs[0],b1=bs[bs.length-1];x.strokeRect(X(b0.x-g.r-1.2),X(b0.y-g.r-1),(b1.x-b0.x+2*g.r+2.4)*k,(2*g.r+2)*k)}});
+    if(g.own){if(s.cls!=null){if(s.cls>=10)ring(CLS[0][Math.floor(s.cls/10)],'#2f6fd6',G.cr);ring(CLS[1][s.cls%10],'#2f6fd6',G.cr)}}
+    else (s.lrnD||[]).forEach((d,c)=>{if(d!=null)ring(g.lrn[d][c],'#2f6fd6',g.r);else{x.setLineDash([]);x.strokeStyle='#f08a00';x.lineWidth=2;const a=g.lrn[0][c],b=g.lrn[9][c];x.strokeRect(X(a.x-g.r-.8),X(a.y-g.r-.8),(2*g.r+1.6)*k,(b.y-a.y+2*g.r+1.6)*k)}});
     x.setLineDash([])};
   if(s._im&&s._im.complete)go();else{s._im=new Image();s._im.onload=go;s._im.src=s.img}
 }
 function clickRv(e){
-  const s=sheets[rv],cv=$('#rvc'),r=cv.getBoundingClientRect(),k=r.width/196,mx=(e.clientX-r.left)/k-8,my=(e.clientY-r.top)/k-8,near=(b,rad)=>Math.hypot(b.x-mx,b.y-my)<=rad*1.35;
-  const it=grid(cfg.n,cfg.ch);
-  for(let i=0;i<it.length;i++)for(let j=0;j<it[i].b.length;j++)if(near(it[i].b[j],G.r)){const q=s.resp[i];q.a=q.a===j?null:j;q.f=q.a==null?'blank':'';drawRv();renderAll();return}
-  for(let row=0;row<2;row++)for(let d=0;d<10;d++)if(near(CLS[row][d],G.cr)){const c=s.cls??0;s.cls=row?Math.floor(c/10)*10+d:d*10+c%10;s.clsFlag=0;s.name=null;drawRv();renderAll();return}
+  const s=sheets[rv],g=rvGeo(s),pd=g.pad,cv=$('#rvc'),r=cv.getBoundingClientRect(),k=r.width/(g.W+2*pd),mx=(e.clientX-r.left)/k-pd,my=(e.clientY-r.top)/k-pd,near=(b,rad)=>Math.hypot(b.x-mx,b.y-my)<=rad*1.35;
+  const it=rvItems(s,g);
+  for(let i=0;i<it.length;i++)for(let j=0;j<it[i].length;j++)if(near(it[i][j],g.r)){const q=s.resp[i];q.a=q.a===j?null:j;q.f=q.a==null?'blank':'';drawRv();renderAll();return}
+  if(g.own){for(let row=0;row<2;row++)for(let d=0;d<10;d++)if(near(CLS[row][d],G.cr)){const c=s.cls??0;s.cls=row?Math.floor(c/10)*10+d:d*10+c%10;s.clsFlag=0;s.name=null;drawRv();renderAll();return}}
+  else for(let d=0;d<10;d++)for(let c=0;c<12;c++)if(near(g.lrn[d][c],g.r)){s.lrnD=s.lrnD||Array(12).fill(null);s.lrnD[c]=d;s.lrn=s.lrnD.map(v=>v==null?'?':v).join('');s.lrnFlag=s.lrnD.some(v=>v==null)?1:0;s.name=null;drawRv();renderAll();return}
 }
 
 /* ---------- analysis (DepEd-style) ---------- */
@@ -1065,8 +1201,8 @@ function renderAll(){renderResults();renderAnalysis()}
 /* ---------- export ---------- */
 const csvq=v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 function resultsCSV(){const ok=[...okSheets()].sort((a,b)=>(a.cls??999)-(b.cls??999));
-  return[['Class no.','Name','Score','Total','Percent',...cfg.key.map((_,i)=>'Q'+(i+1))],['','Answer key','','','',...cfg.key.map(k=>k==null?'':LET[k])],
-    ...ok.map(s=>{const[sc,t]=scoreOf(s);return[s.cls??'',nameOf(s)||s.file,sc,t,t?(sc/t*100).toFixed(1):'',...s.resp.map(r=>r.a==null?'':r.a<0?'*':LET[r.a])]})].map(r=>r.map(csvq).join(',')).join('\n')}
+  const L=isLRN();return[[L?'LRN':'Class no.','Name','Score','Total','Percent',...cfg.key.map((_,i)=>'Q'+(i+1))],['','Answer key','','','',...cfg.key.map(k=>k==null?'':LET[k])],
+    ...ok.map(s=>{const[sc,t]=scoreOf(s);return[L?(s.lrn?'=+s.lrn+':''):s.cls??'',nameOf(s)||s.file,sc,t,t?(sc/t*100).toFixed(1):'',...s.resp.map(r=>r.a==null?'':r.a<0?'*':LET[r.a])]})].map(r=>r.map(csvq).join(',')).join('\n')}
 function itemsCSV(){const st=itemStats()||[],ok=okSheets();if(!st.length)return'';const S=summary(ok),m=mastery(S.mps),R=kr20(ok);
   return[['Item','Key','Upper correct','Lower correct','Group size','Facility index p','Difficulty','Discrimination index D','Discrimination','Percent correct','Mastery level','Decision',...LET.slice(0,cfg.ch),'Blank or double','Distractor notes'],
   ...st.map(s=>{const mm=mastery(s.pc==null?null:s.pc*100);return[s.i+1,s.key==null?'':LET[s.key],s.D==null?'':s.RU,s.D==null?'':s.RL,s.D==null?'':s.g,s.p==null?'':s.p.toFixed(2),s.p==null?'':diffL(s.p),s.D==null?'':s.D.toFixed(2),s.D==null?'':discL(s.D),s.pc==null?'':(s.pc*100).toFixed(1),mm?mm[1]:'',s.dec||'',...s.cnt,s.blank+s.dbl,s.dis.join('; ')]}),
@@ -1217,7 +1353,7 @@ function viewSubject(subj,term,recs){recs=[...recs].sort((a,b)=>low(a.sec).local
     r.rows.map((x,i)=>`<tr><td class="num">${x.cls??i+1}</td><td class="nm">${esc(x.name)}</td><td class="num">${x.rs}</td><td class="num">${fmt2(r.items?x.rs/r.items*100:0)}</td></tr>`).join('')+
     `</tbody></table></div></details>`).join('');
   return h}
-function learnersOf(recs){const map=new Map();recs.forEach(r=>r.rows.forEach(x=>{const k=x.cls!=null?'c'+x.cls:'n'+low(x.name);if(!map.has(k))map.set(k,{cls:x.cls,name:x.name,rs:{}});const L=map.get(k);if(!L.name&&x.name)L.name=x.name;L.rs[r.id]=x.rs}));
+function learnersOf(recs){const map=new Map();recs.forEach(r=>r.rows.forEach(x=>{const k=x.lrn&&!x.lrn.includes('?')?'l'+x.lrn:x.cls!=null?'c'+x.cls:'n'+low(x.name);if(!map.has(k))map.set(k,{cls:x.cls,name:x.name,rs:{}});const L=map.get(k);if(!L.name&&x.name)L.name=x.name;L.rs[r.id]=x.rs}));
   return[...map.values()].sort((a,b)=>(a.cls??999)-(b.cls??999)||low(a.name).localeCompare(low(b.name)))}
 function viewSection(sec,term,recs){recs=[...recs].sort((a,b)=>low(a.subj).localeCompare(low(b.subj)));const c=cuts(),bl=bandLabels(c),Ls=learnersOf(recs),en=+REC.enrol[low(sec)]||Ls.length;
   const T=recs.map(r=>({r,t:rstat(r)}));
@@ -1291,7 +1427,7 @@ $('#rc_save').addEventListener('click',()=>{const ok=okSheets(),msg=$('#rc_msg')
   const subj=norm($('#rc_subj').value),sec=norm($('#rc_sec').value),term=norm($('#rc_term').value),sy=norm($('#rc_sy').value);
   if(!subj||!sec){msg.className='msg bad';msg.textContent='Type the subject and the grade and section.';return}
   const items=scoreOf(ok[0])[1];if(!items){msg.className='msg bad';msg.textContent='Set the answer key first.';return}
-  const rows=[...ok].sort((a,b)=>(a.cls??999)-(b.cls??999)).map(s=>({cls:s.cls??null,name:norm(nameOf(s))||(s.cls!=null?'Class no. '+s.cls:s.file),rs:scoreOf(s)[0]}));
+  syncLrn();const rows=[...ok].sort((a,b)=>(a.cls??999)-(b.cls??999)).map(s=>({cls:s.cls??null,lrn:s.lrn??null,name:norm(nameOf(s))||(s.lrn?'LRN '+s.lrn:s.cls!=null?'Class no. '+s.cls:s.file),rs:scoreOf(s)[0]}));
   const same=REC.list.find(r=>low(r.subj)===low(subj)&&low(r.sec)===low(sec)&&low(r.term)===low(term));
   if(same&&!confirm(`Results for ${subj}, ${sec}${term?', '+term:''} are already saved. Replace them?`))return;
   const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),subj,sec,term,sy,title:cfg.title||'',items,rows};
@@ -1316,7 +1452,7 @@ $('#rc_exp').addEventListener('click',async e=>{if(!REC.list.length){toast('No s
   const who=norm(cfg.rep.t)||'teacher';await save2(('IKAW CHECK BI saved results '+who).replace(/[^\p{L}\p{N} ._-]+/gu,' ').trim()+'.json',JSON.stringify({app:'IKAW CHECK BI',v:1,list:REC.list,enrol:REC.enrol}),e.currentTarget)});
 $('#rc_imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.list))throw 0;let add=0,rep=0;
-    d.list.forEach(r=>{if(!r||!r.subj||!r.sec||!Array.isArray(r.rows))return;const rr={id:String(r.id||Date.now().toString(36)+Math.random().toString(36).slice(2,7)),at:r.at||new Date().toISOString(),subj:norm(r.subj),sec:norm(r.sec),term:norm(r.term),sy:norm(r.sy),title:norm(r.title),items:+r.items||0,rows:r.rows.map(x=>({cls:x.cls??null,name:norm(x.name),rs:+x.rs||0}))};
+    d.list.forEach(r=>{if(!r||!r.subj||!r.sec||!Array.isArray(r.rows))return;const rr={id:String(r.id||Date.now().toString(36)+Math.random().toString(36).slice(2,7)),at:r.at||new Date().toISOString(),subj:norm(r.subj),sec:norm(r.sec),term:norm(r.term),sy:norm(r.sy),title:norm(r.title),items:+r.items||0,rows:r.rows.map(x=>({cls:x.cls??null,lrn:x.lrn??null,name:norm(x.name),rs:+x.rs||0}))};
       const same=REC.list.find(x=>low(x.subj)===low(rr.subj)&&low(x.sec)===low(rr.sec)&&low(x.term)===low(rr.term));if(same){REC.list[REC.list.indexOf(same)]=rr;rep++}else{REC.list.push(rr);add++}});
     if(d.enrol)for(const k in d.enrol)if(!REC.enrol[k])REC.enrol[k]=d.enrol[k];
     rsave();renderRecords();toast(`Imported ${add} new result${add==1?'':'s'}${rep?`, replaced ${rep}`:''}.`)}
@@ -1332,11 +1468,13 @@ syncForm();fixKey();renderPreview();renderKey();renderAll();route();
 addEventListener('hashchange',route);
 $('#title').addEventListener('input',e=>{cfg.title=e.target.value;save();renderPreview()});
 $('#sub').addEventListener('input',e=>{cfg.sub=e.target.value;save();renderPreview()});
-$('#n').addEventListener('change',e=>{cfg.n=Math.max(1,Math.min(100,parseInt(e.target.value)||50));e.target.value=cfg.n;fixKey();save();renderPreview();renderKey()});
+$('#n').addEventListener('change',e=>{cfg.n=Math.max(1,Math.min(geoOf().max,parseInt(e.target.value)||50));e.target.value=cfg.n;fixKey();save();renderPreview();renderKey()});
 $('#ch').addEventListener('change',e=>{cfg.ch=+e.target.value;fixKey();save();renderPreview();renderKey()});
 $('#paper').addEventListener('change',e=>{cfg.paper=e.target.value;$('#papername').textContent=PNAME[cfg.paper]||'';save()});
+$('#perpage').addEventListener('change',e=>{cfg.perpage=+e.target.value;save()});
+$('#sheet').addEventListener('change',e=>{cfg.sheet=e.target.value;const g=geoOf();if(!g.own){cfg.ch=4;if(cfg.n>g.max)cfg.n=g.max}fixKey();save();syncForm();$('#n').value=cfg.n;$('#ch').value=cfg.ch;renderPreview();renderKey();renderAll()});
 $('#copies').addEventListener('change',e=>{cfg.copies=Math.max(1,Math.min(80,parseInt(e.target.value)||1));e.target.value=cfg.copies;save()});
-$('#roster').addEventListener('input',e=>{cfg.roster=e.target.value;save();renderResults()});
+$('#roster').addEventListener('input',e=>{cfg.roster=e.target.value;save();renderResults();renderAnalysis()});
 $('#gp').value=String(cfg.gp);$('#pm').value=cfg.pm;
 $('#gp').addEventListener('change',e=>{cfg.gp=+e.target.value;save();renderAnalysis()});
 $('#pm').addEventListener('change',e=>{cfg.pm=e.target.value;save();renderAnalysis()});
@@ -1386,7 +1524,7 @@ function tick(){
   if(!stream)return;if(busyScan||!sv.videoWidth){stT=setTimeout(tick,150);return}
   const vw=sv.videoWidth,vh=sv.videoHeight,im=raster(sv,720),k=vw/im.w,S=findSheet(im);
   if(S){
-    const Q=SC.map(([X,Y])=>proj(S.H,X,Y).map(v=>v*k));lost=0;
+    const Q=SCg(geoOf()).map(([X,Y])=>proj(S.H,X,Y).map(v=>v*k));lost=0;
     const mv=lastQ?Math.max(...Q.map((p,i)=>Math.hypot(p[0]-lastQ[i][0],p[1]-lastQ[i][1]))):1e9;stable=mv<Math.max(vw,vh)*.012?stable+1:0;lastQ=Q;
     const frac=polyA(Q)/(vw*vh);drawQuad(Q,armed);
     if(!armed)setMsg('Saved! Show the next sheet.');
@@ -1406,9 +1544,9 @@ function capture(force){
     busyScan=false;stT=setTimeout(tick,400);
   },30);
 }
-function showRes(s){const[sc,t]=scoreOf(s),fl=s.resp.filter(r=>r.f).length,el=$('#sres');el.hidden=false;
-  const notes=[fl?fl+(fl>1?' items need':' item needs')+' a look':'',s.cls==null?'no class no.':'',s.mostlyBlank?'mostly blank: check it':''].filter(Boolean).join(' · ');
-  el.innerHTML=`<b>${s.cls!=null?'No. '+s.cls+' · ':''}${esc(nameOf(s)||s.file)}</b><span class="pill ${t&&sc/t>=.75?'hi':t&&sc/t>=.5?'mid':'lo'}">${sc} / ${t}</span>${notes?`<small>${notes}</small>`:''}`;
+function showRes(s){syncLrn();const[sc,t]=scoreOf(s),fl=s.resp.filter(r=>r.f).length,el=$('#sres');el.hidden=false;
+  const notes=[fl?fl+(fl>1?' items need':' item needs')+' a look':'',s.lrn!=null?(s.lrnFlag?'check LRN':''):s.cls==null?'no class no.':'',s.mostlyBlank?'mostly blank: check it':''].filter(Boolean).join(' · ');
+  el.innerHTML=`<b>${s.lrn!=null?'LRN '+esc(s.lrn)+' · ':s.cls!=null?'No. '+s.cls+' · ':''}${esc(nameOf(s)||s.file)}</b><span class="pill ${t&&sc/t>=.75?'hi':t&&sc/t>=.5?'mid':'lo'}">${sc} / ${t}</span>${notes?`<small>${notes}</small>`:''}`;
   $('#scount').textContent=scanN+' scanned'}
 $('#scanbtn').addEventListener('click',openScan);
 $('#sclose').addEventListener('click',closeScan);
@@ -1418,7 +1556,7 @@ $('#storch').addEventListener('click',async()=>{const tr=stream&&stream.getVideo
 addEventListener('keydown',e=>{if(e.key==='Escape'&&(stream||stationOn))closeScan()});
 /* ---------- scanning station (ESP32-CAM serving this page) ---------- */
 let stationOn=false,lampOn=false,lastSig=null,simgURL=null;
-const sigOf=r=>(r.cls??'-')+':'+r.resp.map(q=>q.a==null?'_':q.a).join('');
+const sigOf=r=>(r.lrn??r.cls??'-')+':'+r.resp.map(q=>q.a==null?'_':q.a).join('');
 const sigDiff=(a,b)=>{if(!a||!b)return 1;const[ca,ra]=a.split(':'),[cb,rb]=b.split(':');if(ca!==cb)return 1;let d=0;for(let i=0;i<ra.length;i++)if(ra[i]!==rb[i])d++;return d/ra.length};
 async function lamp(on){lampOn=on;$('#slamp').textContent=on?'Lamp on':'Lamp';try{await fetch('led?v='+(on?(cfg.lampLevel||60):0),{cache:'no-store'})}catch(e){}}
 function openStation(){
@@ -1438,7 +1576,7 @@ async function stationTick(){
   if(busyScan){stT=setTimeout(stationTick,200);return}
   const im=raster(img,1600),k=img.naturalWidth/im.w,S=findSheet(im);
   if(S){
-    const Q=SC.map(([X,Y])=>proj(S.H,X,Y).map(v=>v*k)),W=img.naturalWidth,Hh=img.naturalHeight;lost=0;
+    const Q=SCg(geoOf()).map(([X,Y])=>proj(S.H,X,Y).map(v=>v*k)),W=img.naturalWidth,Hh=img.naturalHeight;lost=0;
     const mv=lastQ?Math.max(...Q.map((p,i)=>Math.hypot(p[0]-lastQ[i][0],p[1]-lastQ[i][1]))):1e9;stable=mv<Math.max(W,Hh)*.01?stable+1:0;lastQ=Q;drawQuad(Q,armed);
     if(stable>=1){
       busyScan=true;let r=null;try{r=readImage(im,cfg.n,cfg.ch,true)}catch(e){}busyScan=false;
@@ -1471,6 +1609,13 @@ $('#copy1').addEventListener('click',()=>copy(resultsCSV().replace(/,/g,'\t')));
 $('#copy2').addEventListener('click',()=>copy(itemsCSV().replace(/,/g,'\t')));
 const ab=$('#ab'),openAb=()=>{ab.hidden=false;$('#abclose').focus()},closeAb=()=>{ab.hidden=true};
 document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',openAb));
+{const VER='1.5',K='ikawcheck.seen',seen=(()=>{try{return localStorage.getItem(K)}catch(e){return null}})(),mark=()=>{try{localStorage.setItem(K,VER)}catch(e){}};
+  const wn=$('#wn'),openWn=()=>{ab.hidden=true;wn.hidden=false;$('#upd').hidden=true;mark();wn.scrollTop=0;$('#wnt').focus({preventScroll:true})},closeWn=()=>{wn.hidden=true};
+  if(seen!==VER){if(returning)$('#upd').hidden=false;else mark()}
+  $('#updopen').addEventListener('click',openWn);$('#updx').addEventListener('click',()=>{$('#upd').hidden=true;mark()});
+  document.querySelectorAll('[data-wn]').forEach(b=>b.addEventListener('click',openWn));
+  $('#wnclose').addEventListener('click',closeWn);$('#wngo').addEventListener('click',()=>{closeWn();location.hash='#records'});
+  wn.addEventListener('click',e=>{if(e.target===wn)closeWn()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!wn.hidden)closeWn()});}
 $('#abclose').addEventListener('click',closeAb);ab.addEventListener('click',e=>{if(e.target===ab)closeAb()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ab.hidden)closeAb()});
 $('#copyno').addEventListener('click',()=>copy('09352923547'));
