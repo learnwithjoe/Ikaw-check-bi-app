@@ -49,8 +49,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:760px){
   .top .tabs,.appbar #inst{display:none}
   .appbar .wrap{min-height:60px}.brand svg{width:34px;height:34px}.brand b{font-size:19px}
-  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px #0004}
-  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;background:none;border:0;min-height:52px}
+  .bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;inset:auto 0 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px #0004}
+  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 1px;border-radius:12px;color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:600;background:none;border:0;min-height:52px}
   .bnav svg{width:22px;height:22px}
   .bnav a[aria-current]{color:var(--red);background:var(--redbg)}
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -68,6 +68,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
       <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Exam &amp; sheet</a>
       <a href="#check" data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Check papers</a>
       <a href="#analysis" data-v="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Item analysis</a>
+      <a href="#records" data-v="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Test results</a>
       <a href="#guide" data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>How to use</a>
     </nav>
     <button class="ghost" id="inst" hidden>Install app</button>
@@ -222,6 +223,7 @@ td input:hover,td input:focus{border-color:var(--line);background:var(--card)}
       <p class="note" style="margin:0 0 18px">Pick many at once: JPG or PNG, from the phone camera or a scanner app.</p>
       <div class="row" style="justify-content:center">
         <button class="btn p" id="scanbtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg>Scan with camera</button>
+        <button class="btn p" id="stationbtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M12 3v5"/><rect x="8" y="8" width="8" height="5" rx="1"/><path d="M4 21h16M6 21l2-6h8l2 6"/></svg>Scanning station</button>
         <span class="btn p" id="choosebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V8M7 13l5-5 5 5M5 4h14"/></svg>Choose photos<input type="file" id="files" accept="image/*" multiple></span>
         <span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a photo<input type="file" id="cam" accept="image/*" capture="environment"></span>
         <button class="btn" id="demo">Try a sample paper</button>
@@ -246,13 +248,14 @@ td input:hover,td input:focus{border-color:var(--line);background:var(--card)}
   <div class="row" style="justify-content:space-between;margin:26px 0 12px">
     <h2 style="font-size:22px">Results</h2>
     <div class="row">
+      <button class="btn mini p" id="tosave">Save to Test results</button>
       <button class="btn mini" id="csv1">Download CSV</button>
       <button class="btn mini" id="copy1">Copy for Excel</button>
       <button class="btn mini" id="clear">Clear all</button>
     </div>
   </div>
   <div class="tbl scroll"><table class="stack" id="res"><thead><tr><th class="num">No.</th><th>Student</th><th class="num">Score</th><th class="num">%</th><th>Needs a look</th><th></th></tr></thead><tbody></tbody></table>
-    <div class="empty" id="resnote"><b>No papers checked yet</b>Results stay here until you close or reload the page. Download the CSV before leaving.</div></div>
+    <div class="empty" id="resnote"><b>No papers checked yet</b>Checked papers stay here until you close or reload the page. Tap <b>Save to Test results</b> to keep the scores.</div></div>
 </section>
 
 <style>
@@ -287,14 +290,22 @@ td.k{font-weight:700;color:var(--ok)}
 .legend2 th,.legend2 td{padding:6px 9px}
 details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-position:outside}
 .rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rh{font-size:15px;margin:18px 0 8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--soft);gap:2px}
+.seg button{border:0;background:none;font:600 13.5px Inter,sans-serif;color:var(--mute);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.rmk{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px}
+.rmk.g{background:var(--okbg);color:var(--ok)}.rmk.a{background:var(--warnbg);color:var(--warn)}.rmk.r{background:var(--redbg);color:var(--red)}
+#items2 tfoot td{font-weight:700;background:var(--soft)}
 </style>
 <section class="view" id="v-analysis" hidden>
   <div class="phead">
-    <div><h1>Item analysis</h1><p>DepEd-style analysis of every item: facility and discrimination indices, mastery level, and a decision to retain, revise or reject.</p></div>
+    <div><h1>Item analysis</h1><p>Number and percent of correct responses with mastery remarks for every item, plus the advanced analysis: facility and discrimination indices and a decision to retain, revise or reject.</p></div>
   </div>
   <div class="settings card">
     <div><label for="gp">Upper and lower groups</label><select id="gp"><option value="0.27">27% each (standard)</option><option value="0.25">25% each</option><option value="0.33">33% each</option><option value="0.5">50% each (small class)</option></select></div>
     <div><label for="pm">Facility index computed from</label><select id="pm"><option value="class">Whole class</option><option value="ul">Upper and lower groups (U-L method)</option></select></div>
+    <div><label for="ms">Mastery scale</label><select id="ms"><option value="deped7">DepEd 7-level (default)</option><option value="div5">Division 5-level</option></select></div>
     <p class="note" id="gnote" style="margin:0 0 10px;flex:1 1 220px"></p>
   </div>
   <div class="stats" id="astats" style="margin-top:0"></div>
@@ -305,21 +316,43 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
       <p class="note">Use these for remediation and for reporting least mastered competencies.</p></div>
   </div>
   <div class="row" style="justify-content:space-between;margin:26px 0 12px">
-    <h2 style="font-size:22px">Per item</h2>
-    <div class="row"><button class="btn mini p" id="rpt">Item analysis report (PDF)</button><button class="btn mini" id="csv2">Download CSV</button><button class="btn mini" id="copy2">Copy for Excel</button></div>
+    <div class="row"><h2 style="font-size:22px">Per item</h2><div class="seg" role="group" aria-label="Table view"><button id="vw1" aria-pressed="true">School format</button><button id="vw2" aria-pressed="false">Advanced</button></div></div>
+    <div class="row"><button class="btn mini p" id="rpt">Item analysis report (PDF)</button><button class="btn mini" id="xl2">Excel (.xlsx)</button><button class="btn mini" id="csv2">CSV</button><button class="btn mini" id="copy2">Copy for Excel</button></div>
   </div>
-  <div class="tbl scroll"><table id="items"></table></div>
+  <div class="tbl scroll" id="t_simple"><table id="items2"></table></div>
+  <div class="tbl scroll" id="t_adv" hidden><table id="items"></table></div>
   <p class="note" id="anote"></p>
 
-  <details class="card" style="margin-top:18px">
-    <summary>Report details (for the PDF)</summary>
-    <div class="rf" style="margin-top:14px">
-      <div><label for="r_school">School</label><input type="text" id="r_school" placeholder="e.g. Cogon National High School"></div>
-      <div><label for="r_q">Quarter / term</label><input type="text" id="r_q" placeholder="e.g. Third Quarter"></div>
+  <details class="card" style="margin-top:18px" id="repcard">
+    <summary>Report settings: letterhead, exam details and signatures</summary>
+    <p class="note" style="margin:10px 0 4px">Used in every PDF and Excel report and saved on this device. Replace the sample details with your school's.</p>
+    <h3 class="rh">Letterhead</h3>
+    <div class="rf">
+      <div><label for="r_region">Region</label><input type="text" id="r_region"></div>
+      <div><label for="r_div">Division</label><input type="text" id="r_div"></div>
+      <div><label for="r_dist">District (optional)</label><input type="text" id="r_dist"></div>
+      <div><label for="r_school">School name</label><input type="text" id="r_school"></div>
+      <div><label for="r_addr">School address (optional)</label><input type="text" id="r_addr"></div>
+    </div>
+    <h3 class="rh">Exam details</h3>
+    <div class="rf">
+      <div><label for="r_sec">Grade and section</label><input type="text" id="r_sec" placeholder="e.g. Grade 9 – Mahogany"></div>
+      <div><label for="r_subj">Subject area</label><input type="text" id="r_subj" placeholder="e.g. Science"></div>
+      <div><label for="r_q">Term</label><input type="text" id="r_q" placeholder="e.g. First Term"></div>
       <div><label for="r_sy">School year</label><input type="text" id="r_sy" placeholder="e.g. 2026–2027"></div>
-      <div><label for="r_t">Prepared by (teacher)</label><input type="text" id="r_t"></div>
-      <div><label for="r_c">Checked by</label><input type="text" id="r_c" placeholder="Name, position"></div>
-      <div><label for="r_n">Noted by</label><input type="text" id="r_n" placeholder="Name, position"></div>
+    </div>
+    <h3 class="rh">Signatures</h3>
+    <div class="rf">
+      <div><label for="r_t">Prepared by</label><input type="text" id="r_t" placeholder="Name"></div>
+      <div><label for="r_tp">Position</label><input type="text" id="r_tp" placeholder="e.g. Subject Teacher"></div>
+      <div><label for="r_c">Checked by (optional)</label><input type="text" id="r_c" placeholder="Name"></div>
+      <div><label for="r_cp">Position</label><input type="text" id="r_cp" placeholder="e.g. Head Teacher"></div>
+      <div><label for="r_n">Noted by</label><input type="text" id="r_n" placeholder="Name"></div>
+      <div><label for="r_np">Position</label><input type="text" id="r_np" placeholder="e.g. School Principal"></div>
+    </div>
+    <h3 class="rh">Report contents</h3>
+    <div class="rf">
+      <div><label for="rfmt">Item analysis report shows</label><select id="rfmt"><option value="both">School format and advanced analysis</option><option value="simple">School format only</option><option value="adv">Advanced analysis only</option></select></div>
     </div>
   </details>
 
@@ -332,8 +365,7 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
         <table><tr><th>D</th><th>Interpretation</th></tr><tr><td>0.40 and above</td><td>Excellent</td></tr><tr><td>0.30 – 0.39</td><td>Reasonably good</td></tr><tr><td>0.20 – 0.29</td><td>Marginal</td></tr><tr><td>0.19 and below</td><td>Poor</td></tr><tr><td>Below 0</td><td>Negative: check the key</td></tr></table></div>
       <div><h3 style="font-size:15px;margin:0 0 6px">Decision</h3><p class="note" style="margin:0 0 8px">Difficulty level against discrimination level.</p>
         <table><tr><th></th><th>Exc.</th><th>Good</th><th>Marg.</th><th>Poor</th></tr><tr><td>Very easy</td><td>Retain</td><td>Revise</td><td>Revise</td><td>Reject</td></tr><tr><td>Easy</td><td>Retain</td><td>Retain</td><td>Revise</td><td>Reject</td></tr><tr><td>Average</td><td>Retain</td><td>Retain</td><td>Revise</td><td>Reject</td></tr><tr><td>Difficult</td><td>Retain</td><td>Retain</td><td>Revise</td><td>Reject</td></tr><tr><td>Very difficult</td><td>Retain</td><td>Revise</td><td>Revise</td><td>Reject</td></tr></table></div>
-      <div><h3 style="font-size:15px;margin:0 0 6px">Mastery level (DepEd MPS scale)</h3><p class="note" style="margin:0 0 8px">Used for the class MPS and for each item's percent correct.</p>
-        <table><tr><th>MPS</th><th>Descriptive equivalent</th></tr><tr><td>96 – 100</td><td>Mastered</td></tr><tr><td>86 – 95</td><td>Closely approximating mastery</td></tr><tr><td>66 – 85</td><td>Moving towards mastery</td></tr><tr><td>35 – 65</td><td>Average mastery</td></tr><tr><td>15 – 34</td><td>Low mastery</td></tr><tr><td>5 – 14</td><td>Very low mastery</td></tr><tr><td>0 – 4</td><td>Absolutely no mastery</td></tr></table></div>
+      <div id="mleg"></div>
       <div><h3 style="font-size:15px;margin:0 0 6px">Distractors and reliability</h3><p class="note" style="margin:0">A wrong option works as a distractor when at least one student picks it and the lower group picks it more than the upper group. Options nobody picked, or that attract the upper group, are listed so you can rewrite them.<br><br>KR-20 estimates how consistent the whole test is: 0.90 and up excellent, 0.80–0.89 good, 0.70–0.79 acceptable, 0.60–0.69 questionable, below 0.60 poor. It is most meaningful with 20 or more papers.</p></div>
     </div>
   </details>
@@ -355,6 +387,56 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
 .faq summary{cursor:pointer;font-weight:600;min-height:28px}
 .faq p{margin:8px 0 0;color:var(--mute);font-size:15px}
 .rt td:first-child{font-weight:500}
+</style>
+<section class="view" id="v-records" hidden>
+  <div class="phead">
+    <div><h1>Test results</h1><p>Save each checked exam, then build the test results report: one subject across your sections, or all subjects of one section. Includes MPS, learners reaching 75%, mean, standard deviation and the score distribution.</p></div>
+  </div>
+
+  <div class="card" id="rc_savecard">
+    <div class="ch"><h2>Save the papers you checked</h2><span class="chip" id="rc_info"></span></div>
+    <div class="rf">
+      <div><label for="rc_subj">Subject</label><input type="text" id="rc_subj" placeholder="e.g. Science"></div>
+      <div><label for="rc_sec">Grade and section</label><input type="text" id="rc_sec" placeholder="e.g. Grade 9 – Mahogany"></div>
+      <div><label for="rc_term">Term</label><input type="text" id="rc_term" placeholder="e.g. First Term"></div>
+      <div><label for="rc_sy">School year</label><input type="text" id="rc_sy" placeholder="e.g. 2026–2027"></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn p" id="rc_save">Save results</button><span class="msg" id="rc_msg" style="margin:0"></span></div>
+    <p class="note">Only class numbers, names and scores are saved, on this device. Photos are not kept.</p>
+  </div>
+
+  <div class="card">
+    <div class="ch"><h2>Test results report</h2><p>Choose how you teach</p></div>
+    <div class="seg" role="group" aria-label="Report type" style="margin-bottom:14px;flex-wrap:wrap;border-radius:16px">
+      <button id="rm_subj" aria-pressed="true">Subject teacher: one subject, many sections</button>
+      <button id="rm_sec" aria-pressed="false">Elementary or adviser: one section, all subjects</button>
+    </div>
+    <div class="rf">
+      <div><label for="rc_pick" id="rc_pickl">Subject</label><select id="rc_pick"></select></div>
+      <div><label for="rc_tpick">Term</label><select id="rc_tpick"></select></div>
+      <div><label for="rc_bands">Score bands (cut-offs, %)</label><input type="text" id="rc_bands" inputmode="decimal"></div>
+    </div>
+    <p class="note">Passing level for the counts below: 75% (PL). Enrolment can be typed in the summary table.</p>
+  </div>
+
+  <div id="rc_out"></div>
+
+  <div class="card">
+    <div class="ch"><h2>Saved results</h2><div class="row"><button class="btn mini" id="rc_exp">Export saved results</button><span class="btn mini">Import<input type="file" id="rc_imp" accept=".json,application/json"></span></div></div>
+    <div class="tbl scroll"><table id="rc_list"></table></div>
+    <p class="note">Advisers: ask each subject teacher to export their saved results and send the file, then import them here to build the all-subjects report for your section.</p>
+  </div>
+</section>
+<style>
+#v-records .card{margin-bottom:18px}
+.tr2 th,.tr2 td{white-space:nowrap}
+.tr2 td.nm{white-space:normal;min-width:170px}
+.tr2 tr.sum td{background:var(--soft);font-weight:600}
+.tr2 tr.sum td:first-child{font-weight:700}
+.tr2 th.grp{text-align:center;border-left:1px solid var(--line)}
+.tr2 td.bl,.tr2 th.bl{border-left:1px solid var(--line)}
+.tr2 input.en{width:72px;min-height:34px;text-align:right;border:1px solid var(--line);background:var(--card)}
+details.card>summary.sm{font-size:16px}
 </style>
 <section class="view" id="v-guide" hidden>
   <div class="phead">
@@ -393,7 +475,7 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
         <li><b>Take good photos.</b> Lay each sheet flat, fit all four black squares in the frame, and use even light without shadows. Sideways or upside-down photos are fine.</li>
         <li><b>Look at "Needs a look".</b> Tap <b>Review</b> to see how a paper was read. Tap a circle to change the answer; tap it again to make it blank.</li>
         <li><b>Fix names if needed</b> by typing in the Student column.</li>
-        <li><b>Save your results.</b> Use <b>Download CSV</b> or <b>Copy for Excel</b> before closing. Results are not kept after you close the app.</li>
+        <li><b>Save your results.</b> Tap <b>Save to Test results</b> to keep the scores on this device, or use <b>Download CSV</b>. Checked papers are cleared when you close the app.</li>
       </ol>
     </div>
 
@@ -403,9 +485,23 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
         <li><b>Choose the groups:</b> upper and lower 27% (standard), or 50% for very small classes.</li>
         <li><b>Read each item:</b> facility index p, discrimination index D, mastery level and the decision to <b>Retain</b>, <b>Revise</b> or <b>Reject</b>.</li>
         <li><b>Use the least mastered items</b> for remediation and for your least mastered competencies report.</li>
-        <li><b>Fill in Report details</b> once (school, quarter, school year, names), then tap <b>Item analysis report (PDF)</b> to print or submit.</li>
+        <li><b>School format or Advanced:</b> the school format lists the number and percent of correct responses with a mastery remark, like the usual item analysis form. Advanced adds the indices and decisions.</li>
+        <li><b>Mastery scale:</b> DepEd 7-level by default, or the Division 5-level scale (90 high, 70 moderately average, 50 average, 20 low, below 20 no mastery).</li>
+        <li><b>Fill in Report settings</b> once (letterhead, grade and section, term, signatures), then download the <b>PDF</b> or <b>Excel</b> report.</li>
       </ol>
       <p class="note">The indices become dependable with about 20 or more papers.</p>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h2>Test results report</h2><p>Test results tab</p></div>
+      <ol class="gsteps">
+        <li><b>After checking each exam,</b> tap <b>Save to Test results</b> and type the subject, grade and section, and term.</li>
+        <li><b>Subject teachers</b> (one subject, many sections): pick the subject to see every section side by side, the summary across sections and the score distribution.</li>
+        <li><b>Elementary teachers and advisers</b> (one section, all subjects): pick the section to see each learner's RS and PS in every subject, like the usual test results form.</li>
+        <li><b>RS</b> is the raw score. <b>PS</b> is the percentage score: RS ÷ number of items × 100.</li>
+        <li><b>Download Excel</b> for a formatted file with formulas that you can still edit, print or submit.</li>
+        <li><b>Combine with other teachers:</b> each teacher taps <b>Export saved results</b>; the adviser imports the files.</li>
+      </ol>
     </div>
   </div>
 
@@ -449,6 +545,7 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
   <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Exam</a>
   <a href="#check" data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Check</a>
   <a href="#analysis" data-v="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Analysis</a>
+  <a href="#records" data-v="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Results</a>
   <a href="#guide" data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>Guide</a>
   <button data-about><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
 </nav>
@@ -508,7 +605,7 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
       </ul>
       <h3>How it works</h3>
       <ol><li>Set the answer key and print the answer sheet.</li><li>Students shade their answers and class number.</li><li>Photograph the sheets and upload them here for instant scores and item analysis.</li></ol>
-      <p class="fine">Free to use. Photos are read on your own device and never uploaded. PDF sheets are made with jsPDF (MIT license). Version 1.3</p>
+      <p class="fine">Free to use. Photos are read on your own device and never uploaded. PDF sheets are made with jsPDF (MIT license). Version 1.4</p>
       <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="abclose">Close</button></div>
     </div>
   </div>
@@ -516,6 +613,8 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
 <style>
 .scan{position:fixed;inset:0;z-index:20;background:#000;color:#fff;overflow:hidden}
 .scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
+.scan.st .sframe{display:none}
 .scan canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:188/258;height:min(70vh,calc((100vw - 48px)*258/188));border:2px dashed #ffffff70;border-radius:6px;pointer-events:none}
 .sframe i{position:absolute;width:11%;aspect-ratio:1;border:3px solid #fff;border-radius:5px;background:#ffffff14}
@@ -533,9 +632,10 @@ details.card summary{cursor:pointer;font:700 18px Archivo,sans-serif;list-style-
 </style>
 <div class="scan" id="scan" hidden role="dialog" aria-modal="true" aria-label="Scan papers with the camera">
   <video id="sv" playsinline muted autoplay></video>
+  <img id="simg" alt="Latest picture from the scanning station" hidden>
   <canvas id="sov"></canvas>
   <div class="sframe"><i></i><i></i><i></i><i></i></div>
-  <div class="stop"><button class="sbtn" id="sclose" aria-label="Close scanner">✕ Close</button><span class="scount" id="scount">0 scanned</span><button class="sbtn" id="storch" hidden>Light</button></div>
+  <div class="stop"><button class="sbtn" id="sclose" aria-label="Close scanner">✕ Close</button><span class="scount" id="scount">0 scanned</span><button class="sbtn" id="storch" hidden>Light</button><button class="sbtn" id="slamp" hidden>Lamp</button></div>
   <div class="sres" id="sres" hidden></div>
   <div class="smsg" id="smsg" aria-live="polite"></div>
   <div class="sbot"><span style="width:96px"></span><button class="shutter" id="ssnap" aria-label="Capture now"></button><button class="sbtn" id="sdone" style="width:96px">Done</button></div>
@@ -554,7 +654,8 @@ const PAPER={a4:[210,297],letter:[215.9,279.4],long:[215.9,330.2]};
 const store={get(){try{return JSON.parse(localStorage.getItem('bubblecheck.v1'))}catch(e){return null}},set(v){try{localStorage.setItem('bubblecheck.v1',JSON.stringify(v))}catch(e){}}};
 let cfg=store.get();
 if(!cfg||!cfg.n)cfg={title:'Research 9 — Quarterly Examination',sub:'Grade 9 STE',n:50,ch:4,paper:'letter',copies:1,key:[...SAMPLE].map(c=>LET.indexOf(c)),roster:'',sample:true};
-if(cfg.gp==null)cfg.gp=.27;if(!cfg.pm)cfg.pm='class';if(!cfg.rep)cfg.rep={};
+if(cfg.gp==null)cfg.gp=.27;if(!cfg.pm)cfg.pm='class';if(!cfg.rep)cfg.rep={};if(!cfg.ms)cfg.ms='deped7';if(!cfg.av)cfg.av='simple';if(!cfg.rep.fmt)cfg.rep.fmt='both';
+{const D={region:'Sample Region',div:'Schools Division of Sample City',dist:'Sample District',school:'Sample National High School',addr:'Sample Address',tp:'Subject Teacher',np:'School Principal'};for(const k in D)if(cfg.rep[k]==null||cfg.rep[k]==='')cfg.rep[k]=D[k];}
 let sheets=[],dl=null,busy=false,rv=-1,uid=0;
 
 /* ---------- geometry ---------- */
@@ -671,9 +772,9 @@ function findSheet(im){
     q.sort((a,b)=>Math.atan2(a.y-cy,a.x-cx)-Math.atan2(b.y-cy,b.x-cx));
     let conv=true;for(let t=0;t<4;t++){const a=q[t],b=q[(t+1)%4],c=q[(t+2)%4];if((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x)<=0)conv=false}
     if(!conv)continue;
-    for(let r=0;r<4;r++){
-      const D=[0,1,2,3].map(t=>[q[(t+r)%4].x,q[(t+r)%4].y]),H=homog(SC,D);if(!H)continue;
-      let ok=true;for(let t=0;t<4;t++){const[X,Y]=SC[t],e=polyA([[-4,-4],[4,-4],[4,4],[-4,4]].map(([u,v])=>proj(H,X+u,Y+v))),ra=q[(t+r)%4].a/e;if(ra<.4||ra>2){ok=false;break}}
+    for(let r=0;r<8;r++){
+      const ix=t=>r<4?(t+r)%4:(r-t+8)%4,D=[0,1,2,3].map(t=>[q[ix(t)].x,q[ix(t)].y]),H=homog(SC,D);if(!H)continue;
+      let ok=true;for(let t=0;t<4;t++){const[X,Y]=SC[t],e=polyA([[-4,-4],[4,-4],[4,4],[-4,4]].map(([u,v])=>proj(H,X+u,Y+v))),ra=q[ix(t)].a/e;if(ra<.4||ra>2){ok=false;break}}
       if(!ok)continue;
       const bar=[14,18,22,26,30].reduce((s,x)=>s+samp(im,...proj(H,x,0)),0)/5,
         pap=[[22,4.8],[60,0],[100,0],[140,0]].reduce((s,[x,y])=>s+samp(im,...proj(H,x,y)),0)/4,sc=1-bar/Math.max(pap,1);
@@ -699,6 +800,23 @@ function dark(im,H,cx,cy,r,rr){
   const m=[...md].sort((a,b)=>b-a)[Math.floor(md.length*.5)];
   return Math.min(1,tr>=4?Math.min(c,m):c);
 }
+/* Lenses (above all the ESP32-CAM's) bend the picture a little toward the edges, which four corner marks cannot undo.
+   So each row of bubbles is nudged up to 1.6 mm to where its printed circle outlines line up best, and the nudges are
+   smoothed along each column so a single noisy row cannot jump. */
+const OUT=Array.from({length:16},(_,k)=>[Math.cos(k*Math.PI/8),Math.sin(k*Math.PI/8)]);
+function rowFit(im,H,row,r,dx,dy){let s=0;for(const b of row){let o=0,f=0;for(const[u,v]of OUT){o+=samp(im,...proj(H,b.x+dx+u*r,b.y+dy+v*r));f+=samp(im,...proj(H,b.x+dx+u*r*1.45,b.y+dy+v*r*1.45))}s+=(f-o)}return s}
+function alignRows(im,H,rows,r,flat){
+  const raw=rows.map(row=>{let best=[0,0],bs=-1e18;
+    for(let dx=-1.6;dx<=1.61;dx+=.4)for(let dy=-1.6;dy<=1.61;dy+=.4){const v=rowFit(im,H,row,r,dx,dy);if(v>bs){bs=v;best=[dx,dy]}}
+    let[bx,by]=best;for(const st of[.2,.1])for(const[ex,ey]of[[st,0],[-st,0],[0,st],[0,-st]]){const v=rowFit(im,H,row,r,bx+ex,by+ey);if(v>bs){bs=v;bx+=ex;by+=ey}}
+    return[bx,by,rowFit(im,H,row,r,0,0)<bs*.3?1:0]});
+  if(flat)return raw.map(o=>[o[0],o[1]]);
+  // smooth along each printed column: rows sharing the same x positions belong to one column
+  const col=rows.map(row=>row[0].x.toFixed(1)),out=raw.map(o=>[o[0],o[1]]);
+  for(let i=0;i<rows.length;i++){const nb=[];for(let j=Math.max(0,i-3);j<=Math.min(rows.length-1,i+3);j++)if(col[j]===col[i])nb.push(raw[j]);
+    const med=a=>{const t=[...a].sort((x,y)=>x-y);return t[t.length>>1]};out[i]=[med(nb.map(o=>o[0])),med(nb.map(o=>o[1]))]}
+  return out;
+}
 function otsu(v){const N=64,h=new Array(N).fill(0);v.forEach(d=>h[Math.min(N-1,Math.floor(d*N))]++);
   let tot=v.length,sum=0;h.forEach((c,i)=>sum+=i*c);let sb=0,wb=0;const bv=new Array(N).fill(0);
   for(let i=0;i<N;i++){wb+=h[i];if(!wb)continue;const wf=tot-wb;if(!wf)break;sb+=i*h[i];const mb=sb/wb,mf=(sum-sb)/wf;bv[i]=wb*wf*(mb-mf)**2}
@@ -721,7 +839,8 @@ async function readSheet(blob,n,ch,withImg=true){return readImage(raster(await l
 function readImage(im,n,ch,withImg=true){
   const S=findSheet(im);
   if(!S)return{err:'Could not find all four black corner squares. Retake the photo with the whole sheet in view.'};
-  const it=grid(n,ch),D=it.map(t=>t.b.map(b=>dark(im,S.H,b.x,b.y,G.r,G.ring))),C=CLS.map(row=>row.map(b=>dark(im,S.H,b.x,b.y,G.cr,G.cring)));
+  const it=grid(n,ch),offI=alignRows(im,S.H,it.map(t=>t.b),G.r),offC=alignRows(im,S.H,CLS,G.cr,true);
+  const D=it.map((t,i)=>t.b.map(b=>dark(im,S.H,b.x+offI[i][0],b.y+offI[i][1],G.r,G.ring))),C=CLS.map((row,i)=>row.map(b=>dark(im,S.H,b.x+offC[i][0],b.y+offC[i][1],G.cr,G.cring)));
   const thr=Math.min(.5,Math.max(.2,otsu(D.flat().concat(C.flat()))));
   const resp=D.map(ds=>decide(ds,thr)),t=decide(C[0],thr),o=decide(C[1],thr);
   let cls=null;if(o.a>=0&&o.a!=null)cls=(t.a>=0&&t.a!=null?t.a*10:0)+o.a;
@@ -826,8 +945,13 @@ function clickRv(e){
 }
 
 /* ---------- analysis (DepEd-style) ---------- */
-const MAST=[[96,'Mastered','M'],[86,'Closely approximating mastery','CAM'],[66,'Moving towards mastery','MTM'],[35,'Average mastery','AM'],[15,'Low mastery','LM'],[5,'Very low mastery','VLM'],[0,'Absolutely no mastery','ANM']];
-const mastery=pct=>pct==null?null:MAST.find(m=>Math.round(pct)>=m[0]);
+const MAST7=[[96,'Mastered','M'],[86,'Closely Approximating Mastery','CAM'],[66,'Moving Towards Mastery','MTM'],[35,'Average Mastery','AM'],[15,'Low Mastery','LM'],[5,'Very Low Mastery','VLM'],[0,'Absolutely No Mastery','ANM']];
+const MAST5=[[90,'High Mastery','HM'],[70,'Moderately Average Mastery','MAM'],[50,'Average Mastery','AM'],[20,'Low Mastery','LM'],[0,'No Mastery','NM']];
+const scale=()=>cfg.ms==='div5'?MAST5:MAST7;
+const scaleName=()=>cfg.ms==='div5'?'Division 5-level scale':'DepEd 7-level scale';
+const mastery=pct=>pct==null?null:scale().find(m=>Math.round(pct)>=m[0]);
+const mTone=pct=>{const L=scale(),i=L.indexOf(mastery(pct));return i<0?'':i<=(L.length>5?1:0)?'g':i<=(L.length>5?3:2)?'a':'r'};
+const rangeTxt=(L,i)=>i===0?L[0][0]+' – 100':L[i][0]+' – '+(L[i-1][0]-1);
 const r2=v=>Math.round(v*100)/100;
 const diffL=p=>p==null?'—':(p=r2(p))>=.81?'Very easy':p>=.61?'Easy':p>=.41?'Average':p>=.21?'Difficult':'Very difficult';
 const discL=D=>D==null?'—':(D=r2(D))<0?'Negative':D>=.4?'Excellent':D>=.3?'Reasonably good':D>=.2?'Marginal':'Poor';
@@ -851,9 +975,12 @@ function kr20(ok){const keyed=cfg.key.map((k,i)=>k==null?-1:i).filter(i=>i>=0),k
   const tot=ok.map(s=>keyed.filter(i=>s.resp[i].a===cfg.key[i]).length),m=tot.reduce((a,b)=>a+b,0)/N,v=tot.reduce((a,b)=>a+(b-m)**2,0)/N;if(!v)return null;
   const pq=keyed.reduce((a,i)=>{const p=ok.filter(s=>s.resp[i].a===cfg.key[i]).length/N;return a+p*(1-p)},0);return k/(k-1)*(1-pq/v)}
 const relL=r=>r==null?'—':r>=.9?'Excellent':r>=.8?'Good':r>=.7?'Acceptable':r>=.6?'Questionable':'Poor';
+function renderLegend(){const L=scale();$('#mleg').innerHTML=`<h3 style="font-size:15px;margin:0 0 6px">Mastery level (${scaleName()})</h3><p class="note" style="margin:0 0 8px">Used for the class MPS and for each item's percent correct. Change it with <b>Mastery scale</b> above.</p>
+  <table><tr><th>Percent</th><th>Descriptive equivalent</th></tr>${L.map((m,i)=>`<tr><td>${rangeTxt(L,i)}</td><td>${m[1]} (${m[2]})</td></tr>`).join('')}</table>`}
+function showView(){const adv=cfg.av==='adv';$('#vw1').setAttribute('aria-pressed',!adv);$('#vw2').setAttribute('aria-pressed',adv);$('#t_simple').hidden=adv;$('#t_adv').hidden=!adv}
 function renderAnalysis(){
   const ok=okSheets(),st=itemStats();
-  if(!st){$('#astats').innerHTML='';$('#dec').innerHTML='';$('#dist').innerHTML='<p class="note">Check some papers first.</p>';$('#least').innerHTML='';$('#items').innerHTML='';$('#anote').textContent='';$('#gnote').textContent='';return}
+  renderLegend();showView();if(!st){$('#astats').innerHTML='';$('#dec').innerHTML='';$('#dist').innerHTML='<p class="note">Check some papers first.</p>';$('#least').innerHTML='';$('#items').innerHTML='';$('#items2').innerHTML='<tbody><tr><td class="empty"><b>No papers checked yet</b>Check some papers to see the item analysis.</td></tr></tbody>';$('#anote').textContent='';$('#gnote').textContent='';return}
   const S=summary(ok),m=mastery(S.mps),R=kr20(ok),g=st[0].g,hasD=st.some(s=>s.D!=null);
   $('#astats').innerHTML=[[ok.length,'examinees'],[S.m.toFixed(2),'mean score / '+S.t],[S.mps.toFixed(2)+'%','MPS · '+(m?m[1]:'')],[S.sd.toFixed(2),'standard deviation'],[S.hi+' / '+S.lo,'highest / lowest'],[R==null?'—':R.toFixed(2),'KR-20 reliability · '+relL(R)]]
     .map(([b,s],i)=>`<div class="stat${i==2?' hl':''}"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
@@ -866,38 +993,70 @@ function renderAnalysis(){
   $('#least').innerHTML=lo.length?lo.map(s=>`<span>Item ${s.i+1} <b>${Math.round(s.pc*100)}%</b></span>`).join(''):'<span>None. Every item is at 75% or higher.</span>';
   $('#items').innerHTML=`<thead><tr><th class="num">Item</th><th>Key</th><th class="num">Upper</th><th class="num">Lower</th><th class="num">Facility p</th><th>Difficulty</th><th class="num">Discrim. D</th><th>Discrimination</th><th>Mastery level</th><th>Decision</th><th>Responses</th><th>Distractors</th></tr></thead><tbody>`+
     st.map(s=>{const mm=mastery(s.pc==null?null:s.pc*100);return`<tr><td class="num"><b>${s.i+1}</b></td><td class="k">${s.key==null?'—':LET[s.key]}</td><td class="num">${s.RU==null||s.D==null?'—':s.RU+'/'+s.g}</td><td class="num">${s.RL==null||s.D==null?'—':s.RL+'/'+s.g}</td><td class="num">${s.p==null?'—':s.p.toFixed(2)}</td><td>${diffL(s.p)}</td><td class="num">${s.D==null?'—':s.D.toFixed(2)}</td><td>${discL(s.D)}</td><td>${mm?Math.round(s.pc*100)+'% · '+mm[2]:'—'}</td><td>${s.dec?`<span class="tag ${tagC(s.dec)}">${s.dec}</span>`:'<span class="tag n">—</span>'}</td><td>${s.cnt.map((c,j)=>j===s.key?`<b style="color:var(--ok)">${LET[j]} ${c}</b>`:`${LET[j]} ${c}`).join(' · ')}${s.blank+s.dbl?' · blank '+(s.blank+s.dbl):''}</td><td class="wrap">${s.key==null?'No key set':s.dis.length?esc(s.dis.join(', ')):'All working'}${s.D!=null&&s.D<0?'. Check the answer key.':''}</td></tr>`}).join('')+'</tbody>';
-  $('#anote').textContent=(ok.length<20?`With ${ok.length} papers the indices are rough. They become dependable at about 20 or more. `:'')+'Mastery level uses the DepEd MPS scale on each item\'s percent correct.';
+  const tc=st.reduce((a,s)=>a+(s.key==null?0:s.cnt[s.key]),0);
+  $('#items2').innerHTML=`<thead><tr><th class="num">Item</th><th class="num">No. of correct responses</th><th class="num">% of correct responses</th><th>Remarks</th></tr></thead><tbody>`+
+    st.map(s=>{const pct=s.pc==null?null:s.pc*100,mm=mastery(pct);return`<tr><td class="num"><b>${s.i+1}</b></td><td class="num">${s.key==null?'—':s.cnt[s.key]}</td><td class="num">${pct==null?'—':Math.round(pct)}</td><td>${mm?`<span class="rmk ${mTone(pct)}">${mm[1]}</span>`:'No key set'}</td></tr>`}).join('')+
+    `</tbody><tfoot><tr><td>Total</td><td class="num">${tc}</td><td class="num"></td><td>${ok.length} examinees</td></tr></tfoot>`;
+  $('#anote').textContent=(ok.length<20?`With ${ok.length} papers the indices are rough. They become dependable at about 20 or more. `:'')+'Remarks and mastery levels use the '+scaleName()+' on each item\'s percent correct.';
 }
+function pdfLetterhead(doc,T,pw,y){const rp=cfg.rep||{};
+  T('Republic of the Philippines',pw/2,y,{s:9.5,a:'center'});y+=4.6;
+  T('DEPARTMENT OF EDUCATION',pw/2,y,{b:1,s:10.5,a:'center'});y+=4.8;
+  [rp.region,rp.div,rp.dist].filter(Boolean).forEach(t=>{T(t,pw/2,y,{s:9.5,a:'center'});y+=4.4});
+  if(rp.school){T(String(rp.school).toUpperCase(),pw/2,y,{b:1,s:11,a:'center'});y+=4.8}
+  if(rp.addr){T(rp.addr,pw/2,y,{s:8.5,a:'center',c:'#555555'});y+=4.2}
+  return y}
+function pdfSign(doc,T,M,W,y){const rp=cfg.rep||{};
+  const sig=[['Prepared by:',rp.t,rp.tp],rp.c?['Checked by:',rp.c,rp.cp]:null,['Noted by:',rp.n,rp.np]].filter(Boolean),cw=W/sig.length;
+  sig.forEach(([l,n,r],i)=>{const x=M+i*cw;T(l,x,y,{s:9,c:'#555555'});doc.setDrawColor('#1b1e23');doc.line(x,y+12,x+cw-8,y+12);if(n)T(String(n).toUpperCase(),x+(cw-8)/2,y+10.5,{b:1,s:9,a:'center'});if(r)T(r,x+(cw-8)/2,y+16,{s:8.5,a:'center',c:'#555555'})})}
 function reportPDF(){
-  const st=itemStats(),ok=okSheets();if(!st)return null;const S=summary(ok),m=mastery(S.mps),R=kr20(ok),rp=cfg.rep||{};
-  const{jsPDF}=window.jspdf,[pw,ph]=PAPER[cfg.paper]||PAPER.letter,doc=new jsPDF({unit:'mm',format:[pw,ph]}),M=14,W=pw-2*M;let y=16;
+  const st=itemStats(),ok=okSheets();if(!st)return null;const S=summary(ok),m=mastery(S.mps),R=kr20(ok),rp=cfg.rep||{},fmt=rp.fmt||'both';
+  const{jsPDF}=window.jspdf,[pw,ph]=PAPER[cfg.paper]||PAPER.letter,doc=new jsPDF({unit:'mm',format:[pw,ph]}),M=14,W=pw-2*M;let y=14;
   const T=(t,x,yy,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||9);doc.setTextColor(o.c||'#1b1e23');doc.text(String(t),x,yy,{align:o.a||'left'})};
-  if(rp.school)T(rp.school,pw/2,y,{b:1,s:12,a:'center'}),y+=6;
-  T('ITEM ANALYSIS REPORT',pw/2,y,{b:1,s:13,a:'center'});y+=6;
-  T([cfg.title,cfg.sub].filter(Boolean).join(' - '),pw/2,y,{s:10,a:'center'});y+=5;
-  const qs=[rp.q,rp.sy?'S.Y. '+rp.sy:''].filter(Boolean).join(' | ');if(qs)T(qs,pw/2,y,{s:9.5,a:'center',c:'#555555'}),y+=5;
-  y+=2;doc.setDrawColor('#bbbbbb');doc.line(M,y,pw-M,y);y+=6;
-  const nd=d=>st.filter(s=>s.dec===d).length,g=st[0].g;
-  const sum=[['Number of examinees',ok.length],['Number of items',S.t],['Mean score',S.m.toFixed(2)],['Standard deviation',S.sd.toFixed(2)],['Highest / lowest score',S.hi+' / '+S.lo],['Mean percentage score (MPS)',S.mps.toFixed(2)+'%'],['Descriptive equivalent',m?m[1]:'-'],['KR-20 reliability',R==null?'-':R.toFixed(2)+' ('+relL(R)+')'],['Upper / lower group',Math.round((+cfg.gp||.27)*100)+'% each ('+g+' students)'],['Items: retain / revise / reject',nd('Retain')+' / '+nd('Revise')+' / '+nd('Reject')]];
-  sum.forEach(([k,v],i)=>{const col=i%2,x=M+col*(W/2);T(k+':',x,y,{c:'#555555'});T(v,x+48,y,{b:1});if(col)y+=5});if(sum.length%2)y+=5;y+=4;
-  const cols=[['Item',11,'c'],['Key',10,'c'],['Upper',13,'c'],['Lower',13,'c'],['p',12,'c'],['Difficulty',24,'l'],['D',12,'c'],['Discrimination',27,'l'],['Mastery',28,'l'],['Decision',0,'l']];
-  const fixed=cols.reduce((a,c)=>a+c[1],0);cols[cols.length-1][1]=W-fixed;
-  const head=()=>{doc.setFillColor('#1b1e23');doc.rect(M,y-4,W,6.5,'F');let x=M;cols.forEach(([h,w,a])=>{T(h,a=='c'?x+w/2:x+1.5,y,{b:1,s:8,c:'#ffffff',a:a=='c'?'center':'left'});x+=w});y+=6.5};
-  head();
-  st.forEach((s,i)=>{if(y>ph-22){doc.addPage([pw,ph]);y=16;head()}
-    if(i%2){doc.setFillColor('#f3f1eb');doc.rect(M,y-4,W,5.6,'F')}
-    const mm=mastery(s.pc==null?null:s.pc*100);
-    const v=[s.i+1,s.key==null?'-':LET[s.key],s.D==null?'-':s.RU+'/'+s.g,s.D==null?'-':s.RL+'/'+s.g,s.p==null?'-':s.p.toFixed(2),s.p==null?'-':diffL(s.p),s.D==null?'-':s.D.toFixed(2),s.D==null?'-':discL(s.D),mm?Math.round(s.pc*100)+'% '+mm[2]:'-',s.dec||'-'];
-    let x=M;cols.forEach(([h,w,a],j)=>{const c=j==9?(s.dec==='Retain'?'#0f7a4b':s.dec==='Revise'?'#a65300':s.dec==='Reject'?'#cf2236':'#1b1e23'):'#1b1e23';T(v[j],a=='c'?x+w/2:x+1.5,y,{s:8.3,b:j==9||j==0,c,a:a=='c'?'center':'left'});x+=w});y+=5.6});
-  y+=4;if(y>ph-60){doc.addPage([pw,ph]);y=18}
-  const lo=st.filter(s=>s.pc!=null&&s.pc<.75).sort((a,b)=>a.pc-b.pc).map(s=>s.i+1);
-  T('Least mastered items (below 75% correct):',M,y,{b:1});y+=5;doc.setFont('helvetica','normal');doc.setFontSize(9);
-  const lines=doc.splitTextToSize(lo.length?lo.join(', '):'None',W);doc.text(lines,M,y);y+=lines.length*4.5+3;
-  T('Legend: p = facility index (0.81-1.00 very easy, 0.61-0.80 easy, 0.41-0.60 average, 0.21-0.40 difficult, 0-0.20 very difficult). D = discrimination index',M,y,{s:7.5,c:'#555555'});y+=3.8;
-  T('(0.40+ excellent, 0.30-0.39 reasonably good, 0.20-0.29 marginal, 0.19 and below poor). Mastery: M, CAM, MTM, AM, LM, VLM, ANM per the DepEd MPS scale.',M,y,{s:7.5,c:'#555555'});y+=12;
-  if(y>ph-30){doc.addPage([pw,ph]);y=24}
-  const sig=[['Prepared by:',rp.t,'Teacher'],['Checked by:',rp.c,''],['Noted by:',rp.n,'']],cw=W/3;
-  sig.forEach(([l,n,r],i)=>{const x=M+i*cw;T(l,x,y,{s:9,c:'#555555'});doc.setDrawColor('#1b1e23');doc.line(x,y+12,x+cw-8,y+12);if(n)T(n,x+(cw-8)/2,y+10.5,{b:1,s:9,a:'center'});if(r)T(r,x+(cw-8)/2,y+16,{s:8,a:'center',c:'#555555'})});
+  const top=title=>{y=pdfLetterhead(doc,T,pw,y);y+=3;T(title,pw/2,y,{b:1,s:13,a:'center'});y+=6;
+    const info=[['Grade and section',rp.sec||cfg.sub||'-'],['Subject area',rp.subj||'-'],['Term',rp.q||'-'],['School year',rp.sy||'-'],['Exam',cfg.title||'-'],['No. of examinees',ok.length]];
+    info.forEach(([k,v],i)=>{const col=i%2,x=M+col*(W/2);T(k+':',x,y,{c:'#555555'});T(doc.splitTextToSize(String(v),W/2-40)[0],x+34,y,{b:1});if(col)y+=5});y+=2;doc.setDrawColor('#bbbbbb');doc.line(M,y,pw-M,y);y+=6};
+  const newPage=()=>{doc.addPage([pw,ph]);y=16};
+  if(fmt!=='adv'){
+    top('ITEM ANALYSIS');
+    const cols=[['Item placement',32,'c'],['No. of correct responses',44,'c'],['% of correct responses',44,'c'],['Remarks',0,'l']];cols[3][1]=W-120;
+    const head=()=>{doc.setFillColor('#1b1e23');doc.rect(M,y-4,W,6.5,'F');let x=M;cols.forEach(([h,w,a])=>{T(h,a=='c'?x+w/2:x+2,y,{b:1,s:8.5,c:'#ffffff',a:a=='c'?'center':'left'});x+=w});y+=6.5};
+    head();let tc=0;
+    st.forEach((s,i)=>{if(y>ph-22){newPage();head()}
+      if(i%2){doc.setFillColor('#f3f1eb');doc.rect(M,y-4,W,5.6,'F')}
+      const pct=s.pc==null?null:s.pc*100,mm=mastery(pct),c=s.key==null?0:s.cnt[s.key];tc+=c;
+      const v=[s.i+1,s.key==null?'-':c,pct==null?'-':Math.round(pct),mm?mm[1]:'No key set'];
+      let x=M;cols.forEach(([h,w,a],j)=>{T(v[j],a=='c'?x+w/2:x+2,y,{s:8.8,b:j==0,a:a=='c'?'center':'left'});x+=w});y+=5.6});
+    doc.setDrawColor('#1b1e23');doc.line(M,y-3.6,pw-M,y-3.6);T('Total',M+16,y+0.6,{b:1,s:8.8,a:'center'});T(tc,M+32+22,y+0.6,{b:1,s:8.8,a:'center'});y+=7;
+    if(y>ph-40)newPage();
+    T('MPS: '+S.mps.toFixed(2)+'%   ('+(m?m[1]:'-')+')      Mean: '+S.m.toFixed(2)+' / '+S.t+'      SD: '+S.sd.toFixed(2),M,y,{s:9});y+=5;
+    const L=scale();T('Remarks ('+scaleName()+'): '+L.map((mm,i)=>rangeTxt(L,i).replace(' – ','-')+' '+mm[1]).join(', ')+'.',M,y,{s:7.5,c:'#555555'});y+=12;
+    if(fmt==='simple'){if(y>ph-30)newPage();pdfSign(doc,T,M,W,y)}
+  }
+  if(fmt!=='simple'){
+    if(fmt==='both')newPage();
+    top(fmt==='both'?'ITEM ANALYSIS: DIFFICULTY AND DISCRIMINATION':'ITEM ANALYSIS REPORT');
+    const nd=d=>st.filter(s=>s.dec===d).length,g=st[0].g;
+    const sum=[['Mean score',S.m.toFixed(2)+' / '+S.t],['Standard deviation',S.sd.toFixed(2)],['Highest / lowest score',S.hi+' / '+S.lo],['Mean percentage score (MPS)',S.mps.toFixed(2)+'%'],['Descriptive equivalent',m?m[1]:'-'],['KR-20 reliability',R==null?'-':R.toFixed(2)+' ('+relL(R)+')'],['Upper / lower group',Math.round((+cfg.gp||.27)*100)+'% each ('+g+' students)'],['Items: retain / revise / reject',nd('Retain')+' / '+nd('Revise')+' / '+nd('Reject')]];
+    sum.forEach(([k,v],i)=>{const col=i%2,x=M+col*(W/2);T(k+':',x,y,{c:'#555555'});T(v,x+48,y,{b:1});if(col)y+=5});if(sum.length%2)y+=5;y+=4;
+    const cols=[['Item',11,'c'],['Key',10,'c'],['Upper',13,'c'],['Lower',13,'c'],['p',12,'c'],['Difficulty',24,'l'],['D',12,'c'],['Discrimination',27,'l'],['Mastery',28,'l'],['Decision',0,'l']];
+    const fixed=cols.reduce((a,c)=>a+c[1],0);cols[cols.length-1][1]=W-fixed;
+    const head=()=>{doc.setFillColor('#1b1e23');doc.rect(M,y-4,W,6.5,'F');let x=M;cols.forEach(([h,w,a])=>{T(h,a=='c'?x+w/2:x+1.5,y,{b:1,s:8,c:'#ffffff',a:a=='c'?'center':'left'});x+=w});y+=6.5};
+    head();
+    st.forEach((s,i)=>{if(y>ph-22){newPage();head()}
+      if(i%2){doc.setFillColor('#f3f1eb');doc.rect(M,y-4,W,5.6,'F')}
+      const mm=mastery(s.pc==null?null:s.pc*100);
+      const v=[s.i+1,s.key==null?'-':LET[s.key],s.D==null?'-':s.RU+'/'+s.g,s.D==null?'-':s.RL+'/'+s.g,s.p==null?'-':s.p.toFixed(2),s.p==null?'-':diffL(s.p),s.D==null?'-':s.D.toFixed(2),s.D==null?'-':discL(s.D),mm?Math.round(s.pc*100)+'% '+mm[2]:'-',s.dec||'-'];
+      let x=M;cols.forEach(([h,w,a],j)=>{const c=j==9?(s.dec==='Retain'?'#0f7a4b':s.dec==='Revise'?'#a65300':s.dec==='Reject'?'#cf2236':'#1b1e23'):'#1b1e23';T(v[j],a=='c'?x+w/2:x+1.5,y,{s:8.3,b:j==9||j==0,c,a:a=='c'?'center':'left'});x+=w});y+=5.6});
+    y+=4;if(y>ph-60)newPage();
+    const lo=st.filter(s=>s.pc!=null&&s.pc<.75).sort((a,b)=>a.pc-b.pc).map(s=>s.i+1);
+    T('Least mastered items (below 75% correct):',M,y,{b:1});y+=5;doc.setFont('helvetica','normal');doc.setFontSize(9);
+    const lines=doc.splitTextToSize(lo.length?lo.join(', '):'None',W);doc.text(lines,M,y);y+=lines.length*4.5+3;
+    T('Legend: p = facility index (0.81-1.00 very easy, 0.61-0.80 easy, 0.41-0.60 average, 0.21-0.40 difficult, 0-0.20 very difficult). D = discrimination index',M,y,{s:7.5,c:'#555555'});y+=3.8;
+    T('(0.40+ excellent, 0.30-0.39 reasonably good, 0.20-0.29 marginal, 0.19 and below poor). Mastery codes: '+scale().map(x=>x[2]+' '+x[1]).join(', ')+'.',M,y,{s:7.5,c:'#555555'});y+=12;
+    if(y>ph-30)newPage();
+    pdfSign(doc,T,M,W,y);
+  }
   const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);T('IKAW CHECK BI  |  Page '+i+' of '+pages,pw/2,ph-8,{s:7.5,c:'#888888',a:'center'})}
   return doc.output('arraybuffer');
 }
@@ -917,15 +1076,256 @@ const inClaude=!!(window.claude&&window.claude.use);
 async function save2(name,data,btn){
   if(dl){try{await dl.save({filename:name,data});toast('Saved '+name)}catch(e){if(e&&e.code&&e.code!=='declined'){btn.textContent='Download not available here'}}return}
   if(inClaude)return;
-  const ext=name.split('.').pop(),type=ext=='pdf'?'application/pdf':'text/csv;charset=utf-8',u=URL.createObjectURL(new Blob([ext=='csv'?'\ufeff'+data:data],{type})),a=document.createElement('a');
+  const ext=name.split('.').pop(),type={pdf:'application/pdf',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',json:'application/json'}[ext]||'text/csv;charset=utf-8',u=URL.createObjectURL(new Blob([ext=='csv'?'\ufeff'+data:data],{type})),a=document.createElement('a');
   a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it into Excel or Google Sheets.')}catch(e){toast('Copying is blocked here.')}}
 
+
+/* ---------- Excel (.xlsx) writer: no library needed ---------- */
+const XL=(()=>{
+  const crcT=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcT[n]=c>>>0}
+  const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+  const enc=new TextEncoder();
+  function zip(files){const parts=[],cd=[];let off=0;
+    files.forEach(f=>{const nb=enc.encode(f.name),db=enc.encode(f.data),c=crc(db),h=new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+      parts.push(new Uint8Array(h.buffer),nb,db);
+      const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(14,0x21,true);e.setUint32(16,c,true);e.setUint32(20,db.length,true);e.setUint32(24,db.length,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);
+      cd.push(new Uint8Array(e.buffer),nb);off+=30+nb.length+db.length});
+    const cl=cd.reduce((a,b)=>a+b.length,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cl,true);end.setUint32(16,off,true);
+    const all=[...parts,...cd,new Uint8Array(end.buffer)],out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;all.forEach(a=>{out.set(a,p);p+=a.length});return out.buffer}
+  const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const x=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+  function sheetXML(sh){
+    const rows=sh.rows.map((r,ri)=>`<row r="${ri+1}">`+(r||[]).map((c,ci)=>{if(c==null||c==='')return'';if(typeof c!=='object')c={v:c};const ref=col(ci)+(ri+1),st=c.s?` s="${c.s}"`:'';
+      if(c.f!=null)return`<c r="${ref}"${st}${typeof c.v==='string'?' t="str"':''}><f>${x(c.f)}</f>${c.v!=null&&c.v!==''?`<v>${x(c.v)}</v>`:''}</c>`;
+      if(c.v==null||c.v==='')return`<c r="${ref}"${st}/>`;
+      if(typeof c.v==='number'&&isFinite(c.v))return`<c r="${ref}"${st}><v>${c.v}</v></c>`;
+      return`<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${x(c.v)}</t></is></c>`}).join('')+'</row>').join('');
+    const cols=sh.widths?`<cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`:'';
+    const mg=sh.merges&&sh.merges.length?`<mergeCells count="${sh.merges.length}">${sh.merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:'';
+    return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>${cols}<sheetData>${rows}</sheetData>${mg}<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="${sh.paper||1}" orientation="${sh.land?'landscape':'portrait'}" fitToWidth="1" fitToHeight="0"/></worksheet>`}
+  const STY=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><i/><sz val="9"/><color rgb="FF555555"/><name val="Calibri"/></font></fonts>
+<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3864"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="13">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="2" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="2" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  function book(sheets){const used=new Set();sheets.forEach(sh=>{let n=String(sh.name||'Sheet').replace(/[\[\]:*?\/\\]/g,' ').trim().slice(0,31)||'Sheet',b=n,k=2;while(used.has(n.toLowerCase()))n=(b.slice(0,28)+' '+k++);used.add(n.toLowerCase());sh.name=n});
+    const f=[{name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`},
+      {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+      {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((sh,i)=>`<sheet name="${x(sh.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`},
+      {name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+      {name:'xl/styles.xml',data:STY},...sheets.map((sh,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:sheetXML(sh)}))];
+    return zip(f)}
+  return{book,col};
+})();
+/* sheet helpers: S = style index */
+const S={b:1,title:2,ctr:3,hd:4,tl:5,tc:6,tn:7,sl:8,sn:9,note:10,bc:11,sc:12};
+function xlHead(nc,title,info,joined){const rp=cfg.rep||{},rows=[],merges=[],L=XL.col(nc-1);
+  const line=(v,s)=>{rows.push([{v,s}]);merges.push(`A${rows.length}:${L}${rows.length}`)};
+  line('Republic of the Philippines',S.ctr);line('DEPARTMENT OF EDUCATION',S.bc);[rp.region,rp.div,rp.dist].filter(Boolean).forEach(t=>line(t,S.ctr));
+  if(rp.school)line(String(rp.school).toUpperCase(),S.bc);if(rp.addr)line(rp.addr,S.ctr);rows.push([]);line(title,S.title);rows.push([]);
+  (info||[]).forEach(([k,v])=>{if(joined){rows.push([{v:k+' '+v,s:S.b}]);merges.push(`A${rows.length}:${L}${rows.length}`)}else rows.push([{v:k,s:S.b},{v}])});if(info&&info.length)rows.push([]);
+  return{rows,merges}}
+function xlSign(rows,merges,nc){const rp=cfg.rep||{},sig=[['Prepared by:',rp.t,rp.tp],rp.c?['Checked by:',rp.c,rp.cp]:null,['Noted by:',rp.n,rp.np]].filter(Boolean);
+  rows.push([],[]);const w=Math.max(1,Math.floor(nc/sig.length)),r0=rows.length;rows.push([],[],[],[]);
+  sig.forEach(([l,n,p],i)=>{const c=i*w;rows[r0][c]={v:l};rows[r0+2][c]={v:n?String(n).toUpperCase():'____________________',s:S.b};rows[r0+3][c]={v:p||''};
+    if(w>1){[r0+2,r0+3].forEach(r=>merges.push(`${XL.col(c)}${r+1}:${XL.col(c+w-1)}${r+1}`))}})}
+const remarkF=ref=>{const L=scale();let f='"'+L[L.length-1][1]+'"';for(let i=L.length-2;i>=0;i--)f=`IF(${ref}>=${L[i][0]},"${L[i][1]}",${f})`;return f};
+function itemsXLSX(){const st=itemStats(),ok=okSheets(),rp=cfg.rep||{},S0=summary(ok),R=kr20(ok);
+  const info=[['Grade/Section:',rp.sec||cfg.sub||''],['Term:',rp.q||''],['Subject Area:',rp.subj||''],['School Year:',rp.sy||''],['Exam:',cfg.title||''],['No. of Examinees:',ok.length]];
+  const A=xlHead(4,'ITEM ANALYSIS',info),rows=A.rows,merges=A.merges,nRow=rows.length-1;
+  rows.push([{v:'Item Placement',s:S.hd},{v:'No. of Correct Response',s:S.hd},{v:'% of Correct Response',s:S.hd},{v:'Remarks',s:S.hd}]);const r1=rows.length+1;
+  st.forEach(s=>{const r=rows.length+1,c=s.key==null?'':s.cnt[s.key],pct=s.pc==null?'':Math.round(s.pc*100),mm=mastery(s.pc==null?null:s.pc*100);
+    rows.push([{v:s.i+1,s:S.tc},{v:c,s:S.tc},s.key==null?{v:'',s:S.tc}:{f:`ROUND((B${r}/$B$${nRow})*100,0)`,v:pct,s:S.tc},s.key==null?{v:'No key set',s:S.tl}:{f:remarkF('C'+r),v:mm?mm[1]:'',s:S.tl}])});
+  const r2=rows.length;rows.push([{v:'Total',s:S.sc},{f:`SUM(B${r1}:B${r2})`,v:st.reduce((a,s)=>a+(s.key==null?0:s.cnt[s.key]),0),s:S.sc},{v:'',s:S.sc},{v:'',s:S.sc}]);
+  rows.push([]);const m=mastery(S0.mps);rows.push([{v:'MPS:',s:S.b},{v:+S0.mps.toFixed(2)},{v:m?m[1]:''}]);rows.push([{v:'Mastery scale:',s:S.b},{v:scaleName()}]);
+  xlSign(rows,merges,4);
+  const sh1={name:'Item Analysis',rows,merges,widths:[16,24,24,34]};
+  const adv=[['Item','Key','Upper correct','Lower correct','Group size','Facility index p','Difficulty','Discrimination index D','Discrimination','Percent correct','Mastery level','Decision',...LET.slice(0,cfg.ch),'Blank or double','Distractor notes'].map(v=>({v,s:S.hd}))];
+  st.forEach(s=>{const mm=mastery(s.pc==null?null:s.pc*100);adv.push([s.i+1,s.key==null?'':LET[s.key],s.D==null?'':s.RU,s.D==null?'':s.RL,s.D==null?'':s.g,s.p==null?'':+s.p.toFixed(2),s.p==null?'':diffL(s.p),s.D==null?'':+s.D.toFixed(2),s.D==null?'':discL(s.D),s.pc==null?'':+(s.pc*100).toFixed(1),mm?mm[1]:'',s.dec||'',...s.cnt,s.blank+s.dbl,s.dis.join('; ')].map((v,j)=>({v,s:j>=14+cfg.ch-4?S.tl:S.tc})))});
+  adv.push([],[{v:'Examinees',s:S.b},ok.length],[{v:'Mean',s:S.b},+S0.m.toFixed(2)],[{v:'SD',s:S.b},+S0.sd.toFixed(2)],[{v:'MPS',s:S.b},+S0.mps.toFixed(2)],[{v:'KR-20',s:S.b},R==null?'':+R.toFixed(2)]);
+  const sh2={name:'Advanced',rows:adv,widths:[7,6,9,9,8,10,13,13,16,10,28,10,...Array(cfg.ch).fill(6),10,34],land:1};
+  const sc=[[{v:'Class No.',s:S.hd},{v:'Name',s:S.hd},{v:'RS',s:S.hd},{v:'PS',s:S.hd}]];const t=S0.t;
+  [...ok].sort((a,b)=>(a.cls??999)-(b.cls??999)).forEach(s=>{const r=sc.length+1,rs=scoreOf(s)[0];sc.push([{v:s.cls??'',s:S.tc},{v:nameOf(s)||s.file,s:S.tl},{v:rs,s:S.tc},{f:`ROUND(C${r}/${t||1}*100,2)`,v:t?+(rs/t*100).toFixed(2):0,s:S.tn}])});
+  const sh3={name:'Scores',rows:sc,widths:[10,34,8,10]};
+  return XL.book([sh1,sh2,sh3])}
+
+/* ---------- test results: saved records ---------- */
+const RKEY='ikawcheck.records.v1';
+function rload(){let v=null;try{v=JSON.parse(localStorage.getItem(RKEY))}catch(e){}v=v&&typeof v==='object'?v:{};v.list=Array.isArray(v.list)?v.list:[];v.enrol=v.enrol||{};v.mode=v.mode||'subj';if(v.bands==null)v.bands='90, 85, 80, 75, 70';return v}
+let REC=rload();
+const rsave=()=>{try{localStorage.setItem(RKEY,JSON.stringify(REC))}catch(e){toast('Storage is full. Export and delete old results.')}};
+const norm=v=>String(v??'').trim().replace(/\s+/g,' ');
+const low=v=>norm(v).toLowerCase();
+const r2d=v=>Math.round(v*100)/100;
+const fmt2=v=>v==null||isNaN(v)?'—':(Math.round(v*100)/100).toString();
+function cuts(){const c=[...new Set(String(REC.bands||'').split(/[,;\s]+/).map(Number).filter(v=>isFinite(v)&&v>0&&v<=100))].sort((a,b)=>b-a);return c.length?c:[90,85,80,75,70]}
+function bandLabels(c){return[...c.map((v,i)=>i===0?`${v}–100`:`${v}–${c[i-1]-1}`),`Below ${c[c.length-1]}`]}
+function bandCount(ps,c){const n=new Array(c.length+1).fill(0);ps.forEach(p=>{const q=Math.round(p),i=c.findIndex(v=>q>=v);n[i<0?c.length:i]++});return n}
+function rstat(r){const rs=r.rows.map(x=>x.rs),n=rs.length,it=r.items||0,ps=rs.map(v=>it?v/it*100:0),tot=rs.reduce((a,b)=>a+b,0),mean=n?tot/n:0,sd=n?Math.sqrt(rs.reduce((a,b)=>a+(b-mean)**2,0)/n):0,mps=it?mean/it*100:0,pass=ps.filter(p=>p>=75).length,en=+REC.enrol[low(r.sec)]||n;
+  return{n,it,ps,tot,mean,sd,mps,pass,en,hi:n?Math.max(...rs):0,lo:n?Math.min(...rs):0}}
+function sameItems(list){return list.every(r=>r.items===list[0].items)}
+
+function renderRecords(){
+  const ok=okSheets(),rp=cfg.rep||{};
+  $('#rc_info').textContent=ok.length?`${ok.length} papers checked · ${scoreOf(ok[0])[1]} items`:'No papers checked';
+  [['rc_subj',rp.subj],['rc_sec',rp.sec||''],['rc_term',rp.q],['rc_sy',rp.sy]].forEach(([id,v])=>{const el=$('#'+id);if(!el.value&&v)el.value=v});
+  $('#rc_bands').value=REC.bands;
+  const list=REC.list;
+  $('#rc_list').innerHTML=list.length?`<thead><tr><th>Subject</th><th>Grade and section</th><th>Term</th><th class="num">Items</th><th class="num">Learners</th><th class="num">MPS</th><th>Saved</th><th></th></tr></thead><tbody>`+
+    [...list].sort((a,b)=>low(a.subj).localeCompare(low(b.subj))||low(a.sec).localeCompare(low(b.sec))).map(r=>{const t=rstat(r);return`<tr><td>${esc(r.subj)}</td><td>${esc(r.sec)}</td><td>${esc(r.term||'—')}</td><td class="num">${r.items}</td><td class="num">${t.n}</td><td class="num">${t.mps.toFixed(2)}</td><td>${esc(new Date(r.at).toLocaleDateString())}</td><td><button class="btn mini" data-rdel="${r.id}">Delete</button></td></tr>`}).join('')+'</tbody>'
+    :'<tbody><tr><td class="empty"><b>No saved results yet</b>Check papers, then tap Save results above.</td></tr></tbody>';
+  const subj=REC.mode==='subj';$('#rm_subj').setAttribute('aria-pressed',subj);$('#rm_sec').setAttribute('aria-pressed',!subj);$('#rc_pickl').textContent=subj?'Subject':'Grade and section';
+  const terms=[...new Map(list.map(r=>[low(r.term),norm(r.term)])).values()];
+  const tsel=$('#rc_tpick'),tcur=REC.tpick!=null&&terms.some(t=>low(t)===low(REC.tpick))?REC.tpick:(terms[0]??'');
+  tsel.innerHTML=terms.length?terms.map(t=>`<option value="${esc(t)}"${low(t)===low(tcur)?' selected':''}>${esc(t||'(no term)')}</option>`).join(''):'<option value="">—</option>';
+  const inT=list.filter(r=>low(r.term)===low(tcur)),opts=[...new Map(inT.map(r=>{const k=subj?r.subj:r.sec;return[low(k),norm(k)]})).values()].sort((a,b)=>a.localeCompare(b));
+  const pcur=REC.pick!=null&&opts.some(o=>low(o)===low(REC.pick))?REC.pick:(opts[0]??'');
+  $('#rc_pick').innerHTML=opts.length?opts.map(o=>`<option value="${esc(o)}"${low(o)===low(pcur)?' selected':''}>${esc(o)}</option>`).join(''):'<option value="">—</option>';
+  const recs=inT.filter(r=>low(subj?r.subj:r.sec)===low(pcur));
+  $('#rc_out').innerHTML=!recs.length?'':subj?viewSubject(pcur,tcur,recs):viewSection(pcur,tcur,recs);
+}
+function viewSubject(subj,term,recs){recs=[...recs].sort((a,b)=>low(a.sec).localeCompare(low(b.sec),undefined,{numeric:true}));const c=cuts(),bl=bandLabels(c);
+  const all=recs.flatMap(r=>r.rows.map(x=>({rs:x.rs,it:r.items}))),N=all.length,same=sameItems(recs);
+  const T=recs.map(r=>({r,t:rstat(r)})),en=T.reduce((a,x)=>a+x.t.en,0),pass=T.reduce((a,x)=>a+x.t.pass,0),psAll=all.map(x=>x.it?x.rs/x.it*100:0),mpsAll=N?psAll.reduce((a,b)=>a+b,0)/N:0;
+  const mAll=N?all.reduce((a,x)=>a+x.rs,0)/N:0,sdAll=N?Math.sqrt(all.reduce((a,x)=>a+(x.rs-mAll)**2,0)/N):0,mm=mastery(mpsAll);
+  let h=`<div class="card"><div class="ch"><h2>${esc(subj)}: summary across sections</h2><div class="row"><button class="btn mini p" id="rc_xl">Download Excel (.xlsx)</button></div></div><p class="note" style="margin-top:-6px">${esc(term||'')} · ${scaleName()}</p>
+  <div class="tbl scroll"><table class="tr2"><thead><tr><th>Grade and section</th><th class="num">Enrolment</th><th class="num">Tested</th><th class="num">% tested</th><th class="num">Items</th><th class="num">Mean</th><th class="num">SD</th><th class="num">MPS</th><th>Mastery level</th><th class="num">≥75%</th><th class="num">% ≥75%</th><th class="num">Highest</th><th class="num">Lowest</th></tr></thead><tbody>`+
+  T.map(({r,t})=>{const m=mastery(t.mps);return`<tr><td>${esc(r.sec)}</td><td class="num"><input class="en" data-en="${esc(low(r.sec))}" value="${t.en}" inputmode="numeric" aria-label="Enrolment of ${esc(r.sec)}"></td><td class="num">${t.n}</td><td class="num">${t.en?fmt2(t.n/t.en*100):'—'}</td><td class="num">${r.items}</td><td class="num">${fmt2(t.mean)}</td><td class="num">${fmt2(t.sd)}</td><td class="num"><b>${fmt2(t.mps)}</b></td><td>${m?`<span class="rmk ${mTone(t.mps)}">${m[1]}</span>`:''}</td><td class="num">${t.pass}</td><td class="num">${t.n?fmt2(t.pass/t.n*100):'—'}</td><td class="num">${t.hi}</td><td class="num">${t.lo}</td></tr>`}).join('')+
+  `<tr class="sum"><td>All sections</td><td class="num">${en}</td><td class="num">${N}</td><td class="num">${en?fmt2(N/en*100):'—'}</td><td class="num">${same?recs[0].items:'varies'}</td><td class="num">${same?fmt2(mAll):'—'}</td><td class="num">${same?fmt2(sdAll):'—'}</td><td class="num"><b>${fmt2(mpsAll)}</b></td><td>${mm?mm[1]:''}</td><td class="num">${pass}</td><td class="num">${N?fmt2(pass/N*100):'—'}</td><td></td><td></td></tr></tbody></table></div></div>`;
+  h+=`<div class="card"><div class="ch"><h2>Score distribution</h2><p>Learners per percentage score band</p></div><div class="tbl scroll"><table class="tr2"><thead><tr><th>Grade and section</th>${bl.map(b=>`<th class="num">${b}</th>`).join('')}<th class="num">Total</th></tr></thead><tbody>`+
+    T.map(({r,t})=>{const n=bandCount(t.ps,c);return`<tr><td>${esc(r.sec)}</td>${n.map(v=>`<td class="num">${v}</td>`).join('')}<td class="num"><b>${t.n}</b></td></tr>`}).join('')+
+    `<tr class="sum"><td>All sections</td>${bandCount(psAll,c).map(v=>`<td class="num">${v}</td>`).join('')}<td class="num">${N}</td></tr></tbody></table></div></div>`;
+  h+=T.map(({r,t})=>`<details class="card"><summary class="sm">${esc(r.sec)}: ${t.n} learners, MPS ${fmt2(t.mps)}</summary><div class="tbl scroll" style="margin-top:12px"><table class="tr2"><thead><tr><th class="num">No.</th><th>Name</th><th class="num">RS</th><th class="num">PS</th></tr></thead><tbody>`+
+    r.rows.map((x,i)=>`<tr><td class="num">${x.cls??i+1}</td><td class="nm">${esc(x.name)}</td><td class="num">${x.rs}</td><td class="num">${fmt2(r.items?x.rs/r.items*100:0)}</td></tr>`).join('')+
+    `</tbody></table></div></details>`).join('');
+  return h}
+function learnersOf(recs){const map=new Map();recs.forEach(r=>r.rows.forEach(x=>{const k=x.cls!=null?'c'+x.cls:'n'+low(x.name);if(!map.has(k))map.set(k,{cls:x.cls,name:x.name,rs:{}});const L=map.get(k);if(!L.name&&x.name)L.name=x.name;L.rs[r.id]=x.rs}));
+  return[...map.values()].sort((a,b)=>(a.cls??999)-(b.cls??999)||low(a.name).localeCompare(low(b.name)))}
+function viewSection(sec,term,recs){recs=[...recs].sort((a,b)=>low(a.subj).localeCompare(low(b.subj)));const c=cuts(),bl=bandLabels(c),Ls=learnersOf(recs),en=+REC.enrol[low(sec)]||Ls.length;
+  const T=recs.map(r=>({r,t:rstat(r)}));
+  let h=`<div class="card"><div class="ch"><h2>${esc(sec)}: test results</h2><div class="row"><button class="btn mini p" id="rc_xl">Download Excel (.xlsx)</button></div></div><p class="note" style="margin-top:-6px">${esc(term||'')} · RS = raw score, PS = percentage score · ${scaleName()}</p>
+  <div class="tbl scroll"><table class="tr2"><thead><tr><th rowspan="2" class="num">No.</th><th rowspan="2">Name</th>${recs.map(r=>`<th colspan="2" class="grp">${esc(r.subj)}</th>`).join('')}</tr><tr>${recs.map(()=>'<th class="num bl">RS</th><th class="num">PS</th>').join('')}</tr></thead><tbody>`+
+  Ls.map((L,i)=>`<tr><td class="num">${L.cls??i+1}</td><td class="nm">${esc(L.name)}</td>${recs.map(r=>{const v=L.rs[r.id];return v==null?'<td class="num bl">—</td><td class="num">—</td>':`<td class="num bl">${v}</td><td class="num">${fmt2(r.items?v/r.items*100:0)}</td>`}).join('')}</tr>`).join('');
+  const row=(lab,f,cls='')=>`<tr class="sum"><td></td><td>${lab}</td>${T.map(x=>f(x)).join('')}</tr>`;
+  const two=(a,b)=>`<td class="num bl">${a}</td><td class="num">${b}</td>`;
+  h+=row('Total raw score',({t})=>two(t.tot,''))+
+    `<tr class="sum"><td></td><td>No. of enrolment</td><td class="num bl" colspan="${2*T.length}" style="text-align:left"><input class="en" data-en="${esc(low(sec))}" value="${en}" inputmode="numeric" aria-label="Enrolment"></td></tr>`+
+    row('No. of learners tested',({t})=>two('',t.n))+row('% of learners tested',({t})=>two('',en?fmt2(t.n/en*100):'—'))+
+    row('MPS',({t})=>two('',`<b>${fmt2(t.mps)}</b>`))+row('Mastery level',({t})=>{const m=mastery(t.mps);return`<td class="bl" colspan="2" style="white-space:normal">${m?m[1]:''}</td>`})+
+    row('No. achieving 75% PL',({t})=>two('',t.pass))+row('% achieving 75% PL',({t})=>two('',t.n?fmt2(t.pass/t.n*100):'—'))+
+    row('Mean',({t})=>two(fmt2(t.mean),''))+row('Standard deviation',({t})=>two(fmt2(t.sd),''))+row('Total test items',({r})=>two(r.items,''))+'</tbody></table></div></div>';
+  h+=`<div class="card"><div class="ch"><h2>Score distribution</h2><p>Learners per percentage score band, by subject</p></div><div class="tbl scroll"><table class="tr2"><thead><tr><th>Subject</th>${bl.map(b=>`<th class="num">${b}</th>`).join('')}<th class="num">Total</th></tr></thead><tbody>`+
+    T.map(({r,t})=>`<tr><td>${esc(r.subj)}</td>${bandCount(t.ps,c).map(v=>`<td class="num">${v}</td>`).join('')}<td class="num"><b>${t.n}</b></td></tr>`).join('')+'</tbody></table></div></div>';
+  return h}
+
+/* Excel exports for test results */
+function xlSubject(subj,term,recs){recs=[...recs].sort((a,b)=>low(a.sec).localeCompare(low(b.sec),undefined,{numeric:true}));const c=cuts(),bl=bandLabels(c),rp=cfg.rep||{};
+  const nc=13,A=xlHead(nc,'TEST RESULTS SUMMARY',[['Subject:',subj],['Term:',term||''],['School Year:',rp.sy||''],['Mastery scale:',scaleName()]]),rows=A.rows,merges=A.merges;
+  rows.push(['Grade and Section','Enrolment','No. Tested','% Tested','Total Items','Mean','SD','MPS','Mastery Level','No. Achieving 75% PL','% Achieving 75% PL','Highest','Lowest'].map(v=>({v,s:S.hd})));
+  let EN=0,N=0,P=0;const psAll=[];
+  recs.forEach(r=>{const t=rstat(r),m=mastery(t.mps);EN+=t.en;N+=t.n;P+=t.pass;psAll.push(...t.ps);
+    rows.push([{v:r.sec,s:S.tl},{v:t.en,s:S.tc},{v:t.n,s:S.tc},{v:t.en?r2d(t.n/t.en*100):'',s:S.tn},{v:r.items,s:S.tc},{v:r2d(t.mean),s:S.tn},{v:r2d(t.sd),s:S.tn},{v:r2d(t.mps),s:S.tn},{v:m?m[1]:'',s:S.tl},{v:t.pass,s:S.tc},{v:t.n?r2d(t.pass/t.n*100):'',s:S.tn},{v:t.hi,s:S.tc},{v:t.lo,s:S.tc}])});
+  const mps=psAll.length?psAll.reduce((a,b)=>a+b,0)/psAll.length:0,m=mastery(mps);
+  rows.push([{v:'All sections',s:S.sl},{v:EN,s:S.sc},{v:N,s:S.sc},{v:EN?r2d(N/EN*100):'',s:S.sn},{v:'',s:S.sc},{v:'',s:S.sc},{v:'',s:S.sc},{v:r2d(mps),s:S.sn},{v:m?m[1]:'',s:S.sl},{v:P,s:S.sc},{v:N?r2d(P/N*100):'',s:S.sn},{v:'',s:S.sc},{v:'',s:S.sc}]);
+  rows.push([],[{v:'SCORE DISTRIBUTION (learners per percentage score band)',s:S.b}]);
+  rows.push([{v:'Grade and Section',s:S.hd},...bl.map(v=>({v,s:S.hd})),{v:'Total',s:S.hd}]);
+  recs.forEach(r=>{const t=rstat(r);rows.push([{v:r.sec,s:S.tl},...bandCount(t.ps,c).map(v=>({v,s:S.tc})),{v:t.n,s:S.sc}])});
+  rows.push([{v:'All sections',s:S.sl},...bandCount(psAll,c).map(v=>({v,s:S.sc})),{v:N,s:S.sc}]);
+  xlSign(rows,merges,nc);
+  const sheets=[{name:'Summary',rows,merges,widths:[24,11,10,10,10,9,9,9,28,13,13,9,9],land:1}];
+  recs.forEach(r=>sheets.push(xlLearners(r.sec,[r],term)));
+  return XL.book(sheets)}
+function xlLearners(sec,recs,term){const rp=cfg.rep||{},Ls=learnersOf(recs),nc=2+2*recs.length,en=+REC.enrol[low(sec)]||Ls.length;
+  const info=[['Grade/Section:',sec],['Term:',term||''],['School Year:',rp.sy||'']];if(recs.length===1)info.splice(1,0,['Subject:',recs[0].subj]);
+  const A=xlHead(nc,'TEST RESULTS',info,true),rows=A.rows,merges=A.merges;
+  const h1=rows.length+1;rows.push([{v:'No.',s:S.hd},{v:'Name of Learner',s:S.hd},...recs.flatMap(r=>[{v:String(r.subj).toUpperCase(),s:S.hd},{v:'',s:S.hd}])]);
+  rows.push([{v:'',s:S.hd},{v:'',s:S.hd},...recs.flatMap(()=>[{v:'RS',s:S.hd},{v:'PS',s:S.hd}])]);
+  merges.push(`A${h1}:A${h1+1}`,`B${h1}:B${h1+1}`);recs.forEach((_,j)=>merges.push(`${XL.col(2+2*j)}${h1}:${XL.col(3+2*j)}${h1}`));
+  const d1=rows.length+1,d2=d1+Ls.length-1,sr=d2+1,itemsRow=sr+10;
+  Ls.forEach((L,i)=>{const r=rows.length+1;rows.push([{v:L.cls??i+1,s:S.tc},{v:L.name,s:S.tl},...recs.flatMap((rc,j)=>{const v=L.rs[rc.id],RS=XL.col(2+2*j),PS=XL.col(3+2*j);
+    return[{v:v??'',s:S.tc},{f:`IF(${RS}${r}="","",ROUND(${RS}${r}/${PS}$${itemsRow}*100,2))`,v:v==null?'':r2d(rc.items?v/rc.items*100:0),s:S.tn}]})])});
+  const lab=['TOTAL RAW SCORE','NO. OF ENROLMENT','NO. OF LEARNERS TESTED','% OF LEARNERS TESTED','MPS','MASTERY LEVEL','NO. ACHIEVING 75% PL','% ACHIEVING 75% PL','MEAN','STANDARD DEVIATION','TOTAL TEST ITEMS'];
+  lab.forEach((l,k)=>{const r=sr+k;const row=[{v:l,s:S.sl},{v:'',s:S.sl}];
+    recs.forEach((rc,j)=>{const t=rstat(rc),RS=XL.col(2+2*j),PS=XL.col(3+2*j),rg=`${RS}${d1}:${RS}${d2}`,pg=`${PS}${d1}:${PS}${d2}`,m=mastery(t.mps);
+      const cell=[
+        [{f:`SUM(${rg})`,v:t.tot,s:S.sc},{v:'',s:S.sc}],
+        [{v:'',s:S.sc},{v:en,s:S.sc}],
+        [{v:'',s:S.sc},{f:`COUNT(${rg})`,v:t.n,s:S.sc}],
+        [{v:'',s:S.sc},{f:`IF(${PS}${sr+1}=0,"",ROUND(${PS}${sr+2}/${PS}${sr+1}*100,2))`,v:en?r2d(t.n/en*100):'',s:S.sn}],
+        [{v:'',s:S.sc},{f:`IF(${PS}${sr+2}=0,"",ROUND(${RS}${sr}/${PS}${sr+2}/${PS}${itemsRow}*100,2))`,v:r2d(t.mps),s:S.sn}],
+        [{f:remarkF(`ROUND(${PS}${sr+4},0)`),v:m?m[1]:'',s:S.sl},{v:'',s:S.sl}],
+        [{v:'',s:S.sc},{f:`COUNTIF(${pg},">=75")`,v:t.pass,s:S.sc}],
+        [{v:'',s:S.sc},{f:`IF(${PS}${sr+2}=0,"",ROUND(${PS}${sr+6}/${PS}${sr+2}*100,2))`,v:t.n?r2d(t.pass/t.n*100):'',s:S.sn}],
+        [{f:`IF(${PS}${sr+2}=0,"",ROUND(AVERAGE(${rg}),2))`,v:r2d(t.mean),s:S.sn},{v:'',s:S.sc}],
+        [{f:`IF(${PS}${sr+2}=0,"",ROUND(STDEVP(${rg}),2))`,v:r2d(t.sd),s:S.sn},{v:'',s:S.sc}],
+        [{v:'',s:S.sc},{v:rc.items,s:S.sc}]][k];
+      row.push(...cell);if(k===5)merges.push(`${RS}${r}:${PS}${r}`)});
+    rows.push(row);merges.push(`A${r}:B${r}`)});
+  if(recs.length>1){const c=cuts(),bl=bandLabels(c);rows.push([],[{v:'SCORE DISTRIBUTION (learners per percentage score band)',s:S.b}]);
+    rows.push([{v:'Subject',s:S.hd},{v:'',s:S.hd},...bl.map(v=>({v,s:S.hd})),{v:'Total',s:S.hd}]);merges.push(`A${rows.length}:B${rows.length}`);
+    recs.forEach(rc=>{const t=rstat(rc);rows.push([{v:rc.subj,s:S.tl},{v:'',s:S.tl},...bandCount(t.ps,c).map(v=>({v,s:S.tc})),{v:t.n,s:S.sc}]);merges.push(`A${rows.length}:B${rows.length}`)})}
+  xlSign(rows,merges,nc);
+  return{name:recs.length===1?sec:'Test Results',rows,merges,widths:[6,34,...recs.flatMap(()=>[8,9])],land:recs.length>3}}
+
+/* records wiring */
+$('#rc_save').addEventListener('click',()=>{const ok=okSheets(),msg=$('#rc_msg');
+  if(!ok.length){msg.className='msg bad';msg.textContent='Check some papers first.';return}
+  const subj=norm($('#rc_subj').value),sec=norm($('#rc_sec').value),term=norm($('#rc_term').value),sy=norm($('#rc_sy').value);
+  if(!subj||!sec){msg.className='msg bad';msg.textContent='Type the subject and the grade and section.';return}
+  const items=scoreOf(ok[0])[1];if(!items){msg.className='msg bad';msg.textContent='Set the answer key first.';return}
+  const rows=[...ok].sort((a,b)=>(a.cls??999)-(b.cls??999)).map(s=>({cls:s.cls??null,name:norm(nameOf(s))||(s.cls!=null?'Class no. '+s.cls:s.file),rs:scoreOf(s)[0]}));
+  const same=REC.list.find(r=>low(r.subj)===low(subj)&&low(r.sec)===low(sec)&&low(r.term)===low(term));
+  if(same&&!confirm(`Results for ${subj}, ${sec}${term?', '+term:''} are already saved. Replace them?`))return;
+  const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),subj,sec,term,sy,title:cfg.title||'',items,rows};
+  if(same)REC.list[REC.list.indexOf(same)]=rec;else REC.list.push(rec);
+  REC.tpick=term;REC.pick=REC.mode==='subj'?subj:sec;rsave();
+  Object.assign(cfg.rep,{subj,sec,q:term,sy});save();['r_subj','r_sec','r_q','r_sy'].forEach(id=>{const el=$('#'+id);if(el)el.value=cfg.rep[{r_subj:'subj',r_sec:'sec',r_q:'q',r_sy:'sy'}[id]]||''});
+  msg.className='msg good';msg.textContent=`Saved ${rows.length} learners for ${subj}, ${sec}.`;renderRecords()});
+$('#rm_subj').addEventListener('click',()=>{REC.mode='subj';REC.pick=null;rsave();renderRecords()});
+$('#rm_sec').addEventListener('click',()=>{REC.mode='sec';REC.pick=null;rsave();renderRecords()});
+$('#rc_pick').addEventListener('change',e=>{REC.pick=e.target.value;rsave();renderRecords()});
+$('#rc_tpick').addEventListener('change',e=>{REC.tpick=e.target.value;REC.pick=null;rsave();renderRecords()});
+$('#rc_bands').addEventListener('change',e=>{REC.bands=e.target.value;rsave();renderRecords()});
+$('#rc_list').addEventListener('click',e=>{const b=e.target.closest('[data-rdel]');if(!b)return;const r=REC.list.find(x=>x.id===b.dataset.rdel);if(!r)return;
+  if(!confirm(`Delete the saved results for ${r.subj}, ${r.sec}${r.term?', '+r.term:''}? This cannot be undone.`))return;REC.list=REC.list.filter(x=>x!==r);rsave();renderRecords()});
+$('#rc_out').addEventListener('change',e=>{const i=e.target.closest('[data-en]');if(!i)return;const v=parseInt(i.value);if(v>0)REC.enrol[i.dataset.en]=v;else delete REC.enrol[i.dataset.en];rsave();renderRecords()});
+$('#rc_out').addEventListener('click',async e=>{if(!e.target.closest('#rc_xl'))return;const subj=REC.mode==='subj',pick=$('#rc_pick').value,term=$('#rc_tpick').value;
+  const recs=REC.list.filter(r=>low(r.term)===low(term)&&low(subj?r.subj:r.sec)===low(pick));if(!recs.length)return;
+  const data=subj?xlSubject(pick,term,recs):XL.book([xlLearners(pick,recs,term)]);
+  const nm=('Test results '+pick+(term?' '+term:'')).replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,70)+'.xlsx';
+  await save2(nm,data,e.target.closest('#rc_xl'))});
+$('#rc_exp').addEventListener('click',async e=>{if(!REC.list.length){toast('No saved results to export.');return}
+  const who=norm(cfg.rep.t)||'teacher';await save2(('IKAW CHECK BI saved results '+who).replace(/[^\p{L}\p{N} ._-]+/gu,' ').trim()+'.json',JSON.stringify({app:'IKAW CHECK BI',v:1,list:REC.list,enrol:REC.enrol}),e.currentTarget)});
+$('#rc_imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.list))throw 0;let add=0,rep=0;
+    d.list.forEach(r=>{if(!r||!r.subj||!r.sec||!Array.isArray(r.rows))return;const rr={id:String(r.id||Date.now().toString(36)+Math.random().toString(36).slice(2,7)),at:r.at||new Date().toISOString(),subj:norm(r.subj),sec:norm(r.sec),term:norm(r.term),sy:norm(r.sy),title:norm(r.title),items:+r.items||0,rows:r.rows.map(x=>({cls:x.cls??null,name:norm(x.name),rs:+x.rs||0}))};
+      const same=REC.list.find(x=>low(x.subj)===low(rr.subj)&&low(x.sec)===low(rr.sec)&&low(x.term)===low(rr.term));if(same){REC.list[REC.list.indexOf(same)]=rr;rep++}else{REC.list.push(rr);add++}});
+    if(d.enrol)for(const k in d.enrol)if(!REC.enrol[k])REC.enrol[k]=d.enrol[k];
+    rsave();renderRecords();toast(`Imported ${add} new result${add==1?'':'s'}${rep?`, replaced ${rep}`:''}.`)}
+  catch(err){toast('That file is not an IKAW CHECK BI results file.')}});
+
 /* ---------- routing ---------- */
 addEventListener('hashchange',()=>scrollTo(0,0));
-function route(){const v=['exam','check','analysis','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'exam';
-  for(const s of['exam','check','analysis','guide'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function route(){const v=['exam','check','analysis','records','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'exam';
+  for(const s of['exam','check','analysis','records','guide'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v==='records')renderRecords()}
 
 /* ---------- wiring ---------- */
 syncForm();fixKey();renderPreview();renderKey();renderAll();route();
@@ -940,7 +1340,11 @@ $('#roster').addEventListener('input',e=>{cfg.roster=e.target.value;save();rende
 $('#gp').value=String(cfg.gp);$('#pm').value=cfg.pm;
 $('#gp').addEventListener('change',e=>{cfg.gp=+e.target.value;save();renderAnalysis()});
 $('#pm').addEventListener('change',e=>{cfg.pm=e.target.value;save();renderAnalysis()});
-[['r_school','school'],['r_q','q'],['r_sy','sy'],['r_t','t'],['r_c','c'],['r_n','n']].forEach(([id,k])=>{const el=$('#'+id);el.value=cfg.rep[k]||'';el.addEventListener('input',()=>{cfg.rep[k]=el.value;save()})});
+[['r_region','region'],['r_div','div'],['r_dist','dist'],['r_school','school'],['r_addr','addr'],['r_sec','sec'],['r_subj','subj'],['r_q','q'],['r_sy','sy'],['r_t','t'],['r_tp','tp'],['r_c','c'],['r_cp','cp'],['r_n','n'],['r_np','np'],['rfmt','fmt']].forEach(([id,k])=>{const el=$('#'+id);el.value=cfg.rep[k]||'';el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{cfg.rep[k]=el.value;save()})});
+$('#ms').value=cfg.ms;$('#ms').addEventListener('change',e=>{cfg.ms=e.target.value;save();renderAll();if(!$('#v-records').hidden)renderRecords()});
+$('#vw1').addEventListener('click',()=>{cfg.av='simple';save();showView()});$('#vw2').addEventListener('click',()=>{cfg.av='adv';save();showView()});
+$('#xl2').addEventListener('click',async e=>{if(!okSheets().length){toast('Check some papers first.');return}await save2(fname(' item analysis.xlsx'),itemsXLSX(),e.currentTarget)});
+$('#tosave').addEventListener('click',()=>{if(!okSheets().length){toast('Check some papers first.');return}location.hash='#records';setTimeout(()=>{$('#rc_savecard').scrollIntoView({behavior:'smooth',block:'start'});$('#rc_subj').focus()},60)});
 $('#rpt').addEventListener('click',async e=>{if(!okSheets().length){toast('Check some papers first.');return}if(!window.jspdf){toast('The PDF maker is still loading. Try again.');return}await save2(fname(' item analysis report.pdf'),reportPDF(),e.currentTarget)});
 $('#keygrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;cfg.key[i]=cfg.key[i]===j?null:j;keyChanged()});
 $('#keyapply').addEventListener('click',()=>{const L=[...$('#keytxt').value.toUpperCase().replace(/\d+\s*[.):-]?/g,'')].filter(c=>LET.slice(0,cfg.ch).includes(c));
@@ -958,22 +1362,23 @@ $('#pdfbtn').addEventListener('click',async e=>{if(!window.jspdf){$('#pdfnote').
 $('#files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
 $('#cam').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
 /* ---------- live camera scanner ---------- */
-const scanEl=$('#scan'),sv=$('#sv'),sov=$('#sov');let stream=null,stT=0,lastQ=null,stable=0,armed=true,lost=0,scanN=0,busyScan=false,torchOn=false;
+const scanEl=$('#scan'),sv=$('#sv'),sov=$('#sov'),simg=$('#simg');let srcMode='cam',stream=null,stT=0,lastQ=null,stable=0,armed=true,lost=0,scanN=0,busyScan=false,torchOn=false;
 const canScan=!inClaude&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
 $('#scanbtn').hidden=!canScan;if(canScan)$('#choosebtn').classList.remove('p');
 const setMsg=t=>{const m=$('#smsg');if(m.textContent!==t)m.textContent=t};
 async function openScan(){
   try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1920}}})}
   catch(e){toast(e&&e.name==='NotAllowedError'?'Camera permission was refused. Allow the camera for this site, then try again.':'The camera could not be opened. Use Take a photo instead.');return}
+  srcMode='cam';scanEl.classList.remove('st');sv.hidden=false;simg.hidden=true;$('#slamp').hidden=true;
   sv.srcObject=stream;scanEl.hidden=false;document.body.style.overflow='hidden';try{await sv.play()}catch(e){}
   const tr=stream.getVideoTracks()[0],cap=tr&&tr.getCapabilities?tr.getCapabilities():{};$('#storch').hidden=!cap.torch;torchOn=false;
   lastQ=null;stable=0;armed=true;lost=0;$('#sres').hidden=true;$('#scount').textContent=scanN+' scanned';setMsg('Fit all 4 black squares inside the frame');tick();
 }
-function closeScan(){clearTimeout(stT);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;sv.srcObject=null;scanEl.hidden=true;document.body.style.overflow='';renderAll()}
+function closeScan(){clearTimeout(stT);stationOn=false;if(lampOn)lamp(false);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;sv.srcObject=null;scanEl.hidden=true;document.body.style.overflow='';renderAll()}
 function drawQuad(Q,ok){
   const r=sov.getBoundingClientRect(),dpr=window.devicePixelRatio||1;sov.width=r.width*dpr;sov.height=r.height*dpr;const x=sov.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
   scanEl.classList.toggle('ok',!!(Q&&ok));if(!Q)return;
-  const vw=sv.videoWidth,vh=sv.videoHeight,s=Math.max(r.width/vw,r.height/vh),ox=(r.width-vw*s)/2,oy=(r.height-vh*s)/2;
+  const st=srcMode==='station',vw=st?simg.naturalWidth:sv.videoWidth,vh=st?simg.naturalHeight:sv.videoHeight,s=(st?Math.min:Math.max)(r.width/vw,r.height/vh),ox=(r.width-vw*s)/2,oy=(r.height-vh*s)/2;
   x.strokeStyle=ok?'#2ee07f':'#ffd23f';x.fillStyle=x.strokeStyle;x.lineWidth=4;x.beginPath();Q.forEach(([a,b],i)=>i?x.lineTo(ox+a*s,oy+b*s):x.moveTo(ox+a*s,oy+b*s));x.closePath();x.stroke();
   Q.forEach(([a,b])=>{x.beginPath();x.arc(ox+a*s,oy+b*s,9,0,7);x.fill()});
 }
@@ -1008,9 +1413,51 @@ function showRes(s){const[sc,t]=scoreOf(s),fl=s.resp.filter(r=>r.f).length,el=$(
 $('#scanbtn').addEventListener('click',openScan);
 $('#sclose').addEventListener('click',closeScan);
 $('#sdone').addEventListener('click',()=>{closeScan();location.hash='#check'});
-$('#ssnap').addEventListener('click',()=>{if(!busyScan&&stream){clearTimeout(stT);capture(true)}});
+$('#ssnap').addEventListener('click',()=>{if(srcMode==='station'&&stationOn){stationSnap();return}if(!busyScan&&stream){clearTimeout(stT);capture(true)}});
 $('#storch').addEventListener('click',async()=>{const tr=stream&&stream.getVideoTracks()[0];if(!tr)return;try{torchOn=!torchOn;await tr.applyConstraints({advanced:[{torch:torchOn}]});$('#storch').textContent=torchOn?'Light on':'Light'}catch(e){torchOn=false}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&stream)closeScan()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(stream||stationOn))closeScan()});
+/* ---------- scanning station (ESP32-CAM serving this page) ---------- */
+let stationOn=false,lampOn=false,lastSig=null,simgURL=null;
+const sigOf=r=>(r.cls??'-')+':'+r.resp.map(q=>q.a==null?'_':q.a).join('');
+const sigDiff=(a,b)=>{if(!a||!b)return 1;const[ca,ra]=a.split(':'),[cb,rb]=b.split(':');if(ca!==cb)return 1;let d=0;for(let i=0;i<ra.length;i++)if(ra[i]!==rb[i])d++;return d/ra.length};
+async function lamp(on){lampOn=on;$('#slamp').textContent=on?'Lamp on':'Lamp';try{await fetch('led?v='+(on?(cfg.lampLevel||60):0),{cache:'no-store'})}catch(e){}}
+function openStation(){
+  srcMode='station';stationOn=true;scanEl.classList.add('st');sv.hidden=true;simg.hidden=false;$('#storch').hidden=true;$('#slamp').hidden=false;
+  scanEl.hidden=false;document.body.style.overflow='hidden';lastQ=null;stable=0;armed=true;lost=0;lastSig=null;$('#sres').hidden=true;$('#scount').textContent=scanN+' scanned';
+  setMsg('Connecting to the scanning station…');stationTick();
+}
+async function stationTick(){
+  if(!stationOn)return;
+  let blob;
+  try{const r=await fetch('capture?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);blob=await r.blob()}
+  catch(e){setMsg('Cannot reach the camera. Check the station power and Wi-Fi.');stT=setTimeout(stationTick,1500);return}
+  if(!stationOn)return;
+  let img;try{img=await loadImg(blob)}catch(e){stT=setTimeout(stationTick,300);return}
+  if(simgURL)URL.revokeObjectURL(simgURL);simgURL=URL.createObjectURL(blob);simg.src=simgURL;
+  await new Promise(r=>{if(simg.complete&&simg.naturalWidth)r();else simg.onload=r});
+  if(busyScan){stT=setTimeout(stationTick,200);return}
+  const im=raster(img,1600),k=img.naturalWidth/im.w,S=findSheet(im);
+  if(S){
+    const Q=SC.map(([X,Y])=>proj(S.H,X,Y).map(v=>v*k)),W=img.naturalWidth,Hh=img.naturalHeight;lost=0;
+    const mv=lastQ?Math.max(...Q.map((p,i)=>Math.hypot(p[0]-lastQ[i][0],p[1]-lastQ[i][1]))):1e9;stable=mv<Math.max(W,Hh)*.01?stable+1:0;lastQ=Q;drawQuad(Q,armed);
+    if(stable>=1){
+      busyScan=true;let r=null;try{r=readImage(im,cfg.n,cfg.ch,true)}catch(e){}busyScan=false;
+      if(r&&!r.err){const sig=sigOf(r);
+        if(armed||sigDiff(sig,lastSig)>.2){armed=false;lastSig=sig;scanN++;const s={id:++uid,file:'Station scan '+scanN,...r};sheets.push(s);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}showRes(s);renderResults();setMsg('Saved! Place the next sheet.')}
+        else setMsg('Saved! Place the next sheet.')}
+    }else setMsg(armed?'Hold still…':'Saved! Place the next sheet.');
+  }else{lastQ=null;stable=0;lost++;drawQuad(null);armed=true;setMsg('Place a sheet under the camera, inside the guide')}
+  stT=setTimeout(stationTick,150);
+}
+async function stationSnap(){
+  try{const r=await fetch('capture?t='+Date.now(),{cache:'no-store'});const img=await loadImg(await r.blob());const res=readImage(raster(img,1600),cfg.n,cfg.ch,true);
+    if(res.err){setMsg('Could not see all 4 squares. Adjust the sheet and try again.');return}
+    lastSig=sigOf(res);armed=false;scanN++;const s={id:++uid,file:'Station scan '+scanN,...res};sheets.push(s);showRes(s);renderResults();setMsg('Saved! Place the next sheet.')}
+  catch(e){setMsg('Cannot reach the camera.')}
+}
+$('#stationbtn').addEventListener('click',openStation);
+$('#slamp').addEventListener('click',()=>lamp(!lampOn));
+if(!inClaude&&location.protocol==='http:')fetch('station.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.station){$('#stationbtn').hidden=false;$('#choosebtn').classList.remove('p');if(j.lamp)cfg.lampLevel=j.lamp}}).catch(()=>{});
 $('#demo').addEventListener('click',async()=>{const b=await samplePhoto();addFiles([new File([b],'sample-paper.jpg',{type:'image/jpeg'})])});
 const dz=$('#drop');dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
 dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');addFiles(e.dataTransfer.files)});
